@@ -605,6 +605,9 @@ export function CharacterCreator({
       case "background":
         return (
           <BackgroundStep
+            startingEquipment={creator.draft.backgroundStartingEquipment ?? "package"}
+            onStartingEquipmentChange={initialCharacter ? undefined : (backgroundStartingEquipment) =>
+              creator.updateDraft((draft) => ({ ...draft, backgroundStartingEquipment }))}
             selectedBackgroundId={
               creator.draft
                 .backgroundId
@@ -617,6 +620,7 @@ export function CharacterCreator({
                   ...draft,
 
                   backgroundId,
+                  backgroundStartingEquipment: undefined,
 
                   classSkillProficiencies:
                     [],

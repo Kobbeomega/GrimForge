@@ -44,6 +44,7 @@ import { CURRENT_CHARACTER_SCHEMA_VERSION, resolveBackgroundInventory } from "..
 import {
   calculateMaximumHitPoints,
   buildHitPointsPerLevel,
+  hulkingCurseHitPointBonus,
 } from "../../../rules/hitPoints";
 
 export function mapDraftToArchiveEntry(
@@ -135,7 +136,10 @@ export function mapDraftToArchiveEntry(
   const timestamp =
     new Date().toISOString();
 
-  const backgroundEquipment = selectedBackground?.equipment ?? [];
+  const backgroundStartingEquipment = selectedBackground?.source === "grim-hollow-2025"
+    ? draft.backgroundStartingEquipment === "gold" ? "gold" : "package"
+    : undefined;
+  const backgroundEquipment = backgroundStartingEquipment === "gold" ? ["50 GM"] : selectedBackground?.equipment ?? [];
   const inventoryItems =
     createStartingInventoryItems(
       draft,
@@ -151,6 +155,7 @@ export function mapDraftToArchiveEntry(
       constitution:
         effectiveAbilityScores.constitution,
       bonusPerLevel: buildHitPointsPerLevel(draft),
+      flatBonus: hulkingCurseHitPointBonus(draft),
     });
 
   return {
@@ -205,6 +210,8 @@ ancestryUsesReducedSpeed:
 
     backgroundId:
       selectedBackground?.id,
+
+    backgroundStartingEquipment,
 
     backgroundName:
       selectedBackground?.name,

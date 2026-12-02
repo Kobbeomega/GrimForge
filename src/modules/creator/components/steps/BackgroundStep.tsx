@@ -5,6 +5,8 @@ import { skillsById } from "../../../../compendium/skills";
 
 interface BackgroundStepProps {
   selectedBackgroundId: string;
+  startingEquipment: "package" | "gold";
+  onStartingEquipmentChange?: (choice: "package" | "gold") => void;
   onSelectBackground: (backgroundId: string) => void;
 }
 
@@ -26,6 +28,8 @@ const abilityLabels: Record<string, string> = {
 
 export function BackgroundStep({
   selectedBackgroundId,
+  startingEquipment,
+  onStartingEquipmentChange,
   onSelectBackground,
 }: BackgroundStepProps) {
   const [query, setQuery] = useState("");
@@ -150,6 +154,15 @@ export function BackgroundStep({
         })}
       </div>
 
+      {selectedBackground?.source === "grim-hollow-2025" && onStartingEquipmentChange && (
+        <fieldset className="creator-selection-summary">
+          <legend>Startausrüstung des Hintergrunds</legend>
+          <label><input type="radio" name="background-equipment" checked={startingEquipment === "package"}
+            onChange={() => onStartingEquipmentChange("package")} /> Paket A · {selectedBackground.equipment.join(" · ")}</label>
+          <label><input type="radio" name="background-equipment" checked={startingEquipment === "gold"}
+            onChange={() => onStartingEquipmentChange("gold")} /> Paket B · 50 GM</label>
+        </fieldset>
+      )}
       {selectedBackground && (
         <aside className="creator-selection-summary" aria-live="polite">
           <div className="creator-selection-summary__mark" aria-hidden="true">

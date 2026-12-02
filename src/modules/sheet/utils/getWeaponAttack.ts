@@ -83,6 +83,7 @@ const weaponProficiencyAliases: Record<string, string[]> = {
   schleuder: ["Schleudern"],
   club: ["Keulen", "Knüppel"],
   dagger: ["Dolche"],
+  "gh-concealed-blade": ["Dolche"],
   dart: ["Wurfpfeile"],
   greatclub: ["Zweihändige Keulen", "Einfache Waffen"],
   handaxe: ["Handäxte"],

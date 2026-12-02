@@ -158,6 +158,7 @@ export interface CharacterArchiveEntry {
   ancestryUsesReducedSpeed?: boolean;
 
   backgroundId?: string;
+  backgroundStartingEquipment?: "package" | "gold";
   backgroundName?: string;
   backgroundFeature?: BackgroundFeature;
 

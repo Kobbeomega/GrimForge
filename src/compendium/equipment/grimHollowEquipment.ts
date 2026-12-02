@@ -1,7 +1,23 @@
-import type { ArmorItem, GearItem } from "./types";
+import type { ArmorItem, GearItem, WeaponItem } from "./types";
 
 /** Grim Hollow Player's Guide (2025), Kapitel 5, S. 126–128. */
 export const grimHollowGear: GearItem[] = [
+  {
+    id: "gh-iron-net",
+    name: "Eisennetz",
+    category: "gear",
+    weight: 20,
+    price: 150,
+    description: "Wie ein Netz, mit 3 m Reichweite, RK 13 und 15 TP. Eine gefangene Kreatur kann das Netz mit einer Aktion und erfolgreicher ST-Probe (Athletik) gegen SG 15 abstreifen.",
+  },
+  {
+    id: "gh-shadowsteel-focus-crystal",
+    name: "Schattenstahlfokus (Kristall)",
+    category: "focus",
+    weight: 1,
+    price: 500,
+    description: "Arkaner Zauberfokus aus Schattenstahl. Gewährt für sich allein keinen Bonus. Die Talente Schattenstahl-Adept und Schattenstahl-Meister schalten zusätzliche Vorteile beim Wirken mit dem Fokus frei.",
+  },
   {
     id: "gh-blessed-stake",
     name: "Gesegneter Pflock",
@@ -118,3 +134,15 @@ export const grimHollowShields: ArmorItem[] = [
     description: "Zum Führen ist ST 15 nötig. Beim Führen sinkt die Bewegungsrate um 3 m. Mit einer Aktion kannst du den Schild aufstellen. Bis zum Beginn deines nächsten Zugs hast du Dreivierteldeckung und deine Bewegungsrate beträgt 0 und kann nicht erhöht werden.",
   },
 ];
+
+export const grimHollowConcealedBlade: WeaponItem = {
+  id: "gh-concealed-blade",
+  name: "Verborgene Klinge",
+  category: "weapon",
+  weaponCategory: "simple",
+  weight: 2,
+  price: 50,
+  damage: { dice: 1, die: 4, type: "piercing" },
+  properties: ["light", "finesse"],
+  description: "Dolchklinge in einer Armschiene oder einem Handschuh. Beim Initiativewurf kannst du GE (Täuschen) gegen WE (Wahrnehmung) der anderen ablegen. Gegen Gegner, die ihre Probe verlieren, hast du in der ersten Kampfrunde Vorteil auf deinen ersten Angriff.",
+};

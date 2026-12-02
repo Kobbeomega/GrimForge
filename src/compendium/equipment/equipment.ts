@@ -1,7 +1,7 @@
 import { sourceWeapons2014 } from "../../content/phase1/weapons2014";
 import { sourceArmor2014 } from "../../content/phase1/armor2014";
 
-import { grimHollowGear, grimHollowShields } from "./grimHollowEquipment";
+import { grimHollowConcealedBlade, grimHollowGear, grimHollowShields } from "./grimHollowEquipment";
 
 import { grimHollowWeapons } from "./grimHollowWeapons";
 
@@ -261,6 +261,7 @@ export const gear: GearItem[] = [
 
 export const equipment: EquipmentDefinition[] = [
   ...weapons,
+  grimHollowConcealedBlade,
   ...armor,
   ...grimHollowShields,
   ...gear,
