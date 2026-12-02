@@ -1147,3 +1147,23 @@ test("Fortgeschrittene Waffen erscheinen nicht in normalen Startpaketen", () => 
     }
   }
 });
+
+test("Alle sieben Grad-6-Zauber aus Grim Hollow sind im Katalog und in den Klassenlisten", () => {
+  for (const [id, classId, concentration] of [
+    ["blood-tide", "druid", false],
+    ["chains-of-beleth", "warlock", true],
+    ["crown-of-radiance", "bard", false],
+    ["earth-worm", "wizard", true],
+    ["heartseeker", "sorcerer", true],
+    ["melting-curse", "cleric", false],
+    ["weave-numen", "wizard", true],
+  ] as const) {
+    const spell = getSpellById(id);
+    assert.equal(spell?.level, 6);
+    assert.equal(spell?.concentration, concentration);
+    assert.ok(getSpellsForClass(classId).some((entry) => entry.id === id));
+    assert.ok(spell.description.length > 100);
+  }
+  assert.deepEqual(getSpellById("chains-of-beleth")?.damage?.dice, { dice: 8, die: 6 });
+  assert.equal(getSpellById("earth-worm")?.attackRoll, true);
+});
