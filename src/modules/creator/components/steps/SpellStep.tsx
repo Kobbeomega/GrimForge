@@ -1,10 +1,12 @@
 import {
+  useRef,
   useState,
 } from "react";
 
 import {
   abilityLabels,
   getAbilityModifier,
+  getProficiencyBonus,
 } from "../../../../compendium/core";
 
 import {
@@ -22,7 +24,8 @@ import type {
   SpellDefinition,
 } from "../../../../compendium/spells";
 
-import { SpellQuickFacts } from "../../../sheet/components/SpellQuickFacts";
+import { SpellChoiceCard } from "../../../../components/spells/SpellChoiceCard";
+import { GrimButton } from "../../../../components/ui/GrimButton";
 
 import {
   getSpellSelectionRules, validateSpellSelection,
@@ -66,7 +69,8 @@ export function SpellsStep({
   value,
   onChange,
 }: SpellsStepProps) {
-  const [suggest,showSuggestion]=useState(false);
+  const [suggest, showSuggestion] = useState(false);
+  const selectionHeading = useRef<HTMLHeadingElement>(null);
   const rules =
     getSpellSelectionRules({
       classId,
@@ -303,6 +307,19 @@ export function SpellsStep({
     });
   }
 
+  const spellAttackBonus = spellcastingAbilityModifier + getProficiencyBonus(level);
+  const spellContext = {
+    characterLevel: level,
+    spellcastingAbilityModifier,
+    spellAttackBonus,
+    spellSaveDifficultyClass: 8 + spellAttackBonus,
+    lifeDomainHealing: classId === "cleric" && subclassId === "life-domain",
+    invocations,
+  };
+  const needsPreparation = rules.mode === "spellbook" && preparedSpells < rules.preparedSpellsRequired;
+  const levelledLabel = rules.mode === "spellbook" ? "Zauberbuch" : rules.mode === "prepared" ? "Vorbereitete Zauber" : "Bekannte Zauber";
+  const levelledAction = rules.mode === "spellbook" ? "Zauber ins Buch eintragen" : rules.mode === "prepared" ? "Zauber vorbereiten" : "Zauber lernen";
+
   return (
     <section className="creator-section">
       <header className="creator-section__header">
@@ -320,56 +337,6 @@ export function SpellsStep({
         </p>
       </header>
 
-      <dl className="compact-spell-summary">
-        <SummaryValue
-          label="Zauberattribut"
-          value={
-            abilityLabels[
-              rules.abilityId
-            ]
-          }
-        />
-
-        <SummaryValue
-          label="Zaubertricks"
-          value={`${selectedCantrips} / ${rules.cantripsRequired}`}
-        />
-
-        <SummaryValue
-          label={
-            rules.mode ===
-            "spellbook"
-              ? "Zauberbuch"
-              : "Zauber"
-          }
-          value={`${selectedLevelledSpells} / ${rules.levelledSpellsRequired}`}
-        />
-
-        {rules.mode ===
-          "spellbook" && (
-          <SummaryValue
-            label="Vorbereitet"
-            value={`${preparedSpells} / ${rules.preparedSpellsRequired}`}
-          />
-        )}
-      </dl>
-
-      {grantedSpells.length > 0 && (
-        <section className="creator-skill-source">
-          <header className="creator-skill-source__header">
-            <p className="creator-section__chapter">Durch Unterklasse</p>
-            <h3>Automatisch bekannte / vorbereitete Zauber</h3>
-            <p>Diese Zauber zählen nicht gegen deine normale Zauberauswahl.</p>
-          </header>
-          <div className="gf-granted-spells">
-            {grantedSpells.map((spell) => <details key={spell.id} className="gf-granted-spell">
-              <summary>{spell.name} · {spell.level === 0 ? "Zaubertrick" : `Grad ${spell.level}`}</summary>
-              <SpellQuickFacts spell={spell} characterLevel={level} abilityModifier={spellcastingAbilityModifier} />
-            </details>)}
-          </div>
-        </section>
-      )}
-
       {rules.restrictedSchools?.length && rules.restrictedSpellCount ? (
         <div className="compact-empty-state">
           <strong>Unterklassenregel</strong>
@@ -377,15 +344,66 @@ export function SpellsStep({
         </div>
       ) : null}
 
-      <section className="compact-spell-section">
-        <h3 aria-live="polite">{early ? "Zaubertricks wählen · noch "+(rules.cantripsRequired-selectedCantrips) : pending ? (rules.mode==="spellbook"?"Ins Zauberbuch eintragen":rules.mode==="prepared"?"Für heute vorbereiten":"Zauber lernen")+" · noch "+(rules.levelledSpellsRequired-selectedLevelledSpells) : rules.mode==="spellbook" && preparedSpells<rules.preparedSpellsRequired ? "Wähle unten deine vorbereiteten Zauber" : "Deine Zauberauswahl ist vollständig"}</h3>
-        {pending && <><button className="creator-spell-toolbar__toggle" type="button" onClick={()=>showSuggestion(!suggest)}>Startvorschlag {suggest?"schließen":"ansehen"}</button>
-        {suggest && <aside className="compact-empty-state"><strong>Vorschlag für die offenen Plätze</strong>{proposed ? <><ul>{proposed.spellIds.filter(x=>!isSelected(x.spellId)).map(x=>{const s=getSpellById(x.spellId)!;return <li key={s.id}>{s.name} · {spellRoles(s).join(" / ") || spellSchoolLabels[s.school]}</li>})}</ul><button type="button" onClick={()=>{onChange(proposed);showSuggestion(false)}}>Vorschlag übernehmen</button></> : <p>Für diese Kombination ist kein vollständiger Vorschlag verfügbar. Deine Auswahl bleibt erhalten.</p>}</aside>}
-        <SpellBrowser key={early?"tricks":"zauber"} candidates={candidates} context={{characterLevel:level,spellcastingAbilityModifier, invocations}} onAdd={id=>{const s=candidates.find(x=>x.id===id);if(s)toggleSpell(s)}}/></>}
+      <section className="gf-spell-selection">
+        <h3 ref={selectionHeading} tabIndex={-1} aria-live="polite">
+          {early ? "Zaubertricks wählen" : pending ? levelledAction : needsPreparation ? "Zauber vorbereiten" : "Zauberauswahl vollständig"}
+        </h3>
+        <dl className="gf-spell-counts">
+          <div><dt>Zauberattribut</dt><dd>{abilityLabels[rules.abilityId]}</dd></div>
+          <div><dt>Zaubertricks</dt><dd>{selectedCantrips} / {rules.cantripsRequired}</dd></div>
+          <div><dt>{levelledLabel}</dt><dd>{selectedLevelledSpells} / {rules.levelledSpellsRequired}</dd></div>
+          {rules.mode === "spellbook" && <div><dt>Vorbereitet</dt><dd>{preparedSpells} / {rules.preparedSpellsRequired}</dd></div>}
+        </dl>
+        {pending && <>
+          <GrimButton type="button" aria-expanded={suggest} onClick={() => showSuggestion(!suggest)}>
+            Startvorschlag {suggest ? "schließen" : "ansehen"}
+          </GrimButton>
+          {suggest && <aside className="compact-empty-state">
+            <strong>Vorschlag für die offenen Plätze</strong>
+            {proposed ? <>
+              <ul>{proposed.spellIds.filter(({ spellId }) => !isSelected(spellId)).map(({ spellId }) => {
+                const spell = getSpellById(spellId);
+                return spell && <li key={spellId}>{spell.name} · {spellRoles(spell).join(" / ") || spellSchoolLabels[spell.school]}</li>;
+              })}</ul>
+              <GrimButton type="button" onClick={() => {
+                selectionHeading.current?.focus();
+                onChange(proposed);
+                showSuggestion(false);
+              }}>Vorschlag übernehmen</GrimButton>
+            </> : <p>Für diese Kombination ist kein vollständiger Vorschlag verfügbar. Deine Auswahl bleibt erhalten.</p>}
+          </aside>}
+          <SpellBrowser key={early ? "tricks" : "zauber"} candidates={candidates} context={spellContext} onAdd={(id) => {
+            const spell = candidates.find((candidate) => candidate.id === id);
+            if (!spell) return;
+            selectionHeading.current?.focus();
+            toggleSpell(spell);
+          }} />
+        </>}
+        {value.spellIds.length > 0 && <details className="gf-spell-selection__list" key={pending ? "choosing" : "review"} open={!pending}>
+          <summary>Meine Auswahl bearbeiten · {value.spellIds.length}</summary>
+          <div className="gf-spell-choice-grid">
+            {availableSpells.filter((spell) => isSelected(spell.id)).map((spell) => <SpellChoiceCard key={spell.id} spell={spell} context={spellContext}>
+              {rules.mode === "spellbook" && spell.level > 0 && <label>
+                <input type="checkbox" checked={isPrepared(spell.id)}
+                  disabled={!isPrepared(spell.id) && preparedSpells >= rules.preparedSpellsRequired}
+                  onChange={() => togglePrepared(spell.id)} />
+                <span>Vorbereiten<span className="visually-hidden">: {spell.name}</span></span>
+              </label>}
+              <GrimButton type="button" aria-label={`${spell.name} entfernen`} onClick={() => {
+                selectionHeading.current?.focus();
+                toggleSpell(spell);
+              }}>Entfernen</GrimButton>
+            </SpellChoiceCard>)}
+          </div>
+        </details>}
+        {grantedSpells.length > 0 && <details className="gf-spell-selection__list">
+          <summary>Automatisch erhaltene Zauber · {grantedSpells.length}</summary>
+          <p>Diese Zauber zählen nicht gegen deine normale Zauberauswahl.</p>
+          <div className="gf-spell-choice-grid">
+            {grantedSpells.map((spell) => <SpellChoiceCard key={spell.id} spell={spell} context={spellContext} />)}
+          </div>
+        </details>}
       </section>
-      {value.spellIds.length>0 && <details key={pending?"choosing":"review"} open={!pending}><summary>Meine Auswahl bearbeiten · {value.spellIds.length}</summary>
-        <CompactSpellSection title="Gewählte Zauber" counter={String(value.spellIds.length)} spells={availableSpells.filter(s=>isSelected(s.id))} characterLevel={level} spellcastingAbilityModifier={spellcastingAbilityModifier} isSelected={isSelected} isPrepared={isPrepared} onToggle={toggleSpell} onTogglePrepared={togglePrepared} showPreparedToggle={rules.mode==="spellbook"}/>
-      </details>}
       {rules.maximumSpellLevel ===
         0 && (
         <div className="compact-empty-state">
@@ -398,178 +416,6 @@ export function SpellsStep({
             ersten Zauber auf einer
             späteren Stufe.
           </span>
-        </div>
-      )}
-    </section>
-  );
-}
-
-function SummaryValue({
-  label,
-  value,
-}: {
-  label: string;
-  value: string;
-}) {
-  return (
-    <div>
-      <dt>{label}</dt>
-      <dd>{value}</dd>
-    </div>
-  );
-}
-
-interface CompactSpellSectionProps {
-  title: string;
-  counter: string;
-
-  spells: SpellDefinition[];
-
-  characterLevel: number;
-
-  spellcastingAbilityModifier:
-    number;
-
-  isSelected: (
-    spellId: string,
-  ) => boolean;
-
-  isPrepared: (
-    spellId: string,
-  ) => boolean;
-
-  onToggle: (
-    spell: SpellDefinition,
-  ) => void;
-
-  onTogglePrepared: (
-    spellId: string,
-  ) => void;
-
-  showPreparedToggle: boolean;
-}
-
-function CompactSpellSection({
-  title,
-  counter,
-  spells,
-  characterLevel,
-  spellcastingAbilityModifier,
-  isSelected,
-  isPrepared,
-  onToggle,
-  onTogglePrepared,
-  showPreparedToggle,
-}: CompactSpellSectionProps) {
-  return (
-    <section className="compact-spell-section">
-      <header className="compact-spell-section__header">
-        <div>
-          <p>
-            Magische Auswahl
-          </p>
-
-          <h3>{title}</h3>
-        </div>
-
-        <span>
-          {counter} gewählt
-        </span>
-      </header>
-
-      {spells.length === 0 ? (
-        <div className="compact-empty-state">
-          <strong>
-            Keine Einträge
-          </strong>
-
-          <span>
-            Für diese Klasse sind
-            derzeit keine passenden
-            Zauber hinterlegt.
-          </span>
-        </div>
-      ) : (
-        <div className="compact-spell-grid">
-          {spells.map((spell) => {
-            const selected =
-              isSelected(
-                spell.id,
-              );
-
-            const prepared =
-              isPrepared(
-                spell.id,
-              );
-
-
-
-            return (
-              <article
-                key={spell.id}
-                className={[
-                  "compact-spell-card",
-
-                  selected
-                    ? "compact-spell-card--selected"
-                    : "",
-
-                  prepared
-                    ? "compact-spell-card--prepared"
-                    : "",
-                ]
-                  .filter(Boolean)
-                  .join(" ")}
-              >
-                <div className="compact-spell-card__main">
-                  <button
-                    type="button"
-                    className="gf-spell-card-select"
-                    aria-pressed={selected}
-                    onClick={() => onToggle(spell)}
-                  >
-                    <span className="gf-spell-card-select__layout">
-                      <span className="gf-spell-card-select__heading">
-                        <span>{spell.level === 0 ? "Zaubertrick" : `Grad ${spell.level}`} · {spellSchoolLabels[spell.school]}</span>
-                        <strong className="gf-spell-card-select__name">{spell.name}</strong>
-                      </span>
-                      <strong className="gf-spell-card-select__status">{selected ? "Gewählt ✓" : "+ Wählen"}</strong>
-                    </span>
-                  </button>
-                  <SpellQuickFacts spell={spell} characterLevel={characterLevel}
-                    abilityModifier={spellcastingAbilityModifier} compact />
-                  {((spell.mechanicsSummary ?? spell.description).length > 240 || spell.higherLevels || spell.rulesText) && (
-                    <details className="gf-spell-full"><summary>Vollständige Wirkung und Regeln</summary>
-                      <p>{spell.description}</p>
-                      {spell.higherLevels && <p><strong>Höhere Grade:</strong> {spell.higherLevels}</p>}
-                      {spell.rulesText && <details><summary>Regeltext (Englisch)</summary><p lang="en">{spell.rulesText}</p></details>}
-                    </details>
-                  )}
-                </div>
-
-                {showPreparedToggle &&
-                  selected &&
-                  spell.level > 0 && (
-                  <button
-                    type="button"
-                    className="compact-spell-card__prepare"
-                    aria-pressed={
-                      prepared
-                    }
-                    onClick={() =>
-                      onTogglePrepared(
-                        spell.id,
-                      )
-                    }
-                  >
-                    {prepared
-                      ? "Vorbereitet"
-                      : "Vorbereiten"}
-                  </button>
-                )}
-              </article>
-            );
-          })}
         </div>
       )}
     </section>

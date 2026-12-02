@@ -258,12 +258,12 @@ export function LevelUpPanel({ character, onCancel, onSave }: Props) {
         {saveError && <p role="alert">{saveError}</p>}
       </>}
       {errors.length > 0 && <div className="level-up__errors" role="status"><strong>Noch offen</strong><ul>{errors.map((error) => <li key={error}>{error}</li>)}</ul></div>}
-      <footer className="level-up__footer">
+      <footer className="level-up__footer workflow-actions">
         <GrimButton type="button" onClick={onCancel}>Abbrechen</GrimButton>
         {step !== "choices" && <GrimButton type="button" onClick={() => goTo(step === "review" && spellRules.enabled ? "spells" : "choices")}>Zurück</GrimButton>}
         {step !== "review"
-          ? <GrimButton type="button" disabled={errors.length > 0} onClick={() => goTo(step === "choices" && spellRules.enabled ? "spells" : "review")}>Weiter</GrimButton>
-          : <GrimButton type="button" disabled={errors.length > 0} onClick={save}>Aufstieg abschließen</GrimButton>}
+          ? <GrimButton type="button" className="workflow-actions__primary" disabled={errors.length > 0} onClick={() => goTo(step === "choices" && spellRules.enabled ? "spells" : "review")}>Weiter</GrimButton>
+          : <GrimButton type="button" className="workflow-actions__primary" disabled={errors.length > 0} onClick={save}>Aufstieg abschließen</GrimButton>}
       </footer>
     </section>
   );

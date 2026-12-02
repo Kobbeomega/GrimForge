@@ -120,10 +120,10 @@
 
   /* Typography hierarchy: fantasy headings; functional labels in a plain readable sans. */
   .app-layout :is(.table-board h2,.sheet-overview__header h2,.compact-combat__header h2,
-                  .magic-sheet__hero h2,.compact-spell-card__main h4,.gf-level-spell-card > header strong,
+                  .magic-sheet__hero h2,
                   .compact-spell-row__identity strong) { font-family: var(--sheet-heading); }
   .app-layout :is(.table-board__metrics dt,.compact-weapon-row__primary small,.compact-spellcasting__stats dt,
-                  .sheet-overview__facts dt,.compact-class-card__facts dt,.gf-spell-quick dt) {
+                  .sheet-overview__facts dt,.compact-class-card__facts dt) {
     font-size: .86rem;
     letter-spacing: normal;
     line-height: 1.4;
@@ -131,38 +131,9 @@
     text-transform: none;
   }
   .app-layout :is(.compact-weapon-row__primary strong,.compact-spellcasting__stats dd,
-                  .table-board__metrics dd,.gf-spell-quick dd) { color: var(--sheet-text); }
-  .app-layout :is(.compact-weapon-row__secondary > span,.compact-spell-card__main footer span,
-                  .gf-spell-quick__tags span) { font-size: .86rem; letter-spacing: normal; line-height: 1.4; }
+                  .table-board__metrics dd) { color: var(--sheet-text); }
+  .app-layout .compact-weapon-row__secondary > span { font-size: .86rem; letter-spacing: normal; line-height: 1.4; }
 
-  /* Spell selection: content first, fewer nested visual boxes. */
-  .app-layout .compact-spell-grid,
-  .app-layout .gf-level-spell-grid { gap: .7rem; }
-  .app-layout :is(.compact-spell-card,.gf-level-spell-card) {
-    background: #202024;
-    border: 1px solid #52483e;
-    border-radius: 6px;
-    box-shadow: none;
-  }
-  .app-layout :is(.compact-spell-card--selected,.gf-level-spell-card:has(button[aria-pressed="true"])) {
-    border-color: var(--color-primary-light);
-    box-shadow: inset 3px 0 0 var(--color-primary-light);
-  }
-  .app-layout .gf-spell-quick__facts > div {
-    background: #29272a;
-    border: 0;
-    border-left: 2px solid var(--sheet-edge);
-    padding: .42rem .6rem;
-    border-radius: 3px;
-  }
-  .app-layout .gf-spell-quick__effect {
-    padding: .2rem 0;
-    color: var(--sheet-text);
-    font-size: .96rem;
-  }
-  .app-layout .gf-level-spell-card > header { border: 0; padding: 0; }
-  .app-layout .gf-level-spell-details { border-color: #51463a; }
-  .app-layout .gf-granted-spell { background: #252428; border-color: #4d453d; border-radius: 5px; }
   .app-layout :is(.gf-death-saves,.gf-exhaustion,.gf-status-disclosure,.gf-action-feedback) {
     background: #222125;
     border: 1px solid #51483f;
@@ -193,7 +164,6 @@
 }
 @media screen and (max-width: 750px) {
   .app-layout .sheet-layout { gap: .8rem; }
-  .app-layout .compact-spell-grid,.app-layout .gf-level-spell-grid { grid-template-columns: 1fr; }
   .app-layout .book-nav { border-radius: 5px; }
 }
 @media screen and (prefers-reduced-motion: reduce) {

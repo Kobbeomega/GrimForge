@@ -128,7 +128,7 @@ const sheetSections: Array<{
   {
     id: "rolls",
     chapter: "II",
-    title: "Proben",
+    title: "Proben & Rettungswürfe",
   },
   {
     id: "combat",
