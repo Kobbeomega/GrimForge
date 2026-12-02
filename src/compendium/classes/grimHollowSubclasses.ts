@@ -220,7 +220,7 @@ export const grimHollowSubclassesByClassId: Record<string, CharacterSubclass[]> 
       f("haunted-pallor", "Totenblässe", "Resistenz gegen nekrotischen Schaden; Schadenszauber dürfen nekrotischen statt normalen Schaden verursachen.", 6),
     ]),
     gh("wretched-bloodline", "Elende Blutlinie", "Wendet einen vererbten Feen-, Unhold- oder Untotenfluch gegen Feinde.", [
-      f("wretched-bad-luck", "Pechbringer", "Bonusaktion: sichtbares Ziel in 9 m hat Nachteil auf den nächsten W20-Test; pro kurze/lange Rast oder für 1 Zaubereipunkt erneut.", 3, "bonus-action"),
+      f("wretched-bad-luck", "Pechbringer", "Bonusaktion: Eine sichtbare Kreatur in 9 m hat Nachteil auf ihren nächsten W20-Test vor Beginn deines nächsten Zugs. Einmal pro kurzer oder langer Rast. Für 1 Zaubereipunkt erhältst du die Anwendung ohne Aktion zurück.", 3, "bonus-action"),
       f("wretched-blood-ties", "Blutsbande", "Böses und Gutes entdecken ist stets vorbereitet. Einmal pro kurzer oder langer Rast ohne Zauberplatz wirkbar. Während du darauf konzentriert bist, haben Kreaturen des gewählten Typs Nachteil auf Angriffe gegen dich und können dich nicht besetzen, bezaubern oder verängstigen.", 3),
       f("wretched-curse", "Elender Fluch", "Wähle massig (mehr TP/Tragkraft), nachtaktiv (120 Fuß Dunkelsicht) oder pesttragend (Immunität gegen vergiftet, Nekrotisch-Resistenz) samt jeweiligem Nachteil.", 3),
       f("wretched-share", "Die Bürde teilen", "Fluch als stets vorbereiteten Zauber für 3 Zaubereipunkte ohne Konzentration und mit 18 m Reichweite wirken.", 6),

@@ -39,7 +39,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Markierung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 192
+    "sourcePage": 188
   },
   {
     "id": "frightful-start",
@@ -82,7 +82,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Illusion"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 197
+    "sourcePage": 193
   },
   {
     "id": "holy-word",
@@ -120,7 +120,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Bewegung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 198
+    "sourcePage": 194
   },
   {
     "id": "hunter-sense",
@@ -153,7 +153,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Erkenntnismagie"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 198
+    "sourcePage": 194
   },
   {
     "id": "illusory-instrument",
@@ -189,7 +189,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Erschaffung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 198
+    "sourcePage": 194
   },
   {
     "id": "preserve",
@@ -230,7 +230,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Verwandlung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 202
+    "sourcePage": 198
   },
   {
     "id": "arcane-aegis",
@@ -269,7 +269,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Licht"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 189
+    "sourcePage": 185
   },
   {
     "id": "assisted-aim",
@@ -310,7 +310,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Waffenwirkung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 189
+    "sourcePage": 185
   },
   {
     "id": "binding-pledge",
@@ -347,7 +347,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Erkenntnismagie"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 189
+    "sourcePage": 185
   },
   {
     "id": "blood-rush",
@@ -384,7 +384,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Heilung/TP"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 190
+    "sourcePage": 186
   },
   {
     "id": "bloodbane-rune",
@@ -417,7 +417,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Waffenwirkung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 190
+    "sourcePage": 186
   },
   {
     "id": "boil-blood",
@@ -458,7 +458,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Schaden"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 191
+    "sourcePage": 187
   },
   {
     "id": "consumption",
@@ -499,7 +499,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Schaden"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 193
+    "sourcePage": 189
   },
   {
     "id": "creeping-touch",
@@ -542,7 +542,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Verwandlung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 193
+    "sourcePage": 189
   },
   {
     "id": "crimson-lash",
@@ -584,7 +584,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Waffenwirkung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 193
+    "sourcePage": 189
   },
   {
     "id": "ghost-light",
@@ -623,7 +623,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Licht"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 197
+    "sourcePage": 193
   },
   {
     "id": "intaglio",
@@ -662,7 +662,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Erschaffung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 199
+    "sourcePage": 195
   },
   {
     "id": "neutralize-aura",
@@ -699,7 +699,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Bannmagie"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 201
+    "sourcePage": 197
   },
   {
     "id": "shroud-blood",
@@ -740,7 +740,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Unsichtbarkeit"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 205
+    "sourcePage": 201
   },
   {
     "id": "somnolence",
@@ -780,7 +780,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Schaden"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 205
+    "sourcePage": 201
   },
   {
     "id": "thorn-armor",
@@ -821,7 +821,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Schaden"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 208
+    "sourcePage": 204
   },
   {
     "id": "tremor",
@@ -868,7 +868,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Schaden"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 208
+    "sourcePage": 204
   },
   {
     "id": "vampiric-claws",
@@ -912,7 +912,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Schaden"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 209
+    "sourcePage": 205
   },
   {
     "id": "vibrating-humors",
@@ -951,7 +951,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Hervorrufung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 209
+    "sourcePage": 205
   },
   {
     "id": "bloat",
@@ -994,7 +994,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Schaden"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 189
+    "sourcePage": 185
   },
   {
     "id": "blood-wisp",
@@ -1034,7 +1034,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Erschaffung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 190
+    "sourcePage": 186
   },
   {
     "id": "bloodletter",
@@ -1079,7 +1079,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Waffenwirkung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 190
+    "sourcePage": 186
   },
   {
     "id": "dazing-blast",
@@ -1122,7 +1122,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Schaden"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 194
+    "sourcePage": 190
   },
   {
     "id": "enspelled-armament",
@@ -1155,7 +1155,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Waffenwirkung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 195
+    "sourcePage": 191
   },
   {
     "id": "life-tether",
@@ -1199,7 +1199,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Erschaffung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 199
+    "sourcePage": 195
   },
   {
     "id": "overgrow",
@@ -1240,7 +1240,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Verwandlung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 201
+    "sourcePage": 197
   },
   {
     "id": "sanguine-shield",
@@ -1278,7 +1278,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Erschaffung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 204
+    "sourcePage": 200
   },
   {
     "id": "seal-spellcasting",
@@ -1315,7 +1315,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Schaden"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 204
+    "sourcePage": 200
   },
   {
     "id": "sense-lifeblood",
@@ -1352,7 +1352,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Waffenwirkung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 204
+    "sourcePage": 200
   },
   {
     "id": "summon-plant",
@@ -1398,7 +1398,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Bewegung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 206
+    "sourcePage": 202
   },
   {
     "id": "theft-of-vitae",
@@ -1438,7 +1438,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Schaden"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 208
+    "sourcePage": 204
   },
   {
     "id": "wilting-smite",
@@ -1471,7 +1471,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Verwandlung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 210
+    "sourcePage": 206
   },
   {
     "id": "wrack",
@@ -1513,7 +1513,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Verwandlung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 210
+    "sourcePage": 206
   },
   {
     "id": "blood-bond",
@@ -1551,7 +1551,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Schaden"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 190
+    "sourcePage": 186
   },
   {
     "id": "conjure-plants",
@@ -1594,7 +1594,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Licht"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 192
+    "sourcePage": 188
   },
   {
     "id": "curse-of-fastidious-pride",
@@ -1720,7 +1720,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Bewegung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 194
+    "sourcePage": 190
   },
   {
     "id": "emmeline-s-essence-infusion",
@@ -1763,7 +1763,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Waffenwirkung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 195
+    "sourcePage": 191
   },
   {
     "id": "extract-iron",
@@ -1803,7 +1803,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Sangromantie"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 195
+    "sourcePage": 191
   },
   {
     "id": "flash-fever",
@@ -1844,7 +1844,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Schaden"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 196
+    "sourcePage": 192
   },
   {
     "id": "maelfa-s-quickened-class",
@@ -1877,7 +1877,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Verzauberung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 200
+    "sourcePage": 196
   },
   {
     "id": "mirror-spell",
@@ -1914,7 +1914,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Bannmagie"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 200
+    "sourcePage": 196
   },
   {
     "id": "reanimate",
@@ -1949,7 +1949,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Heilung/TP"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 202
+    "sourcePage": 198
   },
   {
     "id": "sanguine-poppet",
@@ -1989,7 +1989,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Kontrolle"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 203
+    "sourcePage": 199
   },
   {
     "id": "serpent-tongue",
@@ -2031,7 +2031,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Verwandlung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 205
+    "sourcePage": 201
   },
   {
     "id": "suffocate",
@@ -2076,7 +2076,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Erschaffung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 206
+    "sourcePage": 202
   },
   {
     "id": "summon-sea-spirit",
@@ -2121,7 +2121,7 @@ export const sourceSpellRulesLevel0To3 = [
       "Bewegung"
     ],
     "source": "Grim Hollow 2025",
-    "sourcePage": 207
+    "sourcePage": 203
   },
   {
     "id": "acid-splash",

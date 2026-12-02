@@ -32,7 +32,7 @@ const rows: WeaponRow[] = [
   ["returning-club", "Rückkehrkeule", 1, 4, "bludgeoning", 2, 300, ["light", "thrown"], "", "Rückkehr", [20, 60]],
   ["sabre", "Säbel", 1, 8, "slashing", 2, 500, ["finesse"], "", "Schnell"],
   ["sheathed-staff", "Umhüllter Stab", 1, 6, "bludgeoning", 6, 500, ["versatile"], "Doppelwaffe, Mönchswaffe", "Umwerfen", undefined, 8],
-  ["side-handle-baton", "Seitengriff-Schlagstock", 1, 4, "bludgeoning", 2, 300, ["finesse", "light"], "", "Schnell"],
+  ["side-handle-baton", "Seitengriff-Schlagstock", 1, 4, "bludgeoning", 2, 500, ["finesse", "light"], "", "Schnell"],
   ["wrath-axe", "Zornesaxt", 2, 6, "slashing", 12, 750, ["heavy", "two-handed"], "Schaftangriff, Schwung 2W8", "Brutal"],
   ["wrath-maul", "Zorneshammer", 2, 6, "bludgeoning", 15, 750, ["heavy", "two-handed"], "Schaftangriff, Schwung 2W8", "Brutal"],
   ["arbalest", "Arbaleste", 2, 6, "piercing", 20, 750, ["ammunition", "heavy", "loading", "two-handed"], "Bolzen", "Starker Zug", [80, 300]],

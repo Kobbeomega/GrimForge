@@ -1259,3 +1259,42 @@ test("Calling Card und Extract Iron übernehmen keine Felder benachbarter Buchsp
   assert.doesNotMatch(iron.higherLevels ?? "", /Fiend Flesh|Schwefel/);
   assert.match(getSpellById("chains-of-beleth")!.description, /3W6 Wuchtschaden/);
 });
+
+test("Monsterjäger-Startpakete folgen der Buchauswahl A, B oder C", () => {
+  const draft = createEmptyCharacterDraft("Test");
+  draft.classId = "monster-hunter";
+  draft.backgroundId = "beast-hunter";
+  draft.backgroundStartingEquipment = "gold";
+  const build = (variant: string) => mapDraftToArchiveEntry({
+    ...draft, startingEquipmentSelections: [{ choiceId: "monster-hunter-starting-kit", optionId: "monster-hunter-kit-" + variant }],
+  }).inventory!;
+  const a = build("a"), b = build("b"), c = build("c");
+  assert.deepEqual([a.currency.gold, b.currency.gold, c.currency.gold], [55, 60, 210]);
+  assert.equal(a.items.find(({ id }) => id === "crossbow-bolts")?.quantity, 20);
+  assert.equal(b.items.find(({ id }) => id === "arrows")?.quantity, 20);
+  assert.ok(b.items.some(({ id }) => id === "beschlagene-lederruestung"));
+  assert.deepEqual(c.items, []);
+});
+
+test("Aberranter Schrecken gewährt beide Gaben auf Wandlungsstufe 1", () => {
+  const record = resolveCharacterTransformation({
+    transformationId: "aberrant-horror",
+    transformationStage: 1,
+    transformationFeatureIds: ["aberrant-horror-aberrant-mutation", "aberrant-horror-unstable-form"],
+  });
+  assert.equal(record.warning, undefined);
+  const automatic = record.features.filter(({ group }) => group === "automatic");
+  assert.equal(automatic.length, 2);
+  assert.match(automatic.find(({ id }) => id === "aberrant-horror-aberrant-mutation")!.description, /1W8/);
+});
+
+test("Quellwerte für Seitengriff-Schlagstock und Grim-Hollow-Zauberseiten", () => {
+  const baton = getEquipmentById("gh-side-handle-baton");
+  assert.ok(baton?.category === "weapon");
+  assert.deepEqual([baton.price, baton.weight, baton.damage.die], [500, 2, 4]);
+  assert.equal(getSpellById("calling-card")?.sourcePage, 188);
+  assert.equal(getSpellById("extract-iron")?.sourcePage, 191);
+  const hunter = fixture("monster-hunter", 6);
+  assert.match(calculateCharacterRules(createCharacterRuleInput(hunter)).classFeatures
+    .find(({ id }) => id === "monster-hunter-improved-grimoire")!.description, /19 oder 20/);
+});

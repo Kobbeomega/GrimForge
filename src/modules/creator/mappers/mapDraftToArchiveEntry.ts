@@ -154,6 +154,10 @@ export function mapDraftToArchiveEntry(
       backgroundEquipment,
     );
   const backgroundGold = getBackgroundStartingGold(backgroundEquipment);
+  const classGold = getStartingEquipment(draft)?.choices.reduce((total, choice) => {
+    const selection = draft.startingEquipmentSelections.find((entry) => entry.choiceId === choice.id);
+    return total + (choice.options.find((option) => option.id === selection?.optionId)?.gold ?? 0);
+  }, 0) ?? 0;
 
   const maximumHitPoints =
     calculateMaximumHitPoints({
@@ -309,7 +313,7 @@ ancestryUsesReducedSpeed:
       currency: {
         copper: 0,
         silver: 0,
-        gold: backgroundGold,
+        gold: backgroundGold + classGold,
       },
     },
 

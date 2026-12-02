@@ -361,7 +361,11 @@ export function CharacterCreator({
     const equipmentConfiguration =
       getStartingEquipment(creator.draft);
 
-    const unchangedLegacyKit = initialCharacter?.inventory && !initialCharacter.startingEquipmentSelections?.length &&
+    const unchangedLegacyKit = initialCharacter?.inventory &&
+      (!initialCharacter.startingEquipmentSelections?.length ||
+        (initialCharacter.classId === "monster-hunter" && !initialCharacter.startingEquipmentSelections.some(
+          ({ choiceId }) => choiceId === "monster-hunter-starting-kit",
+        ))) &&
       initialDraft?.classId === creator.draft.classId && initialDraft?.backgroundId === creator.draft.backgroundId &&
       JSON.stringify(initialDraft?.startingEquipmentSelections) === JSON.stringify(creator.draft.startingEquipmentSelections);
     if (equipmentConfiguration && !unchangedLegacyKit) {

@@ -13,6 +13,7 @@ export interface StartingEquipmentOption {
 
   equipment?: StartingEquipmentItem[];
   packIds?: string[];
+  gold?: number;
 }
 
 export interface EquipmentChoice {
@@ -753,97 +754,33 @@ export const startingEquipment:
       guaranteedPacks: [],
     },
     {
-  classId: "monster-hunter",
-
-  choices: [
-    {
-      id: "monster-hunter-armor",
-      title: "Rüstung",
-      options: [
-        option(
-          "monster-hunter-scale-mail",
-          "Schuppenpanzer",
-          [["scale-mail", 1]],
-        ),
-        option(
-          "monster-hunter-leather",
-          "Lederrüstung",
-          [["leather", 1]],
-        ),
-      ],
+      classId: "monster-hunter",
+      choices: [{
+        id: "monster-hunter-starting-kit",
+        title: "Startpaket des Monsterjägers",
+        options: [
+          {
+            ...option("monster-hunter-kit-a", "Paket A · Schuppenpanzer, Armbrust und 5 GM", [
+              ["scale-mail", 1], ["longsword", 1], ["light-crossbow", 1], ["crossbow-bolts", 20],
+            ]),
+            packIds: ["dungeoneers-pack"],
+            gold: 5,
+          },
+          {
+            ...option("monster-hunter-kit-b", "Paket B · Leder, Klingen, Langbogen und 10 GM", [
+              ["beschlagene-lederruestung", 1], ["scimitar", 1], ["shortsword", 1],
+              ["longbow", 1], ["arrows", 20], ["quiver", 1],
+            ]),
+            packIds: ["dungeoneers-pack"],
+            gold: 10,
+          },
+          { id: "monster-hunter-kit-c", title: "Paket C · 160 GM", gold: 160 },
+        ],
+      }],
+      guaranteedEquipment: [],
+      guaranteedPacks: [],
     },
 
-    {
-      id: "monster-hunter-primary",
-      title: "Primärwaffe",
-      options: [
-        option(
-          "monster-hunter-longsword",
-          "Langschwert",
-          [["longsword", 1]],
-        ),
-        option(
-          "monster-hunter-rapier",
-          "Rapier",
-          [["rapier", 1]],
-        ),
-        option(
-          "monster-hunter-greatsword",
-          "Großschwert",
-          [["greatsword", 1]],
-        ),
-      ],
-    },
-
-    {
-      id: "monster-hunter-secondary",
-      title: "Sekundärbewaffnung",
-      options: [
-        option(
-          "monster-hunter-shield",
-          "Schild",
-          [["shield", 1]],
-        ),
-        option(
-          "monster-hunter-light-crossbow",
-          "Leichte Armbrust",
-          [
-            ["light-crossbow", 1],
-            ["crossbow-bolts", 20],
-          ],
-        ),
-        option(
-          "monster-hunter-handaxes",
-          "Zwei Handäxte",
-          [["handaxe", 2]],
-        ),
-      ],
-    },
-
-    {
-      id: "monster-hunter-pack",
-      title: "Ausrüstungspaket",
-      options: [
-        packOption(
-          "monster-hunter-dungeoneer",
-          "Gewölbeforscherpaket",
-          "dungeoneers-pack",
-        ),
-        packOption(
-          "monster-hunter-explorer",
-          "Entdeckerpaket",
-          "explorers-pack",
-        ),
-      ],
-    },
-  ],
-
-  guaranteedEquipment: [
-    item("dagger", 1),
-  ],
-
-  guaranteedPacks: [],
-},
   ];
 
 function item(

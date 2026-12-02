@@ -12,6 +12,8 @@ export const monsterHunterFeatures: ClassFeature[] = [
     description: "Wenn eine sichtbare Kreatur innerhalb von 18 m ein Ziel für einen Angriff bestimmt, kannst du ihr mit deiner Reaktion zuvorkommen. Dein eigener Waffenangriff oder waffenloser Angriff muss aus deiner aktuellen Position möglich sein. Bei einem Fehlschlag erhältst du die Reaktion zurück." },
   { id: "monster-hunter-expert-strike", name: "Gezielter Meisterschlag", level: 5, kind: "passive",
     description: "Du darfst deinen IN-Modifikator zusätzlich auf Angriffs- und Schadenswürfe mit Waffen und waffenlosen Angriffen anwenden. Du erhältst außerdem eine dritte Waffenmeisterschaft." },
+  { id: "monster-hunter-improved-grimoire", name: "Verbessertes Monstergrimoire", level: 6, kind: "passive",
+    description: "Ergänze einen dritten, bisher nicht gewählten Kreaturentyp. Gegen Kreaturen der verzeichneten Typen treffen deine Waffenangriffe und waffenlosen Angriffe bei einer natürlichen 19 oder 20 kritisch." },
   { id: "monster-hunter-knowledgeable-defense", name: "Sachkundige Verteidigung", level: 9, kind: "passive",
     description: "Zwingt dich ein Kreaturentyp aus deinem Monstergrimoire zu einem Rettungswurf, kannst du stattdessen einen IN-Rettungswurf ablegen." },
 ];
