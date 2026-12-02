@@ -156,7 +156,7 @@ export function CharacterPrintSheets({ character }: CharacterPrintViewProps) {
     <div className="character-print-root" aria-hidden="true">
       {/* PAGE 1 — table-ready core sheet */}
       <section className="print-sheet print-sheet--core">
-        <PrintBanner title={character.name || "Unbenannter Charakter"} subtitle={identitySubtitle || "GRIMFORGE · CHARAKTERAKTE"} />
+        <PrintBanner title={character.name || "Unbenannter Charakter"} subtitle={identitySubtitle} />
 
         <div className="print-identity-strip">
           <PrintField label="Klasse & Stufe" value={`${character.className || "—"} ${character.level}`} />
@@ -590,7 +590,16 @@ export function CharacterPrintSheets({ character }: CharacterPrintViewProps) {
 }
 
 function PrintBanner({ title, subtitle }: { title: string; subtitle: string }) {
-  return <header className="print-banner"><span>{subtitle}</span><h1>{title}</h1></header>;
+  return (
+    <header className="print-banner">
+      <div className="print-banner__masthead">
+        <strong>GrimForge</strong>
+        <span>Charakterakte</span>
+      </div>
+      <h1>{title}</h1>
+      {subtitle && <p>{subtitle}</p>}
+    </header>
+  );
 }
 function PrintField({ label, value }: { label: string; value: string | number }) {
   return <div className="print-field"><span>{label}</span><strong>{value}</strong></div>;
