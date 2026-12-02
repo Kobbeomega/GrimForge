@@ -1,3 +1,4 @@
+import { getBackgroundStartingToolChoice } from "../../../compendium/backgrounds/startingTools";
 import { weaponDamageLabel } from "../../../compendium/equipment";
 import {
   ancestries,
@@ -44,6 +45,7 @@ import { CURRENT_CHARACTER_SCHEMA_VERSION, resolveBackgroundInventory } from "..
 import {
   calculateMaximumHitPoints,
   buildHitPointsPerLevel,
+  hulkingCurseHitPointBonus,
 } from "../../../rules/hitPoints";
 
 export function mapDraftToArchiveEntry(
@@ -135,7 +137,16 @@ export function mapDraftToArchiveEntry(
   const timestamp =
     new Date().toISOString();
 
-  const backgroundEquipment = selectedBackground?.equipment ?? [];
+  const backgroundStartingEquipment = selectedBackground?.source === "grim-hollow-2025"
+    ? draft.backgroundStartingEquipment === "gold" ? "gold" : "package"
+    : undefined;
+  const toolChoice = getBackgroundStartingToolChoice(draft.backgroundId);
+  const backgroundStartingTool = toolChoice?.options.find((name) => name === draft.backgroundStartingTool);
+  const backgroundEquipment = backgroundStartingEquipment === "gold"
+    ? ["50 GM"]
+    : (selectedBackground?.equipment ?? []).map((name) =>
+        backgroundStartingTool && name === toolChoice?.packageItem ? backgroundStartingTool : name,
+      );
   const inventoryItems =
     createStartingInventoryItems(
       draft,
@@ -151,6 +162,7 @@ export function mapDraftToArchiveEntry(
       constitution:
         effectiveAbilityScores.constitution,
       bonusPerLevel: buildHitPointsPerLevel(draft),
+      flatBonus: hulkingCurseHitPointBonus(draft),
     });
 
   return {
@@ -206,6 +218,9 @@ ancestryUsesReducedSpeed:
     backgroundId:
       selectedBackground?.id,
 
+    backgroundStartingEquipment,
+    backgroundStartingTool,
+
     backgroundName:
       selectedBackground?.name,
 
@@ -219,7 +234,7 @@ ancestryUsesReducedSpeed:
     toolProficiencies:
       selectedBackground
         ? [
-            ...selectedBackground.toolProficiencies,
+            ...(backgroundStartingTool ? [backgroundStartingTool] : selectedBackground.toolProficiencies),
             ...(subclassProficiencies?.tools ?? []),
             ...(battleMasterTool ? [battleMasterTool] : []),
           ]

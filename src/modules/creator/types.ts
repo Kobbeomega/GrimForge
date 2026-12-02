@@ -136,6 +136,8 @@ export interface CharacterCreatorDraft {
   ancestryUsesReducedSpeed: boolean;
 
   backgroundId: string;
+  backgroundStartingEquipment?: "package" | "gold";
+  backgroundStartingTool?: string;
 
   classId: string;
   subclassId: string;

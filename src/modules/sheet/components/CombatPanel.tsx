@@ -33,6 +33,7 @@ interface CombatPanelProps {
   ) => void;
 
   includeSpellcasting?: boolean;
+  onInventoryChange?: (inventory: CharacterInventory) => void;
 }
 
 export function CombatPanel({
@@ -40,6 +41,7 @@ export function CombatPanel({
   inventory,
   onSpellcastingChange,
   includeSpellcasting = true,
+  onInventoryChange,
 }: CombatPanelProps) {
   const weapons =
     getEquippedWeaponAttacks(
@@ -189,6 +191,28 @@ export function CombatPanel({
                     ),
                   )}
                 </div>
+                {weapon.magazine && onInventoryChange && (
+                  <div className="compact-weapon-row__secondary">
+                    <label>Magazin · {weapon.magazine.capacity} Schuss
+                      <select value={weapon.magazine.rounds} onChange={(event) => {
+                        const magazineRounds = Number(event.target.value);
+                        onInventoryChange({
+                          ...inventory,
+                          items: inventory.items.map((item) => item.id === weapon.id ? { ...item, magazineRounds } : item),
+                        });
+                      }}>
+                        {Array.from({ length: weapon.magazine.capacity + 1 }, (_, rounds) => <option key={rounds} value={rounds}>{rounds} geladen</option>)}
+                      </select>
+                    </label>
+                    <button type="button" className="grim-button" disabled={weapon.magazine.rounds === 0} onClick={() => {
+                      const spent = (weapon.magazine?.rounds ?? 0) - 1;
+                      onInventoryChange({
+                        ...inventory,
+                        items: inventory.items.map((item) => item.id === weapon.id ? { ...item, magazineRounds: spent } : item),
+                      });
+                    }}>Schuss verbrauchen</button>
+                  </div>
+                )}
               </article>
             ))}
           </div>

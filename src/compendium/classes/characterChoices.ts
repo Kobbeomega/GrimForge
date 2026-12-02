@@ -38,6 +38,25 @@ const monsterLanguages: ReadonlyArray<readonly [id: string, name: string, ...lan
 
 export const characterPathChoices: CharacterPathChoiceDefinition[] = [
   {
+    id: "wretched-blood-ties", classId: "sorcerer", subclassId: "wretched-bloodline",
+    name: "Blutsbande", description: "Wähle die Herkunft deines Fluchs.", level: 3, choose: 1,
+    options: [
+      { id: "fey", name: "Feenwesen", description: "Deine Blutsbande schützen dich während der Konzentration vor Feenwesen." },
+      { id: "fiend", name: "Unhold", description: "Deine Blutsbande schützen dich während der Konzentration vor Unholden." },
+      { id: "undead", name: "Untoter", description: "Deine Blutsbande schützen dich während der Konzentration vor Untoten." },
+    ],
+  },
+  {
+    id: "wretched-curse", classId: "sorcerer", subclassId: "wretched-bloodline",
+    name: "Elender Fluch", description: "Wähle das Erbe deiner Blutlinie.", level: 3, choose: 1,
+    options: [
+      { id: "hulking", name: "Massig", description: "+1 maximales TP beim Erhalt und je weiterer Zaubererstufe. Zähle für Traglast als eine Größenkategorie größer. Nachteil auf GE (Heimlichkeit), wenn du dich leise bewegen willst." },
+      { id: "nocturnal", name: "Nachtaktiv", description: "Normale Sicht in dämmrigem Licht und magischer oder nichtmagischer Dunkelheit bis 36 m. Nachteil auf sichtbasierte WE (Wahrnehmung) im Sonnenlicht." },
+      { id: "plaguebearer", name: "Pesttragend", description: "Immunität gegen Vergiftet, Resistenz gegen nekrotischen Schaden. Nachteil auf CH (Überzeugen), um einen gleichgültigen Humanoiden innerhalb von 1,5 m zu beeinflussen." },
+    ],
+  },
+
+  {
     id: "monster-hunter-grimoire-types", classId: "monster-hunter", name: "Monstergrimoire · Kreaturentypen",
     description: "Wähle zwei Kreaturentypen für dein Grimoire.", level: 1, choose: 2,
     options: monsterLanguages.map(([id, name]) => ({ id, name, description: "Dieser Typ erhält einen Eintrag in deinem Grimoire." })),

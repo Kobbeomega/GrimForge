@@ -63,6 +63,8 @@ export interface WeaponItem
 
   advancedMastery?: string;
 
+  magazineCapacity?: number;
+
   usesStrengthAtRange?: boolean;
 
   damage: DamageDice;

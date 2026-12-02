@@ -6,7 +6,8 @@ const f = (
   description: string,
   level: number,
   kind: ClassFeatureKind = "passive",
-): ClassFeature => ({ id, name, description, level, kind });
+  resource?: ClassFeature["resource"],
+): ClassFeature => ({ id, name, description, level, kind, resource });
 
 const gh = (
   id: string,
@@ -194,8 +195,13 @@ export const grimHollowSubclassesByClassId: Record<string, CharacterSubclass[]> 
     ]),
     gh("sanguine-thief", "Sanguinischer Dieb", "Verbindet Hinterhalt, Magie und geraubte Blutkraft.", [
       f("sanguine-thief-spellcasting", "Zauberwirken", "Drittelzauberwirker mit IN: 3 Zaubertricks und 3 vorbereitete Magier-/Sangromantiezauber auf Stufe 3; auf Stufe 10 ein vierter Zaubertrick und 7 vorbereitete Zauber.", 3),
-      f("sanguine-thief-power", "Gestohlene Kraft", "Pool aus W8-Sangromantiewürfeln in Höhe deiner Hinterhältiger-Angriff-Würfel; sie können bei Sangromantie Trefferwürfel ersetzen.", 3, "resource"),
-      f("sanguine-thief-steal", "Blut stehlen", "Bei Hinterhältigem Angriff einen Sangromantiewürfel wiederherstellen oder blutend als Heilung würfeln; Anwendungen = IN pro lange Rast.", 3),
+      f("sanguine-thief-power", "Gestohlene Kraft", "Pool aus W8-Sangromantiewürfeln in Höhe deiner Hinterhältiger-Angriff-Würfel; sie können bei Sangromantie Trefferwürfel ersetzen. Alle Würfel kehren bei langer Rast zurück.", 3, "resource", {
+        id: "sanguine-thief-dice", name: "Sangromantiewürfel (W8)",
+        amount: { kind: "level-table", values: { 3: 2, 5: 3, 7: 4, 9: 5, 11: 6, 13: 7, 15: 8, 17: 9, 19: 10 } }, recharge: "long-rest",
+      }),
+      f("sanguine-thief-steal", "Blut stehlen", "Bei Hinterhältigem Angriff einen Sangromantiewürfel wiederherstellen oder blutend als Heilung würfeln; Anwendungen in Höhe des IN-Modifikators (mindestens eine) pro langer Rast.", 3, "resource", {
+        id: "sanguine-thief-steal-uses", name: "Blut stehlen", amount: "ability-modifier", abilityId: "intelligence", recharge: "long-rest",
+      }),
       f("sanguine-thief-blades", "Blutige Klingen", "Nach langer Rast bis zu zwei Treffer-/Sangromantiewürfel in Blutdolche umwandeln; sie sind Fokus und verursachen bei kritischen Treffern zusätzliche W8.", 9),
     ]),
   ],
@@ -215,7 +221,7 @@ export const grimHollowSubclassesByClassId: Record<string, CharacterSubclass[]> 
     ]),
     gh("wretched-bloodline", "Elende Blutlinie", "Wendet einen vererbten Feen-, Unhold- oder Untotenfluch gegen Feinde.", [
       f("wretched-bad-luck", "Pechbringer", "Bonusaktion: sichtbares Ziel in 9 m hat Nachteil auf den nächsten W20-Test; pro kurze/lange Rast oder für 1 Zaubereipunkt erneut.", 3, "bonus-action"),
-      f("wretched-blood-ties", "Blutsbande", "Böses und Gutes entdecken stets vorbereitet und ohne Platz; wähle Feenwesen, Unhold oder Untoter für Schutz während der Konzentration.", 3),
+      f("wretched-blood-ties", "Blutsbande", "Böses und Gutes entdecken ist stets vorbereitet. Einmal pro kurzer oder langer Rast ohne Zauberplatz wirkbar. Während du darauf konzentriert bist, haben Kreaturen des gewählten Typs Nachteil auf Angriffe gegen dich und können dich nicht besetzen, bezaubern oder verängstigen.", 3),
       f("wretched-curse", "Elender Fluch", "Wähle massig (mehr TP/Tragkraft), nachtaktiv (120 Fuß Dunkelsicht) oder pesttragend (Immunität gegen vergiftet, Nekrotisch-Resistenz) samt jeweiligem Nachteil.", 3),
       f("wretched-share", "Die Bürde teilen", "Fluch als stets vorbereiteten Zauber für 3 Zaubereipunkte ohne Konzentration und mit 18 m Reichweite wirken.", 6),
     ]),

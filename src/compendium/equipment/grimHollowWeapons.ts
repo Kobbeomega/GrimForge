@@ -95,6 +95,7 @@ export const grimHollowWeapons: WeaponItem[] = rows.map(
     weaponCategory: "martial",
     advanced: true,
     advancedMastery: mastery,
+    magazineCapacity: Number(techniques.match(/Magazin \((\d+)\)/)?.[1]) || undefined,
     usesStrengthAtRange: techniques.includes("Unhandlich"),
     damage: { dice, die, type },
     range: range && { normal: range[0], long: range[1] },

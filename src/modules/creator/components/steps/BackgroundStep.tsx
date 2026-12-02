@@ -1,3 +1,4 @@
+import { getBackgroundStartingToolChoice } from "../../../../compendium/backgrounds/startingTools";
 import { useState } from "react";
 import "./compact-choices.css";
 import { backgrounds } from "../../../../compendium/backgrounds";
@@ -5,6 +6,10 @@ import { skillsById } from "../../../../compendium/skills";
 
 interface BackgroundStepProps {
   selectedBackgroundId: string;
+  startingTool?: string;
+  onStartingToolChange: (choice: string) => void;
+  startingEquipment: "package" | "gold";
+  onStartingEquipmentChange?: (choice: "package" | "gold") => void;
   onSelectBackground: (backgroundId: string) => void;
 }
 
@@ -26,6 +31,10 @@ const abilityLabels: Record<string, string> = {
 
 export function BackgroundStep({
   selectedBackgroundId,
+  startingTool,
+  onStartingToolChange,
+  startingEquipment,
+  onStartingEquipmentChange,
   onSelectBackground,
 }: BackgroundStepProps) {
   const [query, setQuery] = useState("");
@@ -34,6 +43,8 @@ export function BackgroundStep({
   const selectedBackground = backgrounds.find(
     (background) => background.id === selectedBackgroundId,
   );
+
+  const toolChoice = getBackgroundStartingToolChoice(selectedBackgroundId);
 
   return (
     <section className="creator-section creator-dossier-step">
@@ -150,6 +161,24 @@ export function BackgroundStep({
         })}
       </div>
 
+      {toolChoice && (
+        <label className="grim-field">
+          <span>Werkzeug-, Instrument- oder Spielset-Übung</span>
+          <select value={startingTool ?? ""} onChange={(event) => onStartingToolChange(event.target.value)}>
+            <option value="">Bitte wählen</option>
+            {toolChoice.options.map((name) => <option key={name}>{name}</option>)}
+          </select>
+        </label>
+      )}
+      {selectedBackground?.source === "grim-hollow-2025" && onStartingEquipmentChange && (
+        <fieldset className="creator-selection-summary">
+          <legend>Startausrüstung des Hintergrunds</legend>
+          <label><input type="radio" name="background-equipment" checked={startingEquipment === "package"}
+            onChange={() => onStartingEquipmentChange("package")} /> Paket A · {selectedBackground.equipment.join(" · ")}</label>
+          <label><input type="radio" name="background-equipment" checked={startingEquipment === "gold"}
+            onChange={() => onStartingEquipmentChange("gold")} /> Paket B · 50 GM</label>
+        </fieldset>
+      )}
       {selectedBackground && (
         <aside className="creator-selection-summary" aria-live="polite">
           <div className="creator-selection-summary__mark" aria-hidden="true">

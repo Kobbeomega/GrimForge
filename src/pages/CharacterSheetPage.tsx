@@ -1,3 +1,4 @@
+import { getBackgroundById } from "../compendium/backgrounds";
 import { useState } from "react";
 import { DeathSavesPanel } from "../modules/sheet/components/DeathSavesPanel";
 import { LevelUpPanel } from "../modules/level-up/LevelUpPanel";
@@ -463,9 +464,17 @@ export function CharacterSheetPage({
     setLevelUpNotice((character.inspiration ?? false) ? "Inspiration verbraucht." : "Inspiration markiert.");
   }
 
+  function getRestExhaustionChanges(amount: number): Partial<CharacterArchiveEntry> {
+    if (getBackgroundById(character.backgroundId ?? "")?.originFeat !== "Überlebender" || exhaustionLevel === 0) return {};
+    const remaining = Math.max(0, exhaustionLevel - amount);
+    const conditions = (character.conditionIds ?? []).filter((id) => id !== "exhaustion");
+    return { exhaustionLevel: remaining, conditionIds: remaining > 0 ? [...conditions, "exhaustion"] : conditions };
+  }
+
   function handleShortRest() {
     const rules = calculateCharacterRules(createCharacterRuleInput(character));
     updateCharacter({
+      ...getRestExhaustionChanges(1),
       ...(derivedStats.spellcasting.pactSlots && character.spellcasting ? { spellcasting: { ...character.spellcasting, slots: { ...character.spellcasting.slots, spentPactSlots: 0 } } } : {}),
       spentClassResources: restoreClassResourcesByRest({
         resources: rules.classResources,
@@ -484,6 +493,7 @@ export function CharacterSheetPage({
       );
 
     updateCharacter({
+      ...getRestExhaustionChanges(2),
       deathSaves: { successes: 0, failures: 0 },
       vitals: {
         ...vitals,
@@ -676,6 +686,7 @@ export function CharacterSheetPage({
             <CombatPanel
               character={character}
               inventory={inventory}
+              onInventoryChange={updateInventory}
               onSpellcastingChange={
                 updateSpellcasting
               }
@@ -807,6 +818,7 @@ function CharacterOverview({
   onResetDeathSaves,
   onExhaustionChange,
 }: CharacterOverviewProps) {
+  const deathbound = getBackgroundById(character.backgroundId ?? "")?.originFeat === "Todesgebunden";
   const weight = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 2 });
 
   return (
@@ -826,10 +838,10 @@ function CharacterOverview({
       />
 
       {vitals.currentHitPoints === 0 ?
-        <DeathSavesPanel vitals={vitals} saves={deathSaves} onMark={onMarkDeathSave}
+        <DeathSavesPanel deathbound={deathbound} vitals={vitals} saves={deathSaves} onMark={onMarkDeathSave}
           onReset={onResetDeathSaves} /> :
         <details className="gf-status-disclosure"><summary>Todesrettungswürfe (bei 0 TP)</summary>
-          <DeathSavesPanel vitals={vitals} saves={deathSaves} onMark={onMarkDeathSave}
+          <DeathSavesPanel deathbound={deathbound} vitals={vitals} saves={deathSaves} onMark={onMarkDeathSave}
             onReset={onResetDeathSaves} />
         </details>}
       <section className="gf-exhaustion" aria-label="Erschöpfung verwalten">

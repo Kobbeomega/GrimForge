@@ -18,6 +18,13 @@ export function ancestryHitPointsPerLevel(character: { ancestryId?: string; ance
   return character.ancestryId === "dwarf" && character.ancestryVariantId === "hill-dwarf" ? 1 : 0;
 }
 
+export function hulkingCurseHitPointBonus(character: {
+  classId?: string; subclassId?: string; level: number; pathChoices?: Record<string, string | string[]>;
+}): number {
+  return character.classId === "sorcerer" && character.subclassId === "wretched-bloodline" &&
+    character.pathChoices?.["wretched-curse"] === "hulking" ? Math.max(0, character.level - 2) : 0;
+}
+
 export function buildHitPointsPerLevel(character: {
   classId?: string; subclassId?: string; ancestryId?: string; ancestryVariantId?: string;
 }): number {

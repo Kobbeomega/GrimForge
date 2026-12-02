@@ -1,3 +1,4 @@
+import { bucklerAttack } from "../../../compendium/equipment/grimHollowEquipment";
 import { advancedWeaponTraining } from "../../../compendium/feats/feats";
 import {
   classes,
@@ -32,6 +33,7 @@ import type {
 } from "../../archives/types";
 
 export interface WeaponAttackSummary {
+  magazine?: { capacity: number; rounds: number };
   id: string;
   name: string;
   quantity: number;
@@ -83,6 +85,7 @@ const weaponProficiencyAliases: Record<string, string[]> = {
   schleuder: ["Schleudern"],
   club: ["Keulen", "Knüppel"],
   dagger: ["Dolche"],
+  "gh-concealed-blade": ["Dolche"],
   dart: ["Wurfpfeile"],
   greatclub: ["Zweihändige Keulen", "Einfache Waffen"],
   handaxe: ["Handäxte"],
@@ -109,23 +112,9 @@ export function getEquippedWeaponAttacks(
 ): WeaponAttackSummary[] {
   return inventory.items.flatMap(
     (inventoryItem) => {
-      if (
-        !inventoryItem.equipped ||
-        inventoryItem.quantity <= 0 ||
-        inventoryItem.category !== "weapon"
-      ) {
-        return [];
-      }
-
-      const definition =
-        resolveInventoryItem(inventoryItem);
-
-      if (
-        !definition ||
-        definition.category !== "weapon"
-      ) {
-        return [];
-      }
+      if (!inventoryItem.equipped || inventoryItem.quantity <= 0) return [];
+      const definition = getInventoryAttackDefinition(inventoryItem);
+      if (!definition) return [];
 
       return [
         createWeaponAttackSummary(
@@ -140,14 +129,20 @@ export function getEquippedWeaponAttacks(
   );
 }
 
+function getInventoryAttackDefinition(item: CharacterInventory["items"][number]): WeaponItem | undefined {
+  const definition = resolveInventoryItem(item);
+  if (definition?.category === "weapon" && item.category === "weapon") return definition;
+  if (definition?.category === "shield" && definition.id === bucklerAttack.id) return bucklerAttack;
+}
+
 /** Reference values for a printed arsenal, without applying loadout-dependent damage bonuses. */
 export function getInventoryWeaponAttacks(character: CharacterArchiveEntry, inventory: CharacterInventory) {
-  return inventory.items.filter(item=>item.category==="weapon" && item.quantity>0).map(item=>{
-    const definition=resolveInventoryItem(item);
-    const attack=definition?.category==="weapon"
-      ? createWeaponAttackSummary(character,definition,item.quantity,inventory,item,true)
-      : undefined;
-    return {item,attack};
+  return inventory.items.flatMap((item) => {
+    if (item.quantity <= 0) return [];
+    const definition = getInventoryAttackDefinition(item);
+    if (!definition && item.category !== "weapon") return [];
+    const attack = definition && createWeaponAttackSummary(character, definition, item.quantity, inventory, item, true);
+    return [{ item, attack }];
   });
 }
 
@@ -247,6 +242,10 @@ function createWeaponAttackSummary(
 
   return {
     id: inventoryItem.id,
+    magazine: weapon.magazineCapacity ? {
+      capacity: weapon.magazineCapacity,
+      rounds: Math.max(0, Math.min(weapon.magazineCapacity, inventoryItem.magazineRounds ?? 0)),
+    } : undefined,
     name: inventoryItem.name,
     quantity,
     abilityId: calculation.abilityId,
