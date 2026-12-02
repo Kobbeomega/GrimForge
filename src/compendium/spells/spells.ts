@@ -1,3 +1,4 @@
+import { grimHollowHighLevel } from "./grimHollowHighLevel";
 import { grimHollowLevel6 } from "./grimHollowLevel6";
 import { spellFact } from "./spellFact";
 import type {
@@ -1401,7 +1402,7 @@ function applySpellMechanics(spell: SpellDefinition): SpellDefinition {
 }
 
 /** Zentrale, deduplizierte Zauber-Registry für Creator, Sheet und Compendium. */
-export const spells: SpellDefinition[] = [...curatedSpells, ...importedSpells].map(applySpellMechanics).concat(grimHollowLevel6)
+export const spells: SpellDefinition[] = [...curatedSpells, ...importedSpells].map(applySpellMechanics).concat(grimHollowLevel6, grimHollowHighLevel)
   .sort((a, b) => a.level - b.level || a.name.localeCompare(b.name, "de"));
 
 export const spellRegistry = new Map(spells.map((spell) => [spell.id, spell]));

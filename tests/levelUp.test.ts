@@ -1312,3 +1312,27 @@ test("Pflichtmakel werden auch in Altakten ohne gespeicherte Wahl aktiviert", ()
   ]);
   assert.match(record.features.find(({ id }) => id === "lycanthrope-wolf-hybrid")!.description, /1W8/);
 });
+
+test("Grim Hollow: alle Zaubergrade sind in der zentralen Registry vertreten", () => {
+  const high = spells.filter((spell) => spell.sourceLabel === "Grim Hollow Player’s Guide (2025)" && spell.level >= 6);
+  assert.deepEqual([6, 7, 8, 9].map((level) => high.filter((spell) => spell.level === level).length), [7, 5, 6, 4]);
+  for (const spell of high) {
+    assert.equal(getSpellById(spell.id), spell);
+    assert.ok(spell.classIds.every((classId) => getSpellsForClass(classId).includes(spell)));
+  }
+  assert.match(getSpellById("perfection")!.description, /Zabriel/);
+  assert.match(getSpellById("red-rain")!.description, /8 Trefferwürfel/);
+});
+
+test("PHB-Sonderwaffen zeigen ihre Regeln auch auf dem Spielbogen", () => {
+  const character = fixture("fighter");
+  const base = { category: "weapon" as const, quantity: 1, equipped: true, weight: 3, notes: "", createdAt: "", updatedAt: "" };
+  const inventory = { ...character.inventory!, items: [
+    { ...base, id: "netz", name: "Netz" },
+    { ...base, id: "lanze", name: "Lanze" },
+  ] };
+  const attacks = getEquippedWeaponAttacks(character, inventory);
+  assert.match(attacks.find(({ name }) => name === "Netz")!.details, /SG 10/);
+  assert.match(attacks.find(({ name }) => name === "Lanze")!.details, /Ohne Reittier/);
+  assert.equal(getEquipmentById("blowgun-needles")!.price * 50, 1);
+});
