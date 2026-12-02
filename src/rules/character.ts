@@ -91,6 +91,7 @@ export interface CharacterRuleInput {
   expertiseSkillIds?: readonly SkillId[];
   baseSpeed: number;
   classMovementBonus?: number;
+  equipmentMovementPenalty?: number;
   usesReducedSpeed?: boolean;
   armorClass?: Omit<
     ArmorClassInput,
@@ -327,7 +328,7 @@ export function calculateCharacterRules(
             .usesReducedSpeed ??
           false,
         flatBonus:
-          featSpeedBonus + (input.classMovementBonus ?? 0),
+          featSpeedBonus + (input.classMovementBonus ?? 0) - (input.equipmentMovementPenalty ?? 0),
       }),
     spellcasting:
       calculateClassSpellcasting({

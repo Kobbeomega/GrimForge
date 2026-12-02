@@ -19,11 +19,17 @@ export function createCharacterRuleInput(
   let armor: "none" | "shield" | "armor" | "heavy" = "none";
   let armorRules: NonNullable<CharacterRuleInput["armorClass"]>["armor"];
   let shieldBonus = 0;
+  let equipmentMovementPenalty = 0;
+  const abilityScores = { ...defaultAbilityScores, ...character.abilityScores };
   for (const item of character.inventory?.items ?? []) {
     if (!item.equipped || item.quantity <= 0) continue;
     const definition = resolveInventoryItem(item);
     if (definition?.category === "shield") {
-      shieldBonus = Math.max(shieldBonus, definition.armorClass);
+      if (abilityScores.strength < (definition.strengthRequirement ?? 0)) continue;
+      if (definition.armorClass > shieldBonus) {
+        shieldBonus = definition.armorClass;
+        equipmentMovementPenalty = definition.movementPenalty ?? 0;
+      }
       if (armor === "none") armor = "shield";
     } else if (definition?.category === "armor" && !armorRules) {
       armor = definition.dexterityModifier ? "armor" : "heavy";
@@ -42,10 +48,7 @@ export function createCharacterRuleInput(
     pathChoices: { ...(character.pathChoices ?? {}) },
     level:
       character.level,
-    abilityScores: {
-      ...defaultAbilityScores,
-      ...character.abilityScores,
-    },
+    abilityScores,
     proficientSkillIds: [
       ...(
         character
@@ -68,6 +71,7 @@ export function createCharacterRuleInput(
         .ancestryUsesReducedSpeed ??
       false,
     classMovementBonus: getClassMovementBonus(character.classId ?? "", character.level, armor),
+    equipmentMovementPenalty,
     hitPointBonusPerLevel: ancestryHitPointsPerLevel(character),
     armorClass: {
       armor: armorRules,

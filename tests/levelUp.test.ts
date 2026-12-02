@@ -1072,3 +1072,29 @@ test("Katalogeinträge mit eigener Inventar-ID und Hintergrundmengen bleiben auf
   assert.ok(result[0].weight>1.8);
   assert.equal(resolveInventoryItem({...result[0],id:"unique-id",catalogId:"grappling-hook"})?.price,2);
 });
+
+test("Grim-Hollow-Turmschild wirkt nur ausgerüstet und ab Stärke 15", () => {
+  const character = fixture();
+  const item = {
+    id: "shield-test",
+    catalogId: "gh-tower-shield",
+    name: "Turmschild",
+    category: "armor" as const,
+    quantity: 1,
+    equipped: true,
+    weight: 50,
+    notes: "",
+    createdAt: "",
+    updatedAt: "",
+  };
+  character.inventory!.items = [item];
+  const stats = () => getCharacterDerivedStats(character, getCharacterInventory(character));
+  assert.equal(stats().speed, 9);
+  assert.equal(stats().armorClass, 10);
+  character.abilityScores!.strength = 15;
+  assert.equal(stats().speed, 6);
+  assert.equal(stats().armorClass, 13);
+  item.equipped = false;
+  assert.equal(stats().speed, 9);
+  assert.equal(stats().armorClass, 10);
+});
