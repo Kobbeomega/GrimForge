@@ -1,7 +1,8 @@
 import type { CharacterVitals, DeathSaves } from "../../archives/types";
 
-export function DeathSavesPanel({ vitals, saves, onMark, onReset }: {
+export function DeathSavesPanel({ vitals, saves, onMark, onReset, deathbound = false }: {
   vitals: CharacterVitals;
+  deathbound?: boolean;
   saves: DeathSaves;
   onMark: (type: "success" | "failure") => void;
   onReset: () => void;
@@ -13,6 +14,7 @@ export function DeathSavesPanel({ vitals, saves, onMark, onReset }: {
       <h3>Todesrettungswürfe</h3>
       <span>{!active ? "Nur bei 0 TP erforderlich" : saves.successes >= 3 ? "Stabil (0 TP)" : saves.failures >= 3 ? "3 Fehlschläge · SL entscheiden lassen" : "Bei 0 TP"}</span>
     </div>
+    {active && !finished && deathbound && saves.failures === 2 && <p role="status">Todesgebunden: Vorteil auf Todesrettungswürfe.</p>}
     <div className="gf-death-saves__tracks">
       <div><strong>Erfolge</strong><span aria-label={`${saves.successes} von 3 Erfolgen`}>{[1, 2, 3].map((value) => <span key={value} className={value <= saves.successes ? "gf-death-saves__success" : ""} aria-hidden="true" />)}</span>
         <button type="button" disabled={!active || finished} onClick={() => onMark("success")}>+ Erfolg</button></div>

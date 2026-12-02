@@ -141,6 +141,7 @@ export function mapArchiveEntryToDraft(
     backgroundId:
       character.backgroundId ?? "",
     backgroundStartingEquipment: character.backgroundStartingEquipment,
+    backgroundStartingTool: character.backgroundStartingTool,
 
     /*
      * Klasse

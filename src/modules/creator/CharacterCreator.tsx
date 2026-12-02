@@ -1,3 +1,4 @@
+import { getBackgroundStartingToolChoice } from "../../compendium/backgrounds/startingTools";
 import { ChapterHeader } from "../../components/ui/ChapterHeader";
 import { GrimButton } from "../../components/ui/GrimButton";
 import { PaperPage } from "../../components/ui/PaperPage";
@@ -211,6 +212,14 @@ export function CharacterCreator({
         "background",
       );
 
+      return;
+    }
+
+    const backgroundToolChoice = getBackgroundStartingToolChoice(creator.draft.backgroundId);
+    if (backgroundToolChoice && (!initialCharacter || initialDraft?.backgroundId !== creator.draft.backgroundId) &&
+      !backgroundToolChoice.options.some((option) => option === creator.draft.backgroundStartingTool)) {
+      window.alert("Wähle die Werkzeug-, Instrument- oder Spielset-Übung deines Hintergrunds.");
+      creator.setCurrentStep("background");
       return;
     }
 
@@ -605,6 +614,9 @@ export function CharacterCreator({
       case "background":
         return (
           <BackgroundStep
+            startingTool={creator.draft.backgroundStartingTool}
+            onStartingToolChange={(backgroundStartingTool) =>
+              creator.updateDraft((draft) => ({ ...draft, backgroundStartingTool }))}
             startingEquipment={creator.draft.backgroundStartingEquipment ?? "package"}
             onStartingEquipmentChange={initialCharacter ? undefined : (backgroundStartingEquipment) =>
               creator.updateDraft((draft) => ({ ...draft, backgroundStartingEquipment }))}
@@ -621,6 +633,7 @@ export function CharacterCreator({
 
                   backgroundId,
                   backgroundStartingEquipment: undefined,
+                  backgroundStartingTool: undefined,
 
                   classSkillProficiencies:
                     [],

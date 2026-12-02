@@ -686,6 +686,7 @@ export function CharacterSheetPage({
             <CombatPanel
               character={character}
               inventory={inventory}
+              onInventoryChange={updateInventory}
               onSpellcastingChange={
                 updateSpellcasting
               }
@@ -817,6 +818,7 @@ function CharacterOverview({
   onResetDeathSaves,
   onExhaustionChange,
 }: CharacterOverviewProps) {
+  const deathbound = getBackgroundById(character.backgroundId ?? "")?.originFeat === "Todesgebunden";
   const weight = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 2 });
 
   return (
@@ -836,10 +838,10 @@ function CharacterOverview({
       />
 
       {vitals.currentHitPoints === 0 ?
-        <DeathSavesPanel vitals={vitals} saves={deathSaves} onMark={onMarkDeathSave}
+        <DeathSavesPanel deathbound={deathbound} vitals={vitals} saves={deathSaves} onMark={onMarkDeathSave}
           onReset={onResetDeathSaves} /> :
         <details className="gf-status-disclosure"><summary>Todesrettungswürfe (bei 0 TP)</summary>
-          <DeathSavesPanel vitals={vitals} saves={deathSaves} onMark={onMarkDeathSave}
+          <DeathSavesPanel deathbound={deathbound} vitals={vitals} saves={deathSaves} onMark={onMarkDeathSave}
             onReset={onResetDeathSaves} />
         </details>}
       <section className="gf-exhaustion" aria-label="Erschöpfung verwalten">

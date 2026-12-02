@@ -137,6 +137,7 @@ export interface CharacterCreatorDraft {
 
   backgroundId: string;
   backgroundStartingEquipment?: "package" | "gold";
+  backgroundStartingTool?: string;
 
   classId: string;
   subclassId: string;

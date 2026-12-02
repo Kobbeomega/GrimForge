@@ -1,3 +1,4 @@
+import { grimHollowAmmunition } from "./grimHollowAmmunition";
 import { sourceWeapons2014 } from "../../content/phase1/weapons2014";
 import { sourceArmor2014 } from "../../content/phase1/armor2014";
 
@@ -49,8 +50,36 @@ export const armor: ArmorItem[] = sourceArmor2014.map((source): ArmorItem => ({
   description: `Rüstungskategorie: ${source.category}.`,
 })).sort((a,b)=>a.name.localeCompare(b.name,"de"));
 
+// Player’s Handbook (2014), Werkzeugtabelle, S. 154.
+const artisanToolsAndGames: Array<[id: string, name: string, price: number, weight: number]> = [
+  ["alchemists-supplies", "Alchemistenwerkzeug", 50, 8],
+  ["brewers-supplies", "Brauerwerkzeug", 20, 9],
+  ["calligraphers-supplies", "Kalligraphenwerkzeug", 10, 5],
+  ["carpenters-tools", "Zimmermannswerkzeug", 8, 6],
+  ["cartographers-tools", "Kartographenwerkzeug", 15, 6],
+  ["cobblers-tools", "Schusterwerkzeug", 5, 5],
+  ["cooks-utensils", "Kochutensilien", 1, 8],
+  ["glassblowers-tools", "Glasbläserwerkzeug", 30, 5],
+  ["jewelers-tools", "Juwelierwerkzeug", 25, 2],
+  ["leatherworkers-tools", "Ledererwerkzeug", 5, 5],
+  ["masons-tools", "Maurerwerkzeug", 10, 8],
+  ["painters-supplies", "Malerwerkzeug", 10, 5],
+  ["potters-tools", "Töpferwerkzeug", 10, 3],
+  ["smiths-tools", "Schmiedewerkzeug", 20, 8],
+  ["tinkers-tools", "Tüftlerwerkzeug", 50, 10],
+  ["weavers-tools", "Weberwerkzeug", 1, 5],
+  ["woodcarvers-tools", "Holzschnitzerwerkzeug", 1, 5],
+  ["forgery-kit", "Fälscherwerkzeug", 15, 5],
+  ["dice-set", "Würfelset", 0.1, 0],
+  ["dragonchess-set", "Drachenschach", 1, 0.5],
+  ["playing-card-set", "Spielkarten", 0.5, 0],
+  ["three-dragon-ante-set", "Drei-Drachen-Ante", 1, 0],
+];
+
 export const gear: GearItem[] = [
+  ...artisanToolsAndGames.map(([id, name, price, weight]): GearItem => ({ id, name, price, weight, category: "tool" })),
   ...grimHollowGear,
+  ...grimHollowAmmunition,
   {"id":"healing-potion","name":"Heiltrank","weight":0.5,"price":50,"category":"consumable","description":"Stellt 2W4 + 2 Trefferpunkte wieder her. Heilung über die Trefferpunktleiste eintragen."},
   {"id":"antitoxin","name":"Gegengift (Phiole)","weight":0,"price":50,"category":"consumable","description":"Gewährt eine Stunde lang Vorteil auf Rettungswürfe gegen Gift; wirkt nicht bei Konstrukten oder Untoten."},
   {"id":"caltrops","name":"Krähenfüße (Beutel mit 20)","weight":2,"price":1,"category":"gear","description":"Beim Betreten der bestreuten Fläche: GE-Rettungswurf SG 15 oder Bewegung endet und das Ziel erleidet 1 Stichschaden. Bei halbem Tempo ist kein Wurf nötig."},

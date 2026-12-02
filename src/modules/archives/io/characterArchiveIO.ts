@@ -177,6 +177,7 @@ function isOptionalInventory(value: unknown): boolean {
     typeof item.quantity === "number" && Number.isFinite(item.quantity) && item.quantity >= 0 &&
     typeof item.weight === "number" && Number.isFinite(item.weight) && item.weight >= 0 &&
     typeof item.equipped === "boolean" &&
+    (item.magazineRounds === undefined || (typeof item.magazineRounds === "number" && Number.isInteger(item.magazineRounds) && item.magazineRounds >= 0)) &&
     typeof item.notes === "string",
   );
 }

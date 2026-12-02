@@ -1,3 +1,4 @@
+import { getBackgroundStartingToolChoice } from "../../../../compendium/backgrounds/startingTools";
 import { useState } from "react";
 import "./compact-choices.css";
 import { backgrounds } from "../../../../compendium/backgrounds";
@@ -5,6 +6,8 @@ import { skillsById } from "../../../../compendium/skills";
 
 interface BackgroundStepProps {
   selectedBackgroundId: string;
+  startingTool?: string;
+  onStartingToolChange: (choice: string) => void;
   startingEquipment: "package" | "gold";
   onStartingEquipmentChange?: (choice: "package" | "gold") => void;
   onSelectBackground: (backgroundId: string) => void;
@@ -28,6 +31,8 @@ const abilityLabels: Record<string, string> = {
 
 export function BackgroundStep({
   selectedBackgroundId,
+  startingTool,
+  onStartingToolChange,
   startingEquipment,
   onStartingEquipmentChange,
   onSelectBackground,
@@ -38,6 +43,8 @@ export function BackgroundStep({
   const selectedBackground = backgrounds.find(
     (background) => background.id === selectedBackgroundId,
   );
+
+  const toolChoice = getBackgroundStartingToolChoice(selectedBackgroundId);
 
   return (
     <section className="creator-section creator-dossier-step">
@@ -154,6 +161,15 @@ export function BackgroundStep({
         })}
       </div>
 
+      {toolChoice && (
+        <label className="grim-field">
+          <span>Werkzeug-, Instrument- oder Spielset-Übung</span>
+          <select value={startingTool ?? ""} onChange={(event) => onStartingToolChange(event.target.value)}>
+            <option value="">Bitte wählen</option>
+            {toolChoice.options.map((name) => <option key={name}>{name}</option>)}
+          </select>
+        </label>
+      )}
       {selectedBackground?.source === "grim-hollow-2025" && onStartingEquipmentChange && (
         <fieldset className="creator-selection-summary">
           <legend>Startausrüstung des Hintergrunds</legend>

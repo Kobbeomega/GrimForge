@@ -155,6 +155,7 @@ export function InventoryPanel({
 
       name,
       catalogId: newItem.catalogId,
+      magazineRounds: existing?.catalogId === newItem.catalogId ? existing?.magazineRounds : undefined,
       homebrew: newItem.catalogId ? undefined : newItem.homebrew,
 
       category: newItem.category,

@@ -18,7 +18,8 @@ const entries: Level6Spell[] = [
     components: { verbal: true, somatic: true, material: true, materialDescription: "ein Kettenglied" },
     concentration: true, classIds: ["cleric", "sorcerer", "warlock", "wizard"], sourcePage: 188,
     damage: { dice: { dice: 8, die: 6 }, damageType: "piercing", savingThrowAbility: "dexterity" },
-    description: "Wähle einen sichtbaren Punkt in Reichweite. Hakenketten brechen in einer Kugel mit 6 m Radius um den Punkt aus dem Boden. Jede Kreatur darin legt einen GE-Rettungswurf ab. Bei Fehlschlag erleidet sie 8W6 Stichschaden und ist bis zum Ende des Zaubers festgesetzt.",
+    description: "Wähle einen sichtbaren Punkt in Reichweite. Hakenketten brechen in einer Kugel mit 6 m Radius um den Punkt aus dem Boden. Jede Kreatur darin legt einen GE-Rettungswurf ab. Bei Fehlschlag erleidet sie 8W6 Stichschaden und ist bis zum Ende des Zaubers festgesetzt. Wer den Bereich erstmals in einem Zug betritt oder seinen Zug dort beginnt, muss einen GE-Rettungswurf bestehen oder ist im Bereich bis zur Befreiung festgesetzt. Festgesetzte Kreaturen können sich mit einer Aktion und erfolgreicher ST-Probe (Athletik) gegen deinen Zauber-SG befreien. Wer seinen Zug festgesetzt beendet, erleidet 3W6 Wuchtschaden.",
+    higherLevels: "Beide Schadenswürfe steigen um je 1W6 pro Zauberplatzgrad über 6.",
   },
   {
     id: "crown-of-radiance", name: "Krone des Strahlenglanzes", school: "evocation",

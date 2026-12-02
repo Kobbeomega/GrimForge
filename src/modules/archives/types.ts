@@ -54,6 +54,7 @@ export type HomebrewEquipment = { price: number } & (
   | { kind: "armor" | "shield"; armorClass: number; dexterity: "none" | "limited" | "full" }
 );
 export interface CharacterInventoryItem {
+  magazineRounds?: number;
   homebrew?: HomebrewEquipment;
   catalogId?: string;
   id: string;
@@ -159,6 +160,7 @@ export interface CharacterArchiveEntry {
 
   backgroundId?: string;
   backgroundStartingEquipment?: "package" | "gold";
+  backgroundStartingTool?: string;
   backgroundName?: string;
   backgroundFeature?: BackgroundFeature;
 

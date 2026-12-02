@@ -1,3 +1,4 @@
+import { getBackgroundStartingToolChoice } from "../../../compendium/backgrounds/startingTools";
 import { weaponDamageLabel } from "../../../compendium/equipment";
 import {
   ancestries,
@@ -139,7 +140,13 @@ export function mapDraftToArchiveEntry(
   const backgroundStartingEquipment = selectedBackground?.source === "grim-hollow-2025"
     ? draft.backgroundStartingEquipment === "gold" ? "gold" : "package"
     : undefined;
-  const backgroundEquipment = backgroundStartingEquipment === "gold" ? ["50 GM"] : selectedBackground?.equipment ?? [];
+  const toolChoice = getBackgroundStartingToolChoice(draft.backgroundId);
+  const backgroundStartingTool = toolChoice?.options.find((name) => name === draft.backgroundStartingTool);
+  const backgroundEquipment = backgroundStartingEquipment === "gold"
+    ? ["50 GM"]
+    : (selectedBackground?.equipment ?? []).map((name) =>
+        backgroundStartingTool && name === toolChoice?.packageItem ? backgroundStartingTool : name,
+      );
   const inventoryItems =
     createStartingInventoryItems(
       draft,
@@ -212,6 +219,7 @@ ancestryUsesReducedSpeed:
       selectedBackground?.id,
 
     backgroundStartingEquipment,
+    backgroundStartingTool,
 
     backgroundName:
       selectedBackground?.name,
@@ -226,7 +234,7 @@ ancestryUsesReducedSpeed:
     toolProficiencies:
       selectedBackground
         ? [
-            ...selectedBackground.toolProficiencies,
+            ...(backgroundStartingTool ? [backgroundStartingTool] : selectedBackground.toolProficiencies),
             ...(subclassProficiencies?.tools ?? []),
             ...(battleMasterTool ? [battleMasterTool] : []),
           ]

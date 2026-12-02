@@ -12,9 +12,9 @@ export const sourceSpellRulesLevel0To3 = [
     "ritual": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": "V, S, M (a fang from a rabid animal)",
-    "duration": "Concentration, up to 1 minute",
-    "concentration": true,
+    "components": "S, M (ein Stempel in Form deines Zeichens)",
+    "duration": "Bis zur Aufhebung",
+    "concentration": false,
     "classIds": [
       "bard",
       "sorcerer",
@@ -27,28 +27,16 @@ export const sourceSpellRulesLevel0To3 = [
       "Hexenmeister",
       "Magier"
     ],
-    "mechanicsSummaryGerman": "Effekt: Heilung/TP, Unsichtbarkeit, RK/Schutz, Wahrnehmung, Kontrolle, Verwandlung. Rettungswurf: Weisheit. temporäre TP. Zustände: verängstigt, unsichtbar. Konzentration erforderlich.",
-    "rulesTextEnglish": "You touch a corpse and leave a magical mark. You can choose to make it a visible mark that appears as a rune or word written on the flesh, or you can choose to make the mark Invisible. A creature that takes the Study action to specifically examine a corpse automatically detects it, whether visible or Invisible.",
+    "mechanicsSummaryGerman": "Hinterlässt ein sichtbares oder unsichtbares Zeichen auf einer Leiche.",
+    "rulesTextEnglish": "Berühre eine Leiche. Du hinterlässt ein sichtbares Zeichen als Rune oder Wort auf der Haut oder ein unsichtbares Zeichen. Wer die Leiche mit einer Studienaktion gezielt untersucht, entdeckt das Zeichen automatisch.",
     "scalingTextEnglish": "",
     "attackTypesGerman": [],
-    "savingThrowsGerman": [
-      "Weisheit"
-    ],
+    "savingThrowsGerman": [],
     "damageGerman": [],
-    "healingGerman": [
-      "temporäre TP"
-    ],
-    "conditionsGerman": [
-      "verängstigt",
-      "unsichtbar"
-    ],
+    "healingGerman": [],
+    "conditionsGerman": [],
     "effectTagsGerman": [
-      "Heilung/TP",
-      "Unsichtbarkeit",
-      "RK/Schutz",
-      "Wahrnehmung",
-      "Kontrolle",
-      "Verwandlung"
+      "Markierung"
     ],
     "source": "Grim Hollow 2025",
     "sourcePage": 192
@@ -1785,11 +1773,11 @@ export const sourceSpellRulesLevel0To3 = [
     "school": "transmutation",
     "schoolLabelGerman": "Verwandlung",
     "ritual": false,
-    "castingTime": "Action",
-    "range": "Touch",
-    "components": "V, S, M (a handful of sulfur)",
-    "duration": "Concentration, up to 1 hour",
-    "concentration": true,
+    "castingTime": "1 Minute",
+    "range": "Selbst",
+    "components": "V, S, M (ein rostiges Messer)",
+    "duration": "Sofort",
+    "concentration": false,
     "classIds": [
       "bard",
       "cleric",
@@ -1797,20 +1785,22 @@ export const sourceSpellRulesLevel0To3 = [
       "wizard"
     ],
     "classLabelsGerman": [
-      "Sangromancy"
+      "Barde",
+      "Kleriker",
+      "Druide",
+      "Magier"
     ],
-    "mechanicsSummaryGerman": "Effekt: Licht, Erschaffung, Verwandlung. Konzentration erforderlich. Hochstufung/Skalierung vorhanden; Details im Feld `scaling_en`.",
-    "rulesTextEnglish": "As part of casting this spell, you must expend three Hit Dice or the spell automatically fails. Roll the expended Hit Dice and extract a number of pounds of iron from your blood equal to the roll’s total. You fashion this iron into nonmagical metal objects.",
-    "scalingTextEnglish": "You can expend an additional Hit Point Die and create additional iron for each spell slot level above 3. Chapter 7: Spells & Curses 191 Fiend Flesh Level 2 Transmutation (Bard, Cleric, Sorcerer, Warlock, Wizard) Casting Time: Action Range: Touch Components: V, S, M (a handful of sulfur) Duration: Concentration, up to 1 hour You touch a willing creature, transforming its skin into red scales. Until the spell ends, the target has Resistance to Cold, Fire, and Lightning damage, and the target also has Immunity to Poison damage.",
+    "mechanicsSummaryGerman": "Formt einfache Eisengegenstände aus dem eigenen Blut.",
+    "rulesTextEnglish": "Gib beim Wirken drei Trefferwürfel aus, sonst scheitert der Zauber. Würfle sie. Aus deinem Blut gewinnst du Eisen in Pfund in Höhe der Augensumme. Forme daraus nichtmagische Metallgegenstände, die zusammen höchstens so viel wiegen. Die Gegenstände sind von schlechter Qualität, aber funktionstüchtig.",
+    "scalingTextEnglish": "Je Zauberplatzgrad über 3 kannst du einen zusätzlichen Trefferwürfel ausgeben und entsprechend mehr Eisen gewinnen.",
     "attackTypesGerman": [],
     "savingThrowsGerman": [],
     "damageGerman": [],
     "healingGerman": [],
     "conditionsGerman": [],
     "effectTagsGerman": [
-      "Licht",
       "Erschaffung",
-      "Verwandlung"
+      "Sangromantie"
     ],
     "source": "Grim Hollow 2025",
     "sourcePage": 195

@@ -1208,3 +1208,54 @@ test("Sanguinischer Dieb führt Würfel und Blut stehlen als getrennte Ressource
   assert.deepEqual([dice?.maximum, dice?.remaining, dice?.recharge], [4, 2, "long-rest"]);
   assert.equal(resources.find(({ id }) => id === "sanguine-thief-steal-uses")?.maximum, 3);
 });
+
+test("Hintergrundwerkzeug zählt als Übung und ist nur bei Paket A im Inventar", () => {
+  const draft = createEmptyCharacterDraft("Test");
+  draft.classId = "fighter";
+  draft.backgroundId = "knight-of-the-order";
+  draft.backgroundStartingTool = "Laute";
+  const standard = mapDraftToArchiveEntry(draft);
+  assert.deepEqual(standard.toolProficiencies, ["Laute"]);
+  assert.ok(standard.inventory?.items.some((item) => item.id === "lute" && item.weight > 0));
+  const gold = mapDraftToArchiveEntry({ ...draft, backgroundStartingEquipment: "gold" });
+  assert.deepEqual(gold.toolProficiencies, ["Laute"]);
+  assert.equal(gold.inventory?.currency.gold, 50);
+  assert.ok(!gold.inventory?.items.some((item) => item.id === "lute"));
+});
+
+test("Faustschild bleibt Schild und liefert beim Ausrüsten einen W4-Wuchtangriff", () => {
+  const character = fixture("fighter");
+  const buckler = { id: "gh-buckler", name: "Faustschild", category: "armor" as const,
+    quantity: 1, equipped: true, weight: 4, notes: "", createdAt: "", updatedAt: "" };
+  const inventory = { ...character.inventory!, items: [buckler] };
+  assert.equal(getCharacterDerivedStats(character, inventory).armorClass, 11);
+  const attack = getEquippedWeaponAttacks(character, inventory)[0];
+  assert.match(attack.damage, /^1W4/);
+  assert.equal(attack.damageType, "Wucht");
+  buckler.equipped = false;
+  assert.equal(getEquippedWeaponAttacks(character, inventory).length, 0);
+});
+
+test("Magazingrößen folgen der Waffenliste und alte Waffen beginnen ungeladen", () => {
+  const character = fixture("fighter");
+  const item = { id: "gh-repeater-crossbow", name: "Repetierarmbrust", category: "weapon" as const,
+    quantity: 1, equipped: true, weight: 7, notes: "", createdAt: "", updatedAt: "" };
+  const attack = (magazineRounds?: number) => getEquippedWeaponAttacks(character, {
+    ...character.inventory!, items: [{ ...item, magazineRounds }],
+  })[0];
+  assert.deepEqual(attack().magazine, { capacity: 6, rounds: 0 });
+  assert.deepEqual(attack(5).magazine, { capacity: 6, rounds: 5 });
+  assert.deepEqual(attack(9).magazine, { capacity: 6, rounds: 6 });
+});
+
+test("Calling Card und Extract Iron übernehmen keine Felder benachbarter Buchspalten", () => {
+  const mark = getSpellById("calling-card")!;
+  assert.equal(mark.concentration, false);
+  assert.equal(mark.components.verbal, false);
+  assert.equal(mark.savingThrowAbility, undefined);
+  const iron = getSpellById("extract-iron")!;
+  assert.equal(iron.range, "Selbst");
+  assert.equal(iron.concentration, false);
+  assert.doesNotMatch(iron.higherLevels ?? "", /Fiend Flesh|Schwefel/);
+  assert.match(getSpellById("chains-of-beleth")!.description, /3W6 Wuchtschaden/);
+});

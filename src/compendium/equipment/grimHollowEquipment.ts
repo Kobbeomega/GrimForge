@@ -146,3 +146,8 @@ export const grimHollowConcealedBlade: WeaponItem = {
   properties: ["light", "finesse"],
   description: "Dolchklinge in einer Armschiene oder einem Handschuh. Beim Initiativewurf kannst du GE (Täuschen) gegen WE (Wahrnehmung) der anderen ablegen. Gegen Gegner, die ihre Probe verlieren, hast du in der ersten Kampfrunde Vorteil auf deinen ersten Angriff.",
 };
+
+export const bucklerAttack: WeaponItem = {
+  id: "gh-buckler", name: "Faustschild", category: "weapon", weaponCategory: "martial",
+  weight: 4, price: 20, damage: { dice: 1, die: 4, type: "bludgeoning" }, properties: ["light"],
+};
