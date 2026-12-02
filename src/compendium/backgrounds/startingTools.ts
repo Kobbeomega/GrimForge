@@ -11,7 +11,14 @@ const artisanTools = [
 
 const games = ["Drachenschach", "Spielkarten", "Würfelset", "Drei-Drachen-Ante"];
 
-const choices: Record<string, { options: string[]; packageItem: string }> = {
+const choices: Record<string, { options: string[]; packageItem?: string; proficiency?: RegExp }> = {
+  criminal: { options: games, proficiency: /Spielset/i },
+  entertainer: { options: instruments, packageItem: "Musikinstrument", proficiency: /Instrument/i },
+  "folk-hero": { options: artisanTools, packageItem: "Handwerkszeug", proficiency: /Handwerkszeug/i },
+  "guild-artisan": { options: artisanTools, packageItem: "Handwerkszeug", proficiency: /Handwerkszeug/i },
+  noble: { options: games, proficiency: /Spielset/i },
+  outlander: { options: instruments, proficiency: /Instrument/i },
+  soldier: { options: games, packageItem: "Spielset", proficiency: /Spielset/i },
   "knight-of-the-order": { options: instruments, packageItem: "Instrument" },
   "fey-blessed": { options: instruments, packageItem: "Instrument" },
   courtier: { options: [...instruments, ...artisanTools], packageItem: "Gewähltes Werkzeug oder Instrument" },
@@ -22,5 +29,6 @@ const choices: Record<string, { options: string[]; packageItem: string }> = {
 };
 
 export function getBackgroundStartingToolChoice(backgroundId: string) {
-  return choices[backgroundId];
+  const baseId = backgroundId === "spy" ? "criminal" : backgroundId === "noble-knight" ? "noble" : backgroundId;
+  return choices[baseId];
 }

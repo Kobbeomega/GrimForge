@@ -180,6 +180,7 @@ export const gear: GearItem[] = [
     weight: 0.25,
     price: 0.05,
   },
+  { id: "silk-rope", name: "Seidenseil (50 Fuß)", category: "gear", weight: 5, price: 10 },
   {
     id: "rope",
     name: "Hanfseil (50 ft)",
@@ -257,6 +258,11 @@ export const gear: GearItem[] = [
     weight: 1,
     price: 1,
   },
+  { id: "arcane-focus-crystal", name: "Arkaner Fokus: Kristall", category: "focus", weight: 1, price: 10 },
+  { id: "arcane-focus-orb", name: "Arkaner Fokus: Kugel", category: "focus", weight: 3, price: 20 },
+  { id: "arcane-focus-rod", name: "Arkaner Fokus: Rute", category: "focus", weight: 2, price: 10 },
+  { id: "arcane-focus-staff", name: "Arkaner Fokus: Stab", category: "focus", weight: 4, price: 5 },
+  { id: "arcane-focus-wand", name: "Arkaner Fokus: Zauberstab", category: "focus", weight: 1, price: 10 },
   {
     id: "arcane-focus",
     name: "Arkaner Fokus",

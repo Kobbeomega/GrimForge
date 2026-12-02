@@ -1359,3 +1359,36 @@ test("PHB-Magiertraditionen erhalten Merkmale auf den Buchstufen", () => {
     assert.deepEqual(subclass?.features?.map(({ level }) => level), [2, 2, 6, 10, 14]);
   }
 });
+
+test("PHB-Hintergründe übernehmen gewähltes Werkzeug und feste Übungen", () => {
+  const draft = createEmptyCharacterDraft("Test");
+  draft.classId = "fighter";
+  draft.backgroundId = "folk-hero";
+  draft.backgroundStartingTool = "Schmiedewerkzeug";
+  const hero = mapDraftToArchiveEntry(draft);
+  assert.deepEqual(hero.toolProficiencies, ["Schmiedewerkzeug", "Landfahrzeuge"]);
+  assert.ok(hero.inventory?.items.some(({ id }) => id === "smiths-tools"));
+  const pirate = mapDraftToArchiveEntry({ ...draft, backgroundId: "pirate" });
+  assert.equal(pirate.backgroundFeature?.id, "bad-reputation");
+  assert.equal(pirate.inventory?.items.find(({ id }) => id === "silk-rope")?.quantity, 1);
+});
+
+test("Arkaner Fokus übernimmt den gewählten Gegenstand ins Inventar", () => {
+  const draft = createEmptyCharacterDraft("Test");
+  draft.classId = "wizard";
+  draft.startingEquipmentSelections = [{ choiceId: "wizard-focus", optionId: "wizard-arcane-focus-orb" }];
+  assert.equal(getEquipmentById("arcane-focus-orb")?.price, 20);
+  assert.ok(mapDraftToArchiveEntry(draft).inventory?.items.some(({ id }) => id === "arcane-focus-orb"));
+});
+
+test("Gespenst und PHB-Zauber zeigen die Buchschwellen", () => {
+  const record = resolveCharacterTransformation({
+    transformationId: "specter", transformationStage: 4,
+    transformationFeatureIds: ["specter-horrifying-touch", "specter-ethereal-phasing", "specter-paralyzing-touch", "specter-possession"],
+  });
+  assert.match(record.features.find(({ id }) => id === "specter-pull-of-oblivion")!.description, /4W6/);
+  assert.match(getSpellById("counterspell")!.description, /SG 10/);
+  assert.match(getSpellById("spiritual-weapon")!.description, /6 m/);
+  assert.equal(getSpellById("heal")?.sourcePage, 250);
+  assert.match(getSpellById("true-resurrection")!.components.materialDescription!, /25.000 GM/);
+});

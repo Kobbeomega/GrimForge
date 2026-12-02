@@ -294,7 +294,7 @@ export const ancestries:
     {
       id: "halfelf",
       name: "Halbelf",
-      description: "Eine vielseitige Herkunft zwischen menschlichem Ehrgeiz und elfischem Erbe.",
+      description: "Gemeinsprache, Elfisch und eine weitere Sprache nach Wahl. Du hast Vorteil gegen Bezauberung und kannst durch Magie nicht eingeschläfert werden. Wähle zwei zusätzliche Fertigkeitsübungen.",
       size: "medium",
       speed: 9,
       darkvision: 18,
@@ -308,7 +308,7 @@ export const ancestries:
     {
       id: "halforc",
       name: "Halbork",
-      description: "Eine kraftvolle und unbeugsame Herkunft mit orkischem Erbe.",
+      description: "Du bist in Einschüchtern geübt. Wenn du auf 0 TP fällst, ohne sofort zu sterben, kannst du stattdessen auf 1 TP bleiben, einmal pro langer Rast. Bei einem kritischen Nahkampfwaffentreffer würfelst du einen zusätzlichen Schadenswürfel der Waffe.",
       size: "medium",
       speed: 9,
       darkvision: 18,
@@ -321,7 +321,7 @@ export const ancestries:
     {
       id: "tiefling",
       name: "Tiefling",
-      description: "Eine infernalisch geprägte Herkunft mit angeborener Magie und Feuerresistenz.",
+      description: "Du hast Feuerresistenz und kennst Thaumaturgie. Ab Stufe 3 kannst du Höllischer Tadel als Zauber des 2. Grades wirken, ab Stufe 5 Dunkelheit. Jeder dieser beiden Zauber steht einmal pro langer Rast zur Verfügung. Dein Zauberattribut dafür ist Charisma.",
       size: "medium",
       speed: 9,
       darkvision: 18,

@@ -47,6 +47,13 @@ function weaponPairs(prefix: string, martial: boolean): StartingEquipmentOption[
   return martial ? [...pool.filter(w => !["longsword","greatsword"].includes(w.id)).map(w => option(prefix+"-"+w.id+"-shield",w.name+" und Schild",[[w.id,1],["shield",1]])), ...result] : result;
 }
 
+function arcaneFocusOptions(classId: string): StartingEquipmentOption[] {
+  return ["crystal", "orb", "rod", "staff", "wand"].map((kind) => {
+    const id = "arcane-focus-" + kind;
+    return option(classId + "-" + id, getEquipmentById(id)!.name, [[id, 1]]);
+  });
+}
+
 export const startingEquipment:
   StartingEquipmentDefinition[] = [
     {
@@ -606,6 +613,7 @@ export const startingEquipment:
               "Arkaner Fokus",
               [["arcane-focus", 1]],
             ),
+            ...arcaneFocusOptions("sorcerer"),
           ],
         },
         {
@@ -671,6 +679,7 @@ export const startingEquipment:
               "Arkaner Fokus",
               [["arcane-focus", 1]],
             ),
+            ...arcaneFocusOptions("warlock"),
           ],
         },
         {
@@ -730,6 +739,7 @@ export const startingEquipment:
               "Arkaner Fokus",
               [["arcane-focus", 1]],
             ),
+            ...arcaneFocusOptions("wizard"),
           ],
         },
         {

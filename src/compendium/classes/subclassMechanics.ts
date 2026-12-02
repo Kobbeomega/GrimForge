@@ -117,6 +117,7 @@ export const subclassSpellPackages: SubclassSpellPackage[] = [
   // Ranger subclass spells.
   { classId: "ranger", subclassId: "gloom-stalker", grantedByLevel: { 3: ["disguise-self"], 5: ["rope-trick"], 9: ["fear"] } },
   { classId: "barbarian", subclassId: "totem-warrior", grantedByLevel: { 3: ["beast-sense", "speak-with-animals"] } },
+  { classId: "wizard", subclassId: "school-of-necromancy", grantedByLevel: { 6: ["animate-dead"] } },
   { classId: "wizard", subclassId: "school-of-illusion", grantedByLevel: { 2: ["minor-illusion"] } },
   { classId: "monk", subclassId: "way-of-shadow", grantedByLevel: { 3: ["minor-illusion", "darkness", "darkvision", "pass-without-trace", "silence"] } },
 

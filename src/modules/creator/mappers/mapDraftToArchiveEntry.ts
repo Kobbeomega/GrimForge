@@ -132,6 +132,7 @@ export function mapDraftToArchiveEntry(
         ),
 
         ...draft.classSkillProficiencies,
+        ...(draft.ancestryId === "halforc" ? ["intimidation" as const] : []),
         ...(subclassProficiencies?.skills ?? []),
         ...(draft.classId === "bard" && draft.subclassId === "college-of-lore" && draft.level >= 3
           ? normalizeSkillChoice(draft.pathChoices["lore-bonus-skills"])
@@ -246,21 +247,21 @@ ancestryUsesReducedSpeed:
           }
         : undefined,
 
-    toolProficiencies:
-      selectedBackground
-        ? [
-            ...(backgroundStartingTool ? [backgroundStartingTool] : selectedBackground.toolProficiencies),
-            ...(subclassProficiencies?.tools ?? []),
-            ...(battleMasterTool ? [battleMasterTool] : []),
-          ]
-        : [
-            ...(subclassProficiencies?.tools ?? []),
-            ...(battleMasterTool ? [battleMasterTool] : []),
-          ],
+    toolProficiencies: [
+      ...(backgroundStartingTool
+        ? toolChoice?.proficiency
+          ? (selectedBackground?.toolProficiencies ?? []).map((name) =>
+              toolChoice.proficiency?.test(name) ? backgroundStartingTool : name)
+          : [backgroundStartingTool]
+        : selectedBackground?.toolProficiencies ?? []),
+      ...(subclassProficiencies?.tools ?? []),
+      ...(battleMasterTool ? [battleMasterTool] : []),
+    ],
 
     languageChoices:
       (selectedBackground?.languageChoices ?? 0) +
       (samuraiBonusChoice === "language" ? 1 : 0) +
+      (draft.ancestryId === "halfelf" ? 1 : 0) +
       (draft.classId === "cleric" && draft.subclassId === "knowledge-domain" ? 2 : 0),
 
     className:

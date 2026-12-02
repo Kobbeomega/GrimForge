@@ -1820,7 +1820,7 @@ const specter: TransformationDefinition = {
         feature(
                     "specter-spectral-form",
                     "Spektrale Gestalt",
-                    "Du erhältst Untoter als zusätzlichen Kreaturentyp und kannst von Untote vertreiben nicht ausgenommen werden. Du hast Resistenz gegen nekrotischen Schaden. Hast du diese bereits, wirst du stattdessen immun. Du alterst nicht und bist gegen Alterungseffekte immun.",
+                    "Du erhältst Untoter als zusätzlichen Kreaturentyp und kannst von Untote vertreiben nicht ausgeschlossen werden. Du hast Resistenz gegen nekrotischen Schaden. Hast du diese bereits, wirst du stattdessen immun. Du alterst nicht, bist gegen Alterungseffekte immun und stirbst nicht an Altersschwäche.",
                     "passive",
                     174,
                   ),
@@ -1863,14 +1863,14 @@ const specter: TransformationDefinition = {
         feature(
                     "specter-ethereal-phasing",
                     "Ätherisches Phasenwandeln",
-                    "Die Figur kann zeitweise in die Ätherebene wechseln.",
+                    "Wirke Flimmern ohne Zauberplatz. Du hast pro langer Rast so viele Anwendungen wie deine Wandlungsstufe. Solange dieser Zauber wirkt, erhältst du zu Beginn jedes deiner Züge temporäre TP in Höhe deines Übungsbonus plus Wandlungsstufe.",
                     "action",
                     175,
                   ),
         feature(
                     "specter-haunting-flight",
                     "Heimsuchender Flug",
-                    "Die Figur erhält Flug und verbesserte geisterhafte Verfolgung.",
+                    "Dein Flugtempo entspricht deinem Bewegungstempo. Im Flug kannst du als Bonusaktion eine sichtbare Kreatur in 9 m zu einem WE-Rettungswurf zwingen. Bei Fehlschlag ist sie 1 Minute verängstigt. SG = 8 + Übungsbonus + Wandlungsstufe. Erneut nach kurzer oder langer Rast.",
                     "passive",
                     175,
                   ),
@@ -1879,7 +1879,7 @@ const specter: TransformationDefinition = {
         feature(
                     "specter-detached-from-life",
                     "Vom Leben gelöst",
-                    "Heilung, Nahrung und lebendige Bindungen funktionieren zunehmend schlechter.",
+                    "Wann immer du TP zurückerhältst, halbiere die erhaltenen TP und runde ab.",
                     "drawback",
                     175,
                   ),
@@ -1897,7 +1897,7 @@ const specter: TransformationDefinition = {
         feature(
                     "specter-draining-flight",
                     "Entziehender Flug",
-                    "Das Durchqueren von Kreaturen kann diese schädigen oder schwächen.",
+                    "Du kannst Körperlose Bewegung als Bonusaktion aktivieren. Dein Flugtempo durch Heimsuchenden Flug entspricht dem Doppelten deines Bewegungstempos. Während Körperloser Bewegung löst deine Bewegung keine Gelegenheitsangriffe aus. Einmal pro Zug kannst du beim Betreten des Bereichs einer Kreatur einen KO-Rettungswurf erzwingen. SG = 8 + Übungsbonus + Wandlungsstufe. Bei Fehlschlag erleidet das Ziel 6W6 psychischen Schaden und ist bis zum Ende deines nächsten Zugs verängstigt. Bei Erfolg erleidet es nur halben Schaden. Danach steht dieser Effekt erst nach kurzer oder langer Rast erneut zur Verfügung.",
                     "passive",
                     176,
                     ["specter-incorporeal-movement", "specter-haunting-flight"],
@@ -1905,7 +1905,7 @@ const specter: TransformationDefinition = {
         feature(
                     "specter-paralyzing-touch",
                     "Lähmende Berührung",
-                    "Die geisterhafte Berührung kann Ziele lähmen.",
+                    "Grauenhafte Berührung verursacht nun 2W6 nekrotischen Schaden. Ein dadurch geschädigtes Ziel kannst du zusätzlich zu einem KO-Rettungswurf zwingen. SG = 8 + Übungsbonus + Wandlungsstufe. Bei Fehlschlag ist es bis zum Beginn deines nächsten Zugs gelähmt, bei Erfolg liegt es am Boden. Anwendungen in Höhe deiner Wandlungsstufe pro kurzer oder langer Rast.",
                     "action",
                     176,
                     ["specter-horrifying-touch"],
@@ -1915,7 +1915,7 @@ const specter: TransformationDefinition = {
         feature(
                     "specter-fraying-reality",
                     "Ausfransende Realität",
-                    "Die Verbindung zur materiellen Welt wird zunehmend instabil.",
+                    "Wenn deine TP nach einer kurzen oder langen Rast erstmals auf die Hälfte oder weniger fallen, mache einen CH-Rettungswurf SG 15. Bei Fehlschlag verhältst du dich 1 Minute lang wie unter dem Zauber Verwirrung.",
                     "drawback",
                     176,
                   ),
@@ -1933,14 +1933,14 @@ const specter: TransformationDefinition = {
         feature(
                     "specter-call-of-annihilation",
                     "Ruf der Auslöschung",
-                    "Die Figur entfesselt einen mächtigen zerstörerischen Geistereffekt.",
+                    "Erzeuge als Bonusaktion einen klagenden Laut. Gewählte Kreaturen innerhalb von 9 m legen einen KO-Rettungswurf ab. SG = 8 + Übungsbonus + Wandlungsstufe. Wer dich nicht hören kann, würfelt mit Vorteil. Konstrukte und Untote sind ausgenommen. Bei Fehlschlag ist das Ziel 1 Minute gezeichnet und erleidet bei jedem Schadensereignis 1W6 zusätzlichen nekrotischen Schaden. Erneut nach langer Rast.",
                     "action",
                     177,
                   ),
         feature(
                     "specter-possession",
                     "Besessenheit",
-                    "Die Figur kann einen fremden Körper kontrollieren.",
+                    "Betritt als Magieaktion den Bereich eines Humanoiden oder Tiers. Bei misslungenem CH-Rettungswurf SG 15 verschwindest du und steuerst seinen Körper. Das Ziel bleibt bei Bewusstsein, ist aber kampfunfähig. Du kannst nicht als Ziel gewählt werden. Du behältst Gesinnung, IN, WE, CH und deine Immunitäten gegen Bezaubert und Verängstigt. Ansonsten verwendest du die Werte des Ziels ohne Zugriff auf Wissen, Zauber, Magieaktionen, Klassenmerkmale oder Übungen. Der Effekt endet nach 1 Stunde, bei 0 TP des Ziels, durch deine Bonusaktion oder durch einen Effekt gegen Besessenheit. Du erscheinst dann an einem freien Ort in 1,5 m um das Ziel. Erneut nach kurzer oder langer Rast.",
                     "action",
                     177,
                   ),
@@ -1949,7 +1949,7 @@ const specter: TransformationDefinition = {
         feature(
                     "specter-pull-of-oblivion",
                     "Sog des Vergessens",
-                    "Die Figur droht endgültig aus der Realität gezogen zu werden.",
+                    "Bei einer natürlichen 1 auf einen W20-Test erleidest du 4W6 Energieschaden, der nicht gemindert werden kann. Sinkst du dadurch auf 0 TP, stirbst du. Nach deinem Tod kann dich nur Magie auf dem Niveau eines Zaubers ab Grad 7 ins Leben zurückholen.",
                     "drawback",
                     177,
                   ),

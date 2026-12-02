@@ -1378,7 +1378,7 @@ const subclassLevelMilestoneFeatures: Record<string, ClassFeature[]> = {
     { id:"grave-potent-spellcasting", name:"Mächtiges Zauberwirken", description:"Addiere deinen WE-Modifikator zum Schaden eines Kleriker-Zaubertricks.", level:8, kind:"passive" },
   ],
   "druid:circle-of-the-land": [
-    { id:"land-stride", name:"Sicherer Schritt", description:"Nichtmagisches schwieriges Gelände und Pflanzen behindern dich nicht; gegen magische Pflanzen hast du Vorteil auf Rettungswürfe.", level:6, kind:"passive" },
+    { id:"land-stride", name:"Sicherer Schritt", description:"Nichtmagisches schwieriges Gelände kostet dich kein zusätzliches Tempo. Nichtmagische Pflanzen verlangsamen dich nicht und verletzen dich auch mit Dornen oder Stacheln nicht. Du hast Vorteil auf Rettungswürfe gegen magisch erschaffene oder manipulierte Pflanzen, die deine Bewegung behindern.", level:6, kind:"passive" },
     { id:"land-natures-ward", name:"Schutz der Natur", description:"Du kannst nicht von Elementaren oder Feenwesen bezaubert oder verängstigt werden und bist immun gegen Gift und Krankheit.", level:10, kind:"passive" },
   ],
   "druid:circle-of-the-moon": [
@@ -1389,9 +1389,9 @@ const subclassLevelMilestoneFeatures: Record<string, ClassFeature[]> = {
     { id:"spores-fungal-infestation", name:"Pilzbefall", description:"Eine kleine oder mittelgroße Bestie oder ein Humanoider, die in 3 m stirbt, kann als Reaktion mit 1 TP als Zombie aufstehen; Anwendungen = WE-Modifikator pro langer Rast.", level:6, kind:"reaction" },
     { id:"spores-spreading-spores", name:"Sporen verbreiten", description:"Während Symbiotische Entität aktiv ist, kannst du deine Sporen als Bonusaktion in einem Würfel in 9 m platzieren.", level:10, kind:"bonus-action" },
   ],
-  "fighter:champion": [{ id:"champion-remarkable-athlete", name:"Bemerkenswerter Athlet", description:"Addiere den halben Übungsbonus auf ST-, GE- und KO-Proben ohne Übung; dein Anlauf für Weitsprünge wird kürzer.", level:7, kind:"passive" }],
+  "fighter:champion": [{ id:"champion-remarkable-athlete", name:"Bemerkenswerter Athlet", description:"Addiere den halben Übungsbonus (aufgerundet) auf ST-, GE- und KO-Proben, die deinen Übungsbonus noch nicht enthalten. Beim Weitsprung mit Anlauf steigt die Sprungweite um deinen ST-Modifikator in Fuß.", level:7, kind:"passive" }],
   "fighter:battle-master": [
-    { id:"battle-master-know-your-enemy", name:"Kenne deinen Feind", description:"Nach 1 Minute Beobachtung vergleichst du ausgewählte Kampfwerte des Ziels mit deinen eigenen.", level:7, kind:"passive" },
+    { id:"battle-master-know-your-enemy", name:"Kenne deinen Feind", description:"Beobachte eine Kreatur außerhalb des Kampfes mindestens 1 Minute lang oder interagiere mit ihr. Für zwei Werte deiner Wahl sagt dir die Spielleitung, ob sie höher, gleich oder niedriger sind als deine: ST, GE, KO, RK, aktuelle TP, gesamte Klassenstufen oder Kämpferstufen.", level:7, kind:"passive" },
     { id:"battle-master-improved-superiority", name:"Verbesserte Kampfüberlegenheit", description:"Deine Überlegenheitswürfel werden W10.", level:10, kind:"passive" },
   ],
   "fighter:eldritch-knight": [
@@ -1444,7 +1444,7 @@ const subclassLevelMilestoneFeatures: Record<string, ClassFeature[]> = {
     { id:"evocation-empowered", name:"Verstärkte Hervorrufung", description:"Addiere deinen IN-Modifikator auf einen Schadenswurf eines Magier-Hervorrufungszaubers.", level:10, kind:"passive" },
   ],
   "wizard:school-of-necromancy": [
-    { id:"necromancy-undead-thralls", name:"Untote Knechte", description:"Du lernst Tote beleben. Damit erschaffene Untote erhalten zusätzliche TP und addieren deinen Übungsbonus auf Waffenschaden.", level:6, kind:"passive" },
+    { id:"necromancy-undead-thralls", name:"Untote Knechte", description:"Füge Tote beleben deinem Zauberbuch hinzu. Damit kannst du eine zusätzliche Leiche oder einen zusätzlichen Knochenhaufen als Ziel wählen. Jeder Untote, den du mit einem Nekromantiezauber erschaffst, erhält deine Magierstufe als Bonus auf sein TP-Maximum und deinen Übungsbonus auf Waffenschadenswürfe.", level:6, kind:"passive" },
     { id:"necromancy-inured", name:"An den Tod gewöhnt", description:"Du erhältst Resistenz gegen nekrotischen Schaden; dein TP-Maximum kann nicht verringert werden.", level:10, kind:"passive" },
   ],
   "wizard:school-of-illusion": [

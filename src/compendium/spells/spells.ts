@@ -26,6 +26,30 @@ const verbalOnly = {
 
 const curatedSpells: SpellDefinition[] = [
   {
+    id: "heal", name: "Heilung", level: 6, school: "evocation",
+    castingTime: "1 Aktion", range: "18 m", duration: "Sofort",
+    components: { verbal: true, somatic: true, material: false }, ritual: false, concentration: false,
+    classIds: ["cleric", "druid"], sourceLabel: "D&D Player’s Handbook (2014)", sourcePage: 250,
+    description: "Eine sichtbare Kreatur in Reichweite erhält 70 TP zurück. Blindheit, Taubheit und alle Krankheiten des Ziels enden. Der Zauber wirkt bei Konstrukten und Untoten nicht.",
+    higherLevels: "Pro Zauberplatzgrad über 6 erhält das Ziel 10 zusätzliche TP zurück.",
+  },
+  {
+    id: "mass-heal", name: "Massenheilung", level: 9, school: "conjuration",
+    castingTime: "1 Aktion", range: "18 m", duration: "Sofort",
+    components: { verbal: true, somatic: true, material: false }, ritual: false, concentration: false,
+    classIds: ["cleric"], sourceLabel: "D&D Player’s Handbook (2014)", sourcePage: 258,
+    description: "Verteile bis zu 700 TP Heilung beliebig auf sichtbare Kreaturen in Reichweite. Geheilte Wesen verlieren alle Krankheiten und alle Effekte, die sie blind oder taub machen. Konstrukte und Untote sind ausgenommen.",
+  },
+  {
+    id: "true-resurrection", name: "Wahre Auferstehung", level: 9, school: "necromancy",
+    castingTime: "1 Stunde", range: "Berührung", duration: "Sofort",
+    components: { verbal: true, somatic: true, material: true, materialDescription: "Weihwasser und Diamanten im Wert von mindestens 25.000 GM, die der Zauber verbraucht" },
+    ritual: false, concentration: false,
+    classIds: ["cleric", "druid"], sourceLabel: "D&D Player’s Handbook (2014)", sourcePage: 284,
+    description: "Belebe ein berührtes Wesen mit vollen TP wieder, wenn es höchstens 200 Jahre tot ist, nicht an Altersschwäche starb und seine Seele frei und willig ist. Der Zauber schließt Wunden, neutralisiert Gifte, heilt Krankheiten, hebt beim Tod wirkende Flüche auf und ersetzt fehlende oder beschädigte Körperteile. Ist der ursprüngliche Körper verschwunden, genügt der Name. Das Wesen erscheint dann an einem freien Ort deiner Wahl innerhalb von 3 m.",
+  },
+
+  {
     id: "grasping-vine", name: "Greifende Ranke", level: 4, school: "conjuration",
     castingTime: "1 Bonusaktion", range: "9 m", duration: "Bis zu 1 Minute",
     components: { verbal: true, somatic: true, material: false }, ritual: false, concentration: true,
@@ -1394,8 +1418,8 @@ function applySpellMechanics(spell: SpellDefinition): SpellDefinition {
     healing: spell.healing ?? mechanics.healing,
     scaling: spell.scaling ?? mechanics.scaling,
     ...(source ? { castingTime:spellFact(source.castingTime), range:spellFact(source.range), duration:spellFact(source.duration), components: parseSourceComponents(source.components) } : {}),
-    sourceLabel: source?.source,
-    sourcePage: source && "sourcePage" in source ? source.sourcePage : undefined,
+    sourceLabel: source?.source ?? spell.sourceLabel,
+    sourcePage: source && "sourcePage" in source ? source.sourcePage ?? spell.sourcePage : spell.sourcePage,
     mechanicsReview: override ? "checked" : "source-excerpt",
     ...(rulesText && rulesText !== spell.description ? { rulesText } : {}),
     higherLevels: spell.higherLevels || higherLevels || undefined,

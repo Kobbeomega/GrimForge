@@ -124,10 +124,14 @@ export const spellOverrides: Record<string, SpellOverride> = {
     attackRoll: true,
     damageNote: "beim Werfen der Flamme",
   },
+  counterspell: {
+    description: "Als Reaktion, wenn du eine Kreatur innerhalb von 18 m zaubern siehst, unterbrichst du ihren Zauber. Bis einschließlich des verwendeten Zauberplatzgrads scheitert der Zauber automatisch. Bei einem höheren Grad legst du eine Probe mit deinem Zauberattribut gegen SG 10 + Grad des Zielzaubers ab. Bei Erfolg scheitert der Zielzauber.",
+    higherLevels: "Ein höherer Platz unterbricht einen Zielzauber bis zu diesem Grad automatisch.",
+  },
   "spiritual-weapon": {
     damage: { dice: { dice: 1, die: 8 }, damageType: "force", addsCastingModifier: true },
     attackRoll: true,
-    description: "Die schwebende Waffe greift mit einem Nahkampf-Zauberangriff an. Bei einem Treffer verursacht sie 1W8 plus Zauberattributsmodifikator Energieschaden. In späteren Zügen kannst du sie mit einer Bonusaktion bewegen und erneut angreifen lassen.",
+    description: "Erschaffe die Waffe in Reichweite. Beim Wirken kannst du einen Nahkampf-Zauberangriff gegen eine Kreatur in 1,5 m um die Waffe ausführen. Treffer: 1W8 + Zauberattributsmodifikator Energieschaden. In späteren Zügen kannst du sie als Bonusaktion bis zu 6 m bewegen und erneut angreifen. Die Waffe verschwindet nach 1 Minute oder wenn du den Zauber erneut wirkst.",
     higherLevels: "+1W8 für je zwei Zauberplatzgrade über 2.",
   },
   moonbeam: {
@@ -136,7 +140,7 @@ export const spellOverrides: Record<string, SpellOverride> = {
     higherLevels: "+1W10 Strahlenschaden pro Zauberplatzgrad über 2.",
   },
   "spirit-guardians": {
-    description: "Die beschworenen Geister verursachen 3W8 Strahlen- oder nekrotischen Schaden, wenn eine betroffene Kreatur den Bereich in einem Zug erstmals betritt oder ihren Zug darin beginnt.",
+    description: "Benenne beim Wirken sichtbare Kreaturen, die ausgenommen bleiben. Im Radius von 4,5 m ist das Tempo der anderen Kreaturen halbiert. Beim ersten Betreten in einem Zug oder beim Zugbeginn darin legen sie einen WE-Rettungswurf ab. Bei Fehlschlag erleiden sie 3W8 Strahlenschaden bei guter oder neutraler Gesinnung des Zaubernden, sonst 3W8 nekrotischen Schaden. Erfolg halbiert den Schaden.",
     damageNote: "Schadensart je nach Gesinnung",
     damage: { dice: { dice: 3, die: 8 }, damageType: "radiant", alternativeDamageType: "necrotic", savingThrowAbility: "wisdom", halfDamageOnSave: true },
     higherLevels: "+1W8 pro Zauberplatzgrad über 3.",

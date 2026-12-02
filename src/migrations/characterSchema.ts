@@ -266,6 +266,7 @@ export function resolveBackgroundInventory(labels: string[], timestamp: string):
 }
 
 function parseEquipmentLabel(value: string): { name: string; quantity: number } {
+  if (/^50 Fuß Seidenseil$/i.test(value.trim())) return { name: "Seidenseil", quantity: 1 };
   const match = value.trim().match(/^(\d+)\s*[x×]?\s+(.+)$/i);
   return match
     ? { quantity: Math.max(1, Number(match[1])), name: match[2] }
@@ -274,7 +275,7 @@ function parseEquipmentLabel(value: string): { name: string; quantity: number } 
 
 function findEquipmentDefinition(name: string) {
   const normalized = normalizeLabel(name);
-  const alias: Record<string,string> = {reisekleidung:"travelers-clothes", reisekleider:"travelers-clothes", alltagskleidung:"common-clothes", gürtelbeutel:"pouch", beutel:"pouch", "set gewöhnlicher kleidung":"common-clothes", kräuterkundeaustattung:"herbalism-kit", kräuterkundeausstattung:"herbalism-kit"};
+  const alias: Record<string,string> = {reisekleidung:"travelers-clothes", reisekleider:"travelers-clothes", alltagskleidung:"common-clothes", gürtelbeutel:"pouch", geldbörse:"pouch", "50 fuß seidenseil":"silk-rope", seidenseil:"silk-rope", belegnagel:"club", beutel:"pouch", "set gewöhnlicher kleidung":"common-clothes", kräuterkundeaustattung:"herbalism-kit", kräuterkundeausstattung:"herbalism-kit"};
   return getEquipmentById(alias[normalized] ?? "") ?? equipment.find((entry) => {
     const candidate = normalizeLabel(entry.name);
     return candidate === normalized;
