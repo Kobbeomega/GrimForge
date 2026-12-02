@@ -106,6 +106,15 @@ export function mapDraftToArchiveEntry(
     ? normalizeSkillChoice(samuraiBonusChoice)
     : [];
 
+  const knowledgeSkills = draft.classId === "cleric" && draft.subclassId === "knowledge-domain"
+    ? normalizeSkillChoice(draft.pathChoices["knowledge-domain-skills"])
+      .filter((id) => ["arcana", "history", "nature", "religion"].includes(id)).slice(0, 2)
+    : [];
+  const natureSkills = draft.classId === "cleric" && draft.subclassId === "nature-domain"
+    ? normalizeSkillChoice(draft.pathChoices["nature-domain-skill"])
+      .filter((id) => ["animal-handling", "nature", "survival"].includes(id)).slice(0, 1)
+    : [];
+
   const ancestryLabel =
     selectedAncestry
       ? selectedVariant
@@ -131,6 +140,8 @@ export function mapDraftToArchiveEntry(
           ? (["deception", "persuasion"] as SkillId[])
           : []),
         ...samuraiBonusSkills,
+        ...knowledgeSkills,
+        ...natureSkills,
       ]),
     );
 
@@ -249,7 +260,8 @@ ancestryUsesReducedSpeed:
 
     languageChoices:
       (selectedBackground?.languageChoices ?? 0) +
-      (samuraiBonusChoice === "language" ? 1 : 0),
+      (samuraiBonusChoice === "language" ? 1 : 0) +
+      (draft.classId === "cleric" && draft.subclassId === "knowledge-domain" ? 2 : 0),
 
     className:
       selectedClass?.name ??
@@ -275,6 +287,7 @@ ancestryUsesReducedSpeed:
 
     skillExpertise: Array.from(new Set<SkillId>([
       ...draft.skillExpertise,
+      ...knowledgeSkills,
       ...normalizeSkillChoice(draft.pathChoices["bard-expertise"]),
       ...normalizeSkillChoice(draft.pathChoices["rogue-expertise"]),
     ])),

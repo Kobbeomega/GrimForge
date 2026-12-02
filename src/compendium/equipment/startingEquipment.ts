@@ -1,3 +1,4 @@
+import { getSubclassProficiencyPackage } from "../classes/subclassMechanics";
 import { getEquipmentById, weapons } from "./equipment";
 
 const standardWeapons = weapons.filter((weapon) => !weapon.advanced);
@@ -832,7 +833,8 @@ function packOption(
 export function getStartingEquipment(draft: {classId?: string; subclassId?: string; ancestryId?: string}) {
   const config = startingEquipment.find(v => v.classId === draft.classId);
   if (config?.classId !== "cleric") return config;
+  const proficiencies = getSubclassProficiencyPackage("cleric", draft.subclassId, 1);
   return {...config, choices:config.choices.map(c=>({...c,options:c.options.filter(o =>
-    (o.id !== "cleric-chain-mail" || ["war-domain","life-domain"].includes(draft.subclassId ?? "")) &&
-    (o.id !== "cleric-warhammer" || draft.subclassId === "war-domain" || draft.ancestryId === "dwarf"))}))};
+    (o.id !== "cleric-chain-mail" || proficiencies?.armor?.includes("Schwere Rüstung")) &&
+    (o.id !== "cleric-warhammer" || proficiencies?.weapons?.includes("Kriegswaffen") || draft.ancestryId === "dwarf"))}))};
 }

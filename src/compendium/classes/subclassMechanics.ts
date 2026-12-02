@@ -1,5 +1,5 @@
 import type { AbilityId } from "../core";
-import type { SpellSchool, SpellSlots } from "../spells";
+import { getSpellById, type SpellSchool, type SpellSlots } from "../spells";
 import type { SkillId } from "../skills";
 import type { CharacterPathChoices } from "./characterChoices";
 import { skills } from "../skills";
@@ -98,6 +98,12 @@ export const subclassSpellPackages: SubclassSpellPackage[] = [
   { classId: "cleric", subclassId: "war-domain", grantedByLevel: { 1: ["divine-favor", "shield-of-faith"], 3: ["magic-weapon", "spiritual-weapon"], 5: ["crusader-s-mantle", "spirit-guardians"], 7: ["freedom-of-movement", "stoneskin"], 9: ["flame-strike", "hold-monster"] } },
   { classId: "cleric", subclassId: "grave-domain", grantedByLevel: { 1: ["bane", "false-life", "spare-the-dying"], 3: ["gentle-repose", "ray-of-enfeeblement"], 5: ["revivify", "vampiric-touch"], 7: ["blight", "death-ward"], 9: ["antilife-shell", "raise-dead"] } },
 
+  { classId: "cleric", subclassId: "knowledge-domain", grantedByLevel: { 1: ["command", "identify"], 3: ["augury", "suggestion"], 5: ["nondetection", "speak-with-dead"], 7: ["arcane-eye", "confusion"], 9: ["legend-lore", "scrying"] } },
+  { classId: "cleric", subclassId: "nature-domain", grantedByLevel: { 1: ["animal-friendship", "speak-with-animals"], 3: ["barkskin", "spike-growth"], 5: ["plant-growth", "wind-wall"], 7: ["dominate-beast", "grasping-vine"], 9: ["insect-plague", "tree-stride"] } },
+  { classId: "cleric", subclassId: "tempest-domain", grantedByLevel: { 1: ["fog-cloud", "thunderwave"], 3: ["gust-of-wind", "shatter"], 5: ["call-lightning", "sleet-storm"], 7: ["control-water", "ice-storm"], 9: ["destructive-wave", "insect-plague"] } },
+  { classId: "cleric", subclassId: "trickery-domain", grantedByLevel: { 1: ["charm-person", "disguise-self"], 3: ["mirror-image", "pass-without-trace"], 5: ["blink", "dispel-magic"], 7: ["dimension-door", "polymorph"], 9: ["dominate-person", "modify-memory"] } },
+  { classId: "wizard", subclassId: "school-of-transmutation", grantedByLevel: { 10: ["polymorph"] } },
+
   // Druid circles.
   { classId: "druid", subclassId: "circle-of-the-land", bonusSelectableCantripsByLevel: { 2: 1 } },
   { classId: "druid", subclassId: "circle-of-spores", grantedByLevel: { 2: ["chill-touch"], 3: ["blindness-deafness", "gentle-repose"], 5: ["animate-dead", "gaseous-form"], 7: ["blight", "confusion"], 9: ["cloudkill", "contagion"] } },
@@ -166,6 +172,8 @@ export const subclassProficiencyPackages: SubclassProficiencyPackage[] = [
   { classId: "bard", subclassId: "college-of-valor", armor: ["Mittlere Rüstung", "Schilde"], weapons: ["Kriegswaffen"] },
   { classId: "cleric", subclassId: "life-domain", armor: ["Schwere Rüstung"] },
   { classId: "cleric", subclassId: "war-domain", armor: ["Schwere Rüstung"], weapons: ["Kriegswaffen"] },
+  { classId: "cleric", subclassId: "nature-domain", armor: ["Schwere Rüstung"] },
+  { classId: "cleric", subclassId: "tempest-domain", armor: ["Schwere Rüstung"], weapons: ["Kriegswaffen"] },
   { classId: "rogue", subclassId: "assassin", tools: ["Verkleidungsausrüstung", "Giftmischerausrüstung"] },
 ];
 
@@ -218,6 +226,13 @@ export function getGrantedSubclassSpellIds({
   const fixed = collectByLevel(spellPackage?.grantedByLevel, level);
   const profile = getSubclassSpellcastingProfile(classId, subclassId);
   if (profile && level >= profile.startsAtLevel) fixed.push(...(profile.forcedCantripIds ?? []));
+
+  if (classId === "cleric" && subclassId === "nature-domain" && level >= 1) {
+    const raw = pathChoices?.["nature-domain-cantrip"];
+    const chosen = Array.isArray(raw) ? raw[0] : raw;
+    const spell = chosen ? getSpellById(chosen) : undefined;
+    if (spell?.level === 0 && spell.classIds.includes("druid")) fixed.push(spell.id);
+  }
 
   if (classId === "warlock" && level >= 3) {
     const pact = pathChoices?.["warlock-pact-boon"];

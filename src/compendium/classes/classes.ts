@@ -3,6 +3,7 @@ import type { AbilityId, AbilityScores } from "../core";
 import type { CompendiumEntityBase, CompendiumSource } from "../shared";
 import { monsterHunterFeatures, monsterHunterGuilds } from "./monsterHunter";
 import { grimHollowSubclassesByClassId } from "./grimHollowSubclasses";
+import { phbSubclassesByClassId } from "./phbSubclasses";
 
 export type ClassSource = Extract<
   CompendiumSource,
@@ -1196,6 +1197,7 @@ export const classes: CharacterClass[] = [
 
 for (const characterClass of classes) {
   characterClass.subclasses.push(
+    ...(phbSubclassesByClassId[characterClass.id] ?? []),
     ...(grimHollowSubclassesByClassId[characterClass.id] ?? []),
   );
 }

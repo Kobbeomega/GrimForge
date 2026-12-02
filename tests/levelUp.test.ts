@@ -1336,3 +1336,26 @@ test("PHB-Sonderwaffen zeigen ihre Regeln auch auf dem Spielbogen", () => {
   assert.match(attacks.find(({ name }) => name === "Lanze")!.details, /Ohne Reittier/);
   assert.equal(getEquipmentById("blowgun-needles")!.price * 50, 1);
 });
+
+test("PHB-Klerikerdomänen gewähren Zauber, Fertigkeiten und Ausrüstung", () => {
+  const draft = createEmptyCharacterDraft("Test");
+  draft.classId = "cleric";
+  draft.subclassId = "knowledge-domain";
+  draft.pathChoices = { "knowledge-domain-skills": ["arcana", "history"] };
+  const entry = mapDraftToArchiveEntry(draft);
+  assert.deepEqual(entry.skillExpertise, ["arcana", "history"]);
+  assert.ok(entry.skillProficiencies?.includes("arcana"));
+  assert.equal(entry.languageChoices, 2);
+  assert.ok(getGrantedSubclassSpellIds({ classId: "cleric", subclassId: "nature-domain", level: 1,
+    pathChoices: { "nature-domain-cantrip": "shillelagh" } }).includes("shillelagh"));
+  assert.ok(getStartingEquipment({ classId: "cleric", subclassId: "tempest-domain" })?.choices
+    .flatMap(({ options }) => options).some(({ id }) => id === "cleric-warhammer"));
+});
+
+test("PHB-Magiertraditionen erhalten Merkmale auf den Buchstufen", () => {
+  const schools = ["conjuration", "divination", "enchantment", "transmutation"];
+  for (const school of schools) {
+    const subclass = classes.find(({ id }) => id === "wizard")?.subclasses.find(({ id }) => id === "school-of-" + school);
+    assert.deepEqual(subclass?.features?.map(({ level }) => level), [2, 2, 6, 10, 14]);
+  }
+});

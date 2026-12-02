@@ -1,3 +1,4 @@
+import { skills } from "../skills";
 import { advancedWeaponTraining } from "../feats/feats";
 import { weapons } from "../equipment/equipment";
 import { getWeaponMastery2024 } from "../equipment/weaponMasteries2024";
@@ -424,6 +425,24 @@ export const characterPathChoices: CharacterPathChoiceDefinition[] = [
       { id: "silver", name: "Silber · Kälte", description: "Schadensart: Kälte." },
       { id: "white", name: "Weiß · Kälte", description: "Schadensart: Kälte." },
     ],
+  },
+  {
+    id: "knowledge-domain-skills", classId: "cleric", subclassId: "knowledge-domain",
+    name: "Segen des Wissens", description: "Wähle zwei Fertigkeiten für Übung und doppelten Übungsbonus.", level: 1, choose: 2,
+    options: skills.filter(({ id }) => ["arcana", "history", "nature", "religion"].includes(id))
+      .map(({ id, name }) => ({ id, name, description: "Du verdoppelst deinen Übungsbonus bei dieser Fertigkeit." })),
+  },
+  {
+    id: "nature-domain-skill", classId: "cleric", subclassId: "nature-domain",
+    name: "Akolyth der Natur · Fertigkeit", description: "Wähle eine Fertigkeitsübung.", level: 1, choose: 1,
+    options: skills.filter(({ id }) => ["animal-handling", "nature", "survival"].includes(id))
+      .map(({ id, name }) => ({ id, name, description: "Du erhältst Übung in dieser Fertigkeit." })),
+  },
+  {
+    id: "nature-domain-cantrip", classId: "cleric", subclassId: "nature-domain",
+    name: "Akolyth der Natur · Zaubertrick", description: "Lerne einen Druiden-Zaubertrick.", level: 1, choose: 1,
+    options: spells.filter((spell) => spell.level === 0 && spell.classIds.includes("druid"))
+      .map(({ id, name, castingTime, range, duration }) => ({ id, name, description: [castingTime, range, duration].join(" · ") })),
   },
 ];
 

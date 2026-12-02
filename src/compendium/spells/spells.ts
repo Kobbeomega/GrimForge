@@ -26,6 +26,23 @@ const verbalOnly = {
 
 const curatedSpells: SpellDefinition[] = [
   {
+    id: "grasping-vine", name: "Greifende Ranke", level: 4, school: "conjuration",
+    castingTime: "1 Bonusaktion", range: "9 m", duration: "Bis zu 1 Minute",
+    components: { verbal: true, somatic: true, material: false }, ritual: false, concentration: true,
+    classIds: ["druid", "ranger"], sourceLabel: "D&D Player’s Handbook (2014)", sourcePage: 246,
+    savingThrowAbility: "dexterity",
+    description: "Eine Ranke wächst an einem sichtbaren freien Bodenpunkt in Reichweite. Beim Wirken und als Bonusaktion in weiteren Zügen kannst du sie nach einer sichtbaren Kreatur innerhalb von 9 m um die Ranke greifen lassen. Bei misslungenem GE-Rettungswurf wird die Kreatur 6 m direkt zur Ranke gezogen.",
+  },
+  {
+    id: "destructive-wave", name: "Zerstörerische Welle", level: 5, school: "evocation",
+    castingTime: "1 Aktion", range: "Selbst (9 m Radius)", duration: "Sofort",
+    components: { verbal: true, somatic: false, material: false }, ritual: false, concentration: false,
+    classIds: ["paladin"], sourceLabel: "D&D Player’s Handbook (2014)", sourcePage: 231,
+    savingThrowAbility: "constitution",
+    description: "Jede Kreatur deiner Wahl innerhalb von 9 m legt einen KO-Rettungswurf ab. Bei Fehlschlag erleidet sie 5W6 Schallschaden und zusätzlich 5W6 Strahlen- oder nekrotischen Schaden deiner Wahl und stürzt zu Boden. Bei Erfolg halbiert sich der Schaden und sie bleibt aufrecht.",
+  },
+
+  {
     id: "acid-splash",
     name: "Säurespritzer",
     level: 0,
