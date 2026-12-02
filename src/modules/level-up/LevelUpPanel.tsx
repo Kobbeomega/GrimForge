@@ -103,13 +103,12 @@ export function LevelUpPanel({ character, onCancel, onSave }: Props) {
   return (
     <section className="level-up" aria-labelledby="level-up-title">
       <header className="level-up__header">
-        <p>Ein neuer Schritt auf deinem Pfad</p>
         <h2 id="level-up-title" ref={heading} tabIndex={-1}>{character.name} steigt auf</h2>
-        <strong>{character.className} · Stufe {character.level} → {level}</strong>
+        <p className="level-up__rank">{character.className} <strong>Stufe {character.level} → {level}</strong></p>
         <p>Deine Entscheidungen werden erst mit „Aufstieg abschließen“ in der Akte gespeichert.</p>
       </header>
       <ol className="level-up__steps" aria-label="Schritte des Aufstiegs">
-        {steps.map((id, index) => <li key={id} aria-current={step === id ? "step" : undefined}>{index + 1}. {labels[id]}</li>)}
+        {steps.map((id) => <li key={id} aria-current={step === id ? "step" : undefined}>{labels[id]}</li>)}
       </ol>
 
       {step === "choices" && <>

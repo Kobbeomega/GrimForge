@@ -1,9 +1,18 @@
 .level-up { display: grid; gap: 1.4rem; margin: 1.5rem 0; }
-.level-up__header h2 { margin: .4rem 0; }
-.level-up__header > p:first-child { color: var(--sheet-link); text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; }
+.level-up__header {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--sheet-edge);
+  border-inline-start: 3px solid var(--sheet-link);
+  border-radius: var(--sheet-radius);
+  background: linear-gradient(110deg, var(--sheet-hover), var(--sheet-surface) 75%);
+}
+.level-up__header h2 { margin: 0 0 .65rem; font-size: clamp(1.65rem, 4vw, 2.45rem); }
+.level-up__header p { margin: .5rem 0 0; color: var(--sheet-muted); }
+.level-up__rank { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .7rem; }
+.level-up__rank strong { color: var(--sheet-link); font-variant-numeric: tabular-nums; }
 .level-up__steps, .level-up__footer { display: flex; flex-wrap: wrap; gap: .7rem; }
 .level-up__steps { padding: 0; margin: 0; list-style: none; }
-.level-up__steps li { flex: 1 1 150px; padding: .75rem; border: 1px solid var(--sheet-edge); }
+.level-up__steps li { flex: 1 1 150px; padding: .75rem; border: 1px solid var(--sheet-edge); border-radius: var(--sheet-radius); color: var(--sheet-muted); text-align: center; }
 .level-up__steps li[aria-current] { background: var(--sheet-hover); color: var(--sheet-text); }
 .level-up__card { margin: 0; padding: 1.25rem; border: 1px solid var(--sheet-edge); border-radius: var(--sheet-radius); background: var(--sheet-surface); min-width: 0; }
 .level-up__card h3 { margin-top: 0; }
