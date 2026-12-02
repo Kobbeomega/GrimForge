@@ -6,7 +6,7 @@ import type {
 
 import { sourceSpellRulesLevel0To3 } from "../../content/phase1/spellRulesLevel0To3";
 import { sourceSpellRulesLevel4To5 } from "../../content/srd/spellRulesLevel4To5";
-import { grimHollowSpellRulesLevel4To5 } from "../../content/grimHollow/spellRulesLevel4To5";
+import { grimHollowSpellRulesThroughLevel5 } from "../../content/grimHollow/spellRulesThroughLevel5";
 import { abilityLabels } from "../core";
 import { cleanSpellRule, readExplicitSpellMechanics, spellOverrides } from "./spellMechanics";
 
@@ -1338,7 +1338,7 @@ function parseSourceComponents(value: string): SpellComponents {
 const sourceSpellRules = [
   ...sourceSpellRulesLevel0To3,
   ...sourceSpellRulesLevel4To5,
-  ...grimHollowSpellRulesLevel4To5,
+  ...grimHollowSpellRulesThroughLevel5,
 ];
 type SourceSpellRule = (typeof sourceSpellRules)[number];
 const sourceRuleById = new Map<string, SourceSpellRule>(sourceSpellRules.map((spell) => [spell.id, spell]));

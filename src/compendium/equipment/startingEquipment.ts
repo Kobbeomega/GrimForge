@@ -1,4 +1,6 @@
 import { getEquipmentById, weapons } from "./equipment";
+
+const standardWeapons = weapons.filter((weapon) => !weapon.advanced);
 export interface StartingEquipmentItem {
   equipmentId: string;
   quantity: number;
@@ -31,13 +33,13 @@ export interface StartingEquipmentDefinition {
 }
 
 function simpleOptions(prefix:string, excluded:string[] = [], melee = false) {
-  return weapons.filter(w => w.weaponCategory === "simple" && !excluded.includes(w.id) &&
+  return standardWeapons.filter(w => w.weaponCategory === "simple" && !excluded.includes(w.id) &&
     (!melee || (!w.properties.includes("ammunition") && w.id !== "dart")))
     .map(w => option(prefix + "-" + w.id, w.name, [[w.id,1]]));
 }
 
 function weaponPairs(prefix: string, martial: boolean): StartingEquipmentOption[] {
-  const pool = weapons.filter(w => martial ? w.weaponCategory === "martial" : w.weaponCategory === "simple" && !w.properties.includes("ammunition") && w.id !== "dart");
+  const pool = standardWeapons.filter(w => martial ? w.weaponCategory === "martial" : w.weaponCategory === "simple" && !w.properties.includes("ammunition") && w.id !== "dart");
   const result = pool.flatMap((a,i) => pool.slice(i).filter(b => !(a.id === b.id && a.id === (martial ? "longsword" : "handaxe"))).map(b =>
     option(prefix + "-" + a.id + "-" + b.id, a.name + " + " + b.name, a.id === b.id ? [[a.id,2]] : [[a.id,1],[b.id,1]])));
   return martial ? [...pool.filter(w => !["longsword","greatsword"].includes(w.id)).map(w => option(prefix+"-"+w.id+"-shield",w.name+" und Schild",[[w.id,1],["shield",1]])), ...result] : result;
@@ -62,13 +64,13 @@ export const startingEquipment:
               "Großschwert",
               [["greatsword", 1]],
             ),
-            ...weapons.filter(w => w.weaponCategory === "martial" && !w.properties.includes("ammunition") && !["greataxe","greatsword","zweihandaxt","zweihandschwert","netz"].includes(w.id))
+            ...standardWeapons.filter(w => w.weaponCategory === "martial" && !w.properties.includes("ammunition") && !["greataxe","greatsword","zweihandaxt","zweihandschwert","netz"].includes(w.id))
               .map(w => option("barbarian-primary-"+w.id,w.name,[[w.id,1]])),
           ],
         },
         { id: "barbarian-secondary", title: "Zweitwaffe", options: [
           option("barbarian-two-axes","Zwei Handäxte",[["handaxe",2]]),
-          ...weapons.filter(w => w.weaponCategory === "simple" && !["beil","zweihandkeule"].includes(w.id))
+          ...standardWeapons.filter(w => w.weaponCategory === "simple" && !["beil","zweihandkeule"].includes(w.id))
             .map(w => option("barbarian-secondary-"+w.id,w.name,[[w.id,1]])),
         ] },
       ],

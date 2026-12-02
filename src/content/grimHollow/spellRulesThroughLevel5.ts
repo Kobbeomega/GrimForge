@@ -15,7 +15,7 @@ const schoolLabels: Record<string, string> = {
 function spell(
   id: string,
   name: string,
-  level: 0 | 4 | 5,
+  level: 0 | 2 | 3 | 4 | 5,
   school: "abjuration" | "conjuration" | "enchantment" | "evocation" | "necromancy" | "transmutation",
   castingTime: string,
   range: string,
@@ -61,7 +61,19 @@ function spell(
   };
 }
 
-export const grimHollowSpellRulesLevel4To5 = [
+export const grimHollowSpellRulesThroughLevel5 = [
+  spell("fiend-flesh", "Unholdshaut", 2, "transmutation", "1 Aktion", "Berührung", "V, S, M (eine Handvoll Schwefel)", "Konzentration, bis 1 Stunde", true, ["bard", "cleric", "sorcerer", "warlock", "wizard"],
+    "Eine willige berührte Kreatur erhält rote Schuppen. Bis der Zauber endet, hat sie Resistenz gegen Kälte-, Feuer- und Blitzschaden und Immunität gegen Giftschaden.",
+    { tags: ["Resistenz", "Immunität"] }),
+
+  spell("call-the-rabid-beast", "Ruf der rasenden Bestie", 3, "transmutation", "1 Aktion", "Berührung", "V, S, M (Fangzahn eines tollwütigen Tieres)", "Konzentration, bis 1 Minute", true, ["bard", "cleric", "druid", "ranger", "warlock", "wizard"],
+    "Die berührte Kreatur verwandelt sich und erhält 20 temporäre TP. Ihre RK beträgt mindestens 17. Stärkeangriffe verursachen +5 Schaden, ein Biss als Bonusaktion verursacht 1W6 + ST-Modifikator Hiebschaden. Sie ist immun gegen Verängstigt und kann weder Zauber wirken noch Konzentration halten. Zu Beginn jedes eigenen Zugs muss sie einen WE-Rettungswurf gegen SG 10 bestehen. Bei Fehlschlag verliert sie bis zum Ende des Zaubers die Kontrolle und muss in jedem Zug die nächste Kreatur im Nahkampf angreifen oder sich mit Bewegung und nötigenfalls der Spurtaktion zu ihr bewegen.",
+    { tags: ["Verwandlung", "Temporäre Trefferpunkte"] }),
+
+  spell("splattering-smite", "Blutspritzer-Bannschlag", 5, "abjuration", "1 Reaktion bei einem Treffer mit einer Nahkampfwaffe", "Selbst", "V", "Konzentration, bis 1 Minute", true, ["paladin"],
+    "Beim Wirken musst du 5 Trefferwürfel ausgeben, sonst scheitert der Zauber. Einmal pro eigenem Zug bei einem Treffer mit einer Nahkampfwaffe oder einem waffenlosen Angriff würfelst du die für diesen Zauber ausgegebenen Trefferwürfel und heilst dich um die Augensumme.",
+    { tags: ["Heilung", "Sangromantie"] }),
+
   spell("toll-the-dead", "Toll the Dead", 0, "necromancy", "1 Aktion", "18 m", "V, S", "Sofort", false, ["cleric", "warlock", "wizard"],
     "Ein sichtbares Ziel legt einen WE-Rettungswurf ab. Bei Fehlschlag erleidet es 1W8 nekrotischen Schaden, oder 1W12, falls ihm bereits Trefferpunkte fehlen. Der Schaden steigt auf den Charakterstufen 5, 11 und 17 um je einen Würfel.",
     { saves: ["Weisheit"], damage: ["1W8 oder 1W12 nekrotisch"], tags: ["Zaubertrick", "Einzelziel"] }),
@@ -135,4 +147,4 @@ export const grimHollowSpellRulesLevel4To5 = [
     { saves: ["Charisma"], damage: ["8W8 psychisch"], conditions: ["Verängstigt"], tags: ["Einzelziel", "Kontrolle"] }),
 ];
 
-export type GrimHollowSpellRuleLevel4To5 = (typeof grimHollowSpellRulesLevel4To5)[number];
+export type GrimHollowSpellRuleLevel4To5 = (typeof grimHollowSpellRulesThroughLevel5)[number];

@@ -1119,3 +1119,31 @@ test("Fortgeschrittene Waffen nutzen eigene Übung und passende Angriffsattribut
   item.id = "gh-claymore";
   assert.equal(attack().criticalMinimum, 19);
 });
+
+test("Grim-Hollow-Buchliste bietet die nachgetragenen Zauber den richtigen Klassen an", () => {
+  for (const [id, level, classIds] of [
+    ["fiend-flesh", 2, ["bard", "cleric", "sorcerer", "warlock", "wizard"]],
+    ["call-the-rabid-beast", 3, ["bard", "cleric", "druid", "ranger", "warlock", "wizard"]],
+    ["splattering-smite", 5, ["paladin"]],
+    ["boil-blood", 1, ["cleric", "druid", "ranger", "sorcerer", "warlock"]],
+    ["extract-iron", 3, ["bard", "cleric", "druid", "wizard"]],
+  ] as const) {
+    const spell = getSpellById(id);
+    assert.equal(spell?.level, level);
+    assert.deepEqual(spell?.classIds, classIds);
+    assert.ok(classIds.every((classId) => getSpellsForClass(classId).some((entry) => entry.id === id)));
+  }
+});
+
+test("Fortgeschrittene Waffen erscheinen nicht in normalen Startpaketen", () => {
+  for (const pack of startingEquipment) {
+    for (const choice of pack.choices) {
+      for (const option of choice.options) {
+        for (const item of option.equipment ?? []) {
+          const definition = getEquipmentById(item.equipmentId);
+          assert.ok(definition?.category !== "weapon" || !definition.advanced, option.id);
+        }
+      }
+    }
+  }
+});
