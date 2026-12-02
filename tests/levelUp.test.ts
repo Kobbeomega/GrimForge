@@ -198,7 +198,7 @@ test("Alte Vampir-Akte zeigt automatische, gewählte und situative Merkmale auf 
 test("Alle Katalog-Wandlungen zeigen automatische Merkmale erst auf der richtigen Stufe",()=>{
   for(const t of transformations)for(let stage=1;stage<=4;stage++){
     const all=resolveCharacterTransformation({transformationId:t.id,transformationStage:stage});
-    assert.deepEqual(all.features.map(f=>f.id),[...new Set(t.stages.filter(s=>s.stage<=stage).flatMap(s=>getTransformationStageAutomaticFeatures(s).map(f=>f.id)))],t.id);
+    assert.deepEqual(all.features.filter(f=>f.group==="automatic").map(f=>f.id),[...new Set(t.stages.filter(s=>s.stage<=stage).flatMap(s=>getTransformationStageAutomaticFeatures(s).map(f=>f.id)))],t.id);
   }
 });
 
@@ -1258,4 +1258,137 @@ test("Calling Card und Extract Iron übernehmen keine Felder benachbarter Buchsp
   assert.equal(iron.concentration, false);
   assert.doesNotMatch(iron.higherLevels ?? "", /Fiend Flesh|Schwefel/);
   assert.match(getSpellById("chains-of-beleth")!.description, /3W6 Wuchtschaden/);
+});
+
+test("Monsterjäger-Startpakete folgen der Buchauswahl A, B oder C", () => {
+  const draft = createEmptyCharacterDraft("Test");
+  draft.classId = "monster-hunter";
+  draft.backgroundId = "beast-hunter";
+  draft.backgroundStartingEquipment = "gold";
+  const build = (variant: string) => mapDraftToArchiveEntry({
+    ...draft, startingEquipmentSelections: [{ choiceId: "monster-hunter-starting-kit", optionId: "monster-hunter-kit-" + variant }],
+  }).inventory!;
+  const a = build("a"), b = build("b"), c = build("c");
+  assert.deepEqual([a.currency.gold, b.currency.gold, c.currency.gold], [55, 60, 210]);
+  assert.equal(a.items.find(({ id }) => id === "crossbow-bolts")?.quantity, 20);
+  assert.equal(b.items.find(({ id }) => id === "arrows")?.quantity, 20);
+  assert.ok(b.items.some(({ id }) => id === "beschlagene-lederruestung"));
+  assert.deepEqual(c.items, []);
+});
+
+test("Aberranter Schrecken gewährt beide Gaben auf Wandlungsstufe 1", () => {
+  const record = resolveCharacterTransformation({
+    transformationId: "aberrant-horror",
+    transformationStage: 1,
+    transformationFeatureIds: ["aberrant-horror-aberrant-mutation", "aberrant-horror-unstable-form"],
+  });
+  assert.equal(record.warning, undefined);
+  const automatic = record.features.filter(({ group }) => group === "automatic");
+  assert.equal(automatic.length, 2);
+  assert.match(automatic.find(({ id }) => id === "aberrant-horror-aberrant-mutation")!.description, /1W8/);
+});
+
+test("Quellwerte für Seitengriff-Schlagstock und Grim-Hollow-Zauberseiten", () => {
+  const baton = getEquipmentById("gh-side-handle-baton");
+  assert.ok(baton?.category === "weapon");
+  assert.deepEqual([baton.price, baton.weight, baton.damage.die], [500, 2, 4]);
+  assert.equal(getSpellById("calling-card")?.sourcePage, 188);
+  assert.equal(getSpellById("extract-iron")?.sourcePage, 191);
+  const hunter = fixture("monster-hunter", 6);
+  assert.match(calculateCharacterRules(createCharacterRuleInput(hunter)).classFeatures
+    .find(({ id }) => id === "monster-hunter-improved-grimoire")!.description, /19 oder 20/);
+});
+
+test("Pflichtmakel werden auch in Altakten ohne gespeicherte Wahl aktiviert", () => {
+  const record = resolveCharacterTransformation({
+    transformationId: "lycanthrope",
+    transformationStage: 2,
+    transformationFeatureIds: ["lycanthrope-wolf-hybrid", "lycanthrope-iron-hide"],
+  });
+  assert.equal(record.warning, undefined);
+  assert.deepEqual(record.features.filter(({ group }) => group === "flaw").map(({ id }) => id), [
+    "lycanthrope-lust-for-the-hunt",
+    "lycanthrope-silver-sensitivity",
+  ]);
+  assert.match(record.features.find(({ id }) => id === "lycanthrope-wolf-hybrid")!.description, /1W8/);
+});
+
+test("Grim Hollow: alle Zaubergrade sind in der zentralen Registry vertreten", () => {
+  const high = spells.filter((spell) => spell.sourceLabel === "Grim Hollow Player’s Guide (2025)" && spell.level >= 6);
+  assert.deepEqual([6, 7, 8, 9].map((level) => high.filter((spell) => spell.level === level).length), [7, 5, 6, 4]);
+  for (const spell of high) {
+    assert.equal(getSpellById(spell.id), spell);
+    assert.ok(spell.classIds.every((classId) => getSpellsForClass(classId).includes(spell)));
+  }
+  assert.match(getSpellById("perfection")!.description, /Zabriel/);
+  assert.match(getSpellById("red-rain")!.description, /8 Trefferwürfel/);
+});
+
+test("PHB-Sonderwaffen zeigen ihre Regeln auch auf dem Spielbogen", () => {
+  const character = fixture("fighter");
+  const base = { category: "weapon" as const, quantity: 1, equipped: true, weight: 3, notes: "", createdAt: "", updatedAt: "" };
+  const inventory = { ...character.inventory!, items: [
+    { ...base, id: "netz", name: "Netz" },
+    { ...base, id: "lanze", name: "Lanze" },
+  ] };
+  const attacks = getEquippedWeaponAttacks(character, inventory);
+  assert.match(attacks.find(({ name }) => name === "Netz")!.details, /SG 10/);
+  assert.match(attacks.find(({ name }) => name === "Lanze")!.details, /Ohne Reittier/);
+  assert.equal(getEquipmentById("blowgun-needles")!.price * 50, 1);
+});
+
+test("PHB-Klerikerdomänen gewähren Zauber, Fertigkeiten und Ausrüstung", () => {
+  const draft = createEmptyCharacterDraft("Test");
+  draft.classId = "cleric";
+  draft.subclassId = "knowledge-domain";
+  draft.pathChoices = { "knowledge-domain-skills": ["arcana", "history"] };
+  const entry = mapDraftToArchiveEntry(draft);
+  assert.deepEqual(entry.skillExpertise, ["arcana", "history"]);
+  assert.ok(entry.skillProficiencies?.includes("arcana"));
+  assert.equal(entry.languageChoices, 2);
+  assert.ok(getGrantedSubclassSpellIds({ classId: "cleric", subclassId: "nature-domain", level: 1,
+    pathChoices: { "nature-domain-cantrip": "shillelagh" } }).includes("shillelagh"));
+  assert.ok(getStartingEquipment({ classId: "cleric", subclassId: "tempest-domain" })?.choices
+    .flatMap(({ options }) => options).some(({ id }) => id === "cleric-warhammer"));
+});
+
+test("PHB-Magiertraditionen erhalten Merkmale auf den Buchstufen", () => {
+  const schools = ["conjuration", "divination", "enchantment", "transmutation"];
+  for (const school of schools) {
+    const subclass = classes.find(({ id }) => id === "wizard")?.subclasses.find(({ id }) => id === "school-of-" + school);
+    assert.deepEqual(subclass?.features?.map(({ level }) => level), [2, 2, 6, 10, 14]);
+  }
+});
+
+test("PHB-Hintergründe übernehmen gewähltes Werkzeug und feste Übungen", () => {
+  const draft = createEmptyCharacterDraft("Test");
+  draft.classId = "fighter";
+  draft.backgroundId = "folk-hero";
+  draft.backgroundStartingTool = "Schmiedewerkzeug";
+  const hero = mapDraftToArchiveEntry(draft);
+  assert.deepEqual(hero.toolProficiencies, ["Schmiedewerkzeug", "Landfahrzeuge"]);
+  assert.ok(hero.inventory?.items.some(({ id }) => id === "smiths-tools"));
+  const pirate = mapDraftToArchiveEntry({ ...draft, backgroundId: "pirate" });
+  assert.equal(pirate.backgroundFeature?.id, "bad-reputation");
+  assert.equal(pirate.inventory?.items.find(({ id }) => id === "silk-rope")?.quantity, 1);
+});
+
+test("Arkaner Fokus übernimmt den gewählten Gegenstand ins Inventar", () => {
+  const draft = createEmptyCharacterDraft("Test");
+  draft.classId = "wizard";
+  draft.startingEquipmentSelections = [{ choiceId: "wizard-focus", optionId: "wizard-arcane-focus-orb" }];
+  assert.equal(getEquipmentById("arcane-focus-orb")?.price, 20);
+  assert.ok(mapDraftToArchiveEntry(draft).inventory?.items.some(({ id }) => id === "arcane-focus-orb"));
+});
+
+test("Gespenst und PHB-Zauber zeigen die Buchschwellen", () => {
+  const record = resolveCharacterTransformation({
+    transformationId: "specter", transformationStage: 4,
+    transformationFeatureIds: ["specter-horrifying-touch", "specter-ethereal-phasing", "specter-paralyzing-touch", "specter-possession"],
+  });
+  assert.match(record.features.find(({ id }) => id === "specter-pull-of-oblivion")!.description, /4W6/);
+  assert.match(getSpellById("counterspell")!.description, /SG 10/);
+  assert.match(getSpellById("spiritual-weapon")!.description, /6 m/);
+  assert.equal(getSpellById("heal")?.sourcePage, 250);
+  assert.match(getSpellById("true-resurrection")!.components.materialDescription!, /25.000 GM/);
 });

@@ -191,19 +191,19 @@ const traitDescriptions: Record<
   string
 > = {
   amphibious:
-    "Die Figur kann sowohl in Luft als auch unter Wasser atmen.",
+    "Du kannst Luft und Wasser atmen. Zweitwahl: Vorteil auf eine Probe oder einen Rettungswurf unter Wasser, Übungsbonus Anwendungen pro langer Rast.",
 
   "artificial-form":
     "Der Körper besitzt Vorteile einer künstlich erschaffenen Gestalt.",
 
   "craft-focus":
-    "Gewährt Kenntnisse und Spezialisierung in einem gewählten Handwerk.",
+    "Wähle ein Handwerkszeug und erhalte Übung damit. Jede weitere Wahl gewährt Übung mit einem weiteren Handwerkszeug und Vorteil bei Proben mit diesen Werkzeugen.",
 
   "awakened-mind":
-    "Verleiht eine geistig oder telepathisch geprägte Fähigkeit.",
+    "Du bestehst automatisch Rettungswürfe gegen magische Effekte, die dich kampfunfähig, betäubt oder bewusstlos machen würden. Das Bewusstloswerden bei 0 TP ist ausgenommen. Zweitwahl: Vorteil auf IN-, WE- und CH-Rettungswürfe.",
 
   "breath-weapon":
-    "Gewährt einen skalierenden Flächenangriff mit einer gewählten Schadensart.",
+    "Wähle Säure, Kälte, Feuer, Blitz, Gift oder Schall und eine Linie von 1,5 × 9 m oder einen 4,5-m-Kegel. Als Magieaktion erleiden Kreaturen im Bereich bei misslungenem GE-Rettungswurf 1W8 Schaden, bei Erfolg die Hälfte. SG 8 + KO-Modifikator + Übungsbonus. +1W8 auf Stufe 5, 11 und 17. Übungsbonus Anwendungen pro langer Rast.",
 
   climber:
     "Verbessert das Klettern oder gewährt eine Kletterbewegung.",
@@ -215,13 +215,13 @@ const traitDescriptions: Record<
     "Gewährt Resistenz gegen eine bei der Auswahl festgelegte Schadensart.",
 
   darkvision:
-    "Ermöglicht das Sehen in Dunkelheit.",
+    "In 18 m siehst du bei dämmrigem Licht wie bei hellem Licht und in Dunkelheit wie bei dämmrigem Licht. In Dunkelheit erkennst du nur Graustufen. Zweitwahl: 36 m Reichweite.",
 
   "draining-attack":
     "Ein Angriff kann Lebenskraft entziehen und die eigene Figur stärken.",
 
   "helping-hand":
-    "Verbessert Unterstützung und Zusammenarbeit mit anderen.",
+    "Als Bonusaktion kannst du einem Verbündeten bei einer Attributsprobe helfen. Zweitwahl: Du kannst damit auch bei einem Angriff helfen, mit Übungsbonus Anwendungen pro langer Rast.",
 
   "elemental-acclimation":
     "Erhöht die Widerstandskraft gegen Umwelt- und Wettergefahren.",

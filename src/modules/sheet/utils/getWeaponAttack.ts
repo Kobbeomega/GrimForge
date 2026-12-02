@@ -1,3 +1,4 @@
+import { standardWeaponSpecialRules } from "../../../compendium/equipment/equipment";
 import { bucklerAttack } from "../../../compendium/equipment/grimHollowEquipment";
 import { advancedWeaponTraining } from "../../../compendium/feats/feats";
 import {
@@ -222,7 +223,7 @@ function createWeaponAttackSummary(
   const details = [
     weapon.advanced && !proficient ? "Nachteil auf Angriffe ohne Übung" : undefined,
     strongDraw && strength < 13 ? "Nachteil auf Angriffe bei Stärke unter 13" : undefined,
-    weapon.advanced && proficient ? weapon.description : undefined,
+    weapon.advanced && proficient ? weapon.description : standardWeaponSpecialRules[weapon.id],
     printReference && qualifiesForDueling ? "Duellieren: +2 Schaden, wenn einhändig geführt und keine andere Waffe geführt wird" : undefined,
     printReference && martialArts ? "Kampfkunst: Werte gelten ohne Rüstung und Schild" : undefined,
     expertStrike ? `Meisterschlag +${expertStrike} Angriff und Schaden` : undefined,

@@ -352,15 +352,15 @@ const importedBackgroundFeatureDescriptions: Record<string, string> = {
   entertainer:
     "Du findest gewöhnlich einen Ort zum Auftreten, etwa in einem Gasthaus, Zirkus, Theater oder bei einem Fest. Im Gegenzug für deine Darbietung erhältst du in der Regel einfache Unterkunft und Verpflegung; dein Ruf kann außerdem dazu führen, dass Fremde dich wiedererkennen.",
   "guild-artisan":
-    "Als anerkanntes Mitglied deiner Gilde kannst du auf die Unterstützung deiner Zunft zählen. Gildenmitglieder gewähren dir nach Möglichkeit Unterkunft und Verpflegung und helfen dir, andere Mitglieder oder einflussreiche Kontakte zu erreichen. In Städten kann ein Gildenhaus als Treffpunkt, Informationsquelle und Anlaufstelle dienen. Für die Mitgliedschaft fallen regelmäßig Beiträge an.",
+    "Als anerkanntes Mitglied deiner Gilde kannst du auf die Unterstützung deiner Zunft zählen. Gildenmitglieder gewähren dir nach Möglichkeit Unterkunft und Verpflegung und helfen dir, andere Mitglieder oder einflussreiche Kontakte zu erreichen. In Städten kann ein Gildenhaus als Treffpunkt, Informationsquelle und Anlaufstelle dienen. Für die Mitgliedschaft sind monatlich 5 GM fällig. Schulden musst du begleichen, bevor die Gilde dir wieder hilft.",
   hermit:
     "Während deiner Abgeschiedenheit bist du auf eine bedeutende Entdeckung gestoßen. Ihre genaue Natur hängt von deinem Charakter und der Kampagne ab: ein verborgenes Wissen, eine vergessene Wahrheit, ein ungewöhnlicher Ort oder eine Erkenntnis, deren Bedeutung sich erst im Abenteuer vollständig zeigt.",
   outlander:
-    "Du besitzt ein ausgezeichnetes Gedächtnis für Karten und Gelände und kannst dich an die grobe Lage wichtiger Landschaftsmerkmale erinnern. In geeigneter Wildnis findest du außerdem Nahrung und frisches Wasser für dich und mehrere weitere Personen, sofern die Umgebung solche Ressourcen überhaupt bietet.",
+    "Du besitzt ein ausgezeichnetes Gedächtnis für Karten und Gelände und kannst dich an die grobe Lage wichtiger Landschaftsmerkmale erinnern. Wo es essbare Pflanzen, Wild, Wasser oder ähnliche Ressourcen gibt, findest du täglich Nahrung und frisches Wasser für dich und bis zu fünf weitere Personen.",
   sailor:
     "Wenn nötig, kannst du für dich und deine Gefährten eine kostenlose Passage auf einem Segelschiff organisieren, auf dem du früher gedient hast oder zu dessen Besatzung du gute Beziehungen unterhältst. Fahrplan und Route liegen beim Kapitän; als Gegenleistung wird möglicherweise Mithilfe an Bord erwartet.",
   urchin:
-    "Du kennst die verborgenen Wege, Durchgänge und Abkürzungen einer Stadt. Außerhalb eines Kampfes kannst du dich mit deiner Gruppe zwischen zwei Orten in derselben Stadt deutlich schneller bewegen, wenn du diese Schleichwege nutzen kannst.",
+    "Du kennst die verborgenen Wege, Durchgänge und Abkürzungen einer Stadt. Außerhalb eines Kampfes kannst du dich mit deiner Gruppe zwischen zwei Orten in derselben Stadt doppelt so schnell bewegen, wenn du diese Schleichwege nutzen kannst.",
 };
 
 const curatedBackgroundIds = new Set(curatedBackgrounds.map((entry) => entry.id));
@@ -393,16 +393,36 @@ const sourceBackgroundEquipment = new Map(
   ]),
 );
 
-/** Zentrale Hintergrund-Registry; kuratierte Texte haben Vorrang, die 2014-Startausrüstung stammt einheitlich aus der Quelldatei. */
-export const backgrounds: CharacterBackground[] = [
+const phbBackgrounds = [
   ...curatedBackgrounds.map((entry) => ({
     ...entry,
     equipment: sourceBackgroundEquipment.get(entry.id) ?? entry.equipment,
   })),
   ...importedBackgrounds,
+];
+
+const phbVariants = [
+  ["criminal", "spy", "Spion", "Du setzt die Fähigkeiten des Kriminellen für Spionage und verdeckte Aufträge ein."],
+  ["noble", "noble-knight", "Adliger Ritter", "Dein Adelstitel ist mit dem Ritterstand verbunden. Zu deinen drei Gefolgsleuten kann ein Knappe gehören."],
+  ["sailor", "pirate", "Pirat", "Deine Zeit als Freibeuter hat dir in Hafenstädten einen gefürchteten Ruf verschafft."],
+].flatMap(([baseId, id, name, description]): CharacterBackground[] => {
+  const base = phbBackgrounds.find((background) => background.id === baseId);
+  if (!base) return [];
+  const feature: BackgroundFeature = baseId === "noble" ? {
+    id: "retainers", name: "Gefolgsleute", source: "core",
+    description: "Drei deiner Familie treu ergebene Bürgerliche begleiten dich und erledigen gewöhnliche Dienste. Sie kämpfen nicht für dich und folgen dir nicht an offensichtlich gefährliche Orte. Bei häufiger Gefährdung oder Misshandlung verlassen sie dich.",
+  } : baseId === "sailor" ? {
+    id: "bad-reputation", name: "Schlechter Ruf", source: "core",
+    description: "In zivilisierten Siedlungen werden kleinere Vergehen, etwa eine unbezahlte Zeche, aus Furcht vor dir meist nicht den Behörden gemeldet.",
+  } : base.feature;
+  return [{ ...base, id, name, description, feature }];
+});
+
+export const backgrounds: CharacterBackground[] = [
+  ...phbBackgrounds,
+  ...phbVariants,
   ...grimHollowBackgrounds,
-]
-  .sort((a, b) => a.name.localeCompare(b.name, "de"));
+].sort((a, b) => a.name.localeCompare(b.name, "de"));
 export const backgroundRegistry = new Map(backgrounds.map((entry) => [entry.id, entry]));
 
 export function getBackgroundById(

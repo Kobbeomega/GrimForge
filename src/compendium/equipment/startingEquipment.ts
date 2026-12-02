@@ -1,3 +1,4 @@
+import { getSubclassProficiencyPackage } from "../classes/subclassMechanics";
 import { getEquipmentById, weapons } from "./equipment";
 
 const standardWeapons = weapons.filter((weapon) => !weapon.advanced);
@@ -13,6 +14,7 @@ export interface StartingEquipmentOption {
 
   equipment?: StartingEquipmentItem[];
   packIds?: string[];
+  gold?: number;
 }
 
 export interface EquipmentChoice {
@@ -43,6 +45,13 @@ function weaponPairs(prefix: string, martial: boolean): StartingEquipmentOption[
   const result = pool.flatMap((a,i) => pool.slice(i).filter(b => !(a.id === b.id && a.id === (martial ? "longsword" : "handaxe"))).map(b =>
     option(prefix + "-" + a.id + "-" + b.id, a.name + " + " + b.name, a.id === b.id ? [[a.id,2]] : [[a.id,1],[b.id,1]])));
   return martial ? [...pool.filter(w => !["longsword","greatsword"].includes(w.id)).map(w => option(prefix+"-"+w.id+"-shield",w.name+" und Schild",[[w.id,1],["shield",1]])), ...result] : result;
+}
+
+function arcaneFocusOptions(classId: string): StartingEquipmentOption[] {
+  return ["crystal", "orb", "rod", "staff", "wand"].map((kind) => {
+    const id = "arcane-focus-" + kind;
+    return option(classId + "-" + id, getEquipmentById(id)!.name, [[id, 1]]);
+  });
 }
 
 export const startingEquipment:
@@ -604,6 +613,7 @@ export const startingEquipment:
               "Arkaner Fokus",
               [["arcane-focus", 1]],
             ),
+            ...arcaneFocusOptions("sorcerer"),
           ],
         },
         {
@@ -669,6 +679,7 @@ export const startingEquipment:
               "Arkaner Fokus",
               [["arcane-focus", 1]],
             ),
+            ...arcaneFocusOptions("warlock"),
           ],
         },
         {
@@ -728,6 +739,7 @@ export const startingEquipment:
               "Arkaner Fokus",
               [["arcane-focus", 1]],
             ),
+            ...arcaneFocusOptions("wizard"),
           ],
         },
         {
@@ -753,97 +765,33 @@ export const startingEquipment:
       guaranteedPacks: [],
     },
     {
-  classId: "monster-hunter",
-
-  choices: [
-    {
-      id: "monster-hunter-armor",
-      title: "Rüstung",
-      options: [
-        option(
-          "monster-hunter-scale-mail",
-          "Schuppenpanzer",
-          [["scale-mail", 1]],
-        ),
-        option(
-          "monster-hunter-leather",
-          "Lederrüstung",
-          [["leather", 1]],
-        ),
-      ],
+      classId: "monster-hunter",
+      choices: [{
+        id: "monster-hunter-starting-kit",
+        title: "Startpaket des Monsterjägers",
+        options: [
+          {
+            ...option("monster-hunter-kit-a", "Paket A · Schuppenpanzer, Armbrust und 5 GM", [
+              ["scale-mail", 1], ["longsword", 1], ["light-crossbow", 1], ["crossbow-bolts", 20],
+            ]),
+            packIds: ["dungeoneers-pack"],
+            gold: 5,
+          },
+          {
+            ...option("monster-hunter-kit-b", "Paket B · Leder, Klingen, Langbogen und 10 GM", [
+              ["beschlagene-lederruestung", 1], ["scimitar", 1], ["shortsword", 1],
+              ["longbow", 1], ["arrows", 20], ["quiver", 1],
+            ]),
+            packIds: ["dungeoneers-pack"],
+            gold: 10,
+          },
+          { id: "monster-hunter-kit-c", title: "Paket C · 160 GM", gold: 160 },
+        ],
+      }],
+      guaranteedEquipment: [],
+      guaranteedPacks: [],
     },
 
-    {
-      id: "monster-hunter-primary",
-      title: "Primärwaffe",
-      options: [
-        option(
-          "monster-hunter-longsword",
-          "Langschwert",
-          [["longsword", 1]],
-        ),
-        option(
-          "monster-hunter-rapier",
-          "Rapier",
-          [["rapier", 1]],
-        ),
-        option(
-          "monster-hunter-greatsword",
-          "Großschwert",
-          [["greatsword", 1]],
-        ),
-      ],
-    },
-
-    {
-      id: "monster-hunter-secondary",
-      title: "Sekundärbewaffnung",
-      options: [
-        option(
-          "monster-hunter-shield",
-          "Schild",
-          [["shield", 1]],
-        ),
-        option(
-          "monster-hunter-light-crossbow",
-          "Leichte Armbrust",
-          [
-            ["light-crossbow", 1],
-            ["crossbow-bolts", 20],
-          ],
-        ),
-        option(
-          "monster-hunter-handaxes",
-          "Zwei Handäxte",
-          [["handaxe", 2]],
-        ),
-      ],
-    },
-
-    {
-      id: "monster-hunter-pack",
-      title: "Ausrüstungspaket",
-      options: [
-        packOption(
-          "monster-hunter-dungeoneer",
-          "Gewölbeforscherpaket",
-          "dungeoneers-pack",
-        ),
-        packOption(
-          "monster-hunter-explorer",
-          "Entdeckerpaket",
-          "explorers-pack",
-        ),
-      ],
-    },
-  ],
-
-  guaranteedEquipment: [
-    item("dagger", 1),
-  ],
-
-  guaranteedPacks: [],
-},
   ];
 
 function item(
@@ -895,7 +843,8 @@ function packOption(
 export function getStartingEquipment(draft: {classId?: string; subclassId?: string; ancestryId?: string}) {
   const config = startingEquipment.find(v => v.classId === draft.classId);
   if (config?.classId !== "cleric") return config;
+  const proficiencies = getSubclassProficiencyPackage("cleric", draft.subclassId, 1);
   return {...config, choices:config.choices.map(c=>({...c,options:c.options.filter(o =>
-    (o.id !== "cleric-chain-mail" || ["war-domain","life-domain"].includes(draft.subclassId ?? "")) &&
-    (o.id !== "cleric-warhammer" || draft.subclassId === "war-domain" || draft.ancestryId === "dwarf"))}))};
+    (o.id !== "cleric-chain-mail" || proficiencies?.armor?.includes("Schwere Rüstung")) &&
+    (o.id !== "cleric-warhammer" || proficiencies?.weapons?.includes("Kriegswaffen") || draft.ancestryId === "dwarf"))}))};
 }

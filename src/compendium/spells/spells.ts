@@ -1,3 +1,4 @@
+import { grimHollowHighLevel } from "./grimHollowHighLevel";
 import { grimHollowLevel6 } from "./grimHollowLevel6";
 import { spellFact } from "./spellFact";
 import type {
@@ -24,6 +25,47 @@ const verbalOnly = {
 } as const;
 
 const curatedSpells: SpellDefinition[] = [
+  {
+    id: "heal", name: "Heilung", level: 6, school: "evocation",
+    castingTime: "1 Aktion", range: "18 m", duration: "Sofort",
+    components: { verbal: true, somatic: true, material: false }, ritual: false, concentration: false,
+    classIds: ["cleric", "druid"], sourceLabel: "D&D Player’s Handbook (2014)", sourcePage: 250,
+    description: "Eine sichtbare Kreatur in Reichweite erhält 70 TP zurück. Blindheit, Taubheit und alle Krankheiten des Ziels enden. Der Zauber wirkt bei Konstrukten und Untoten nicht.",
+    higherLevels: "Pro Zauberplatzgrad über 6 erhält das Ziel 10 zusätzliche TP zurück.",
+  },
+  {
+    id: "mass-heal", name: "Massenheilung", level: 9, school: "conjuration",
+    castingTime: "1 Aktion", range: "18 m", duration: "Sofort",
+    components: { verbal: true, somatic: true, material: false }, ritual: false, concentration: false,
+    classIds: ["cleric"], sourceLabel: "D&D Player’s Handbook (2014)", sourcePage: 258,
+    description: "Verteile bis zu 700 TP Heilung beliebig auf sichtbare Kreaturen in Reichweite. Geheilte Wesen verlieren alle Krankheiten und alle Effekte, die sie blind oder taub machen. Konstrukte und Untote sind ausgenommen.",
+  },
+  {
+    id: "true-resurrection", name: "Wahre Auferstehung", level: 9, school: "necromancy",
+    castingTime: "1 Stunde", range: "Berührung", duration: "Sofort",
+    components: { verbal: true, somatic: true, material: true, materialDescription: "Weihwasser und Diamanten im Wert von mindestens 25.000 GM, die der Zauber verbraucht" },
+    ritual: false, concentration: false,
+    classIds: ["cleric", "druid"], sourceLabel: "D&D Player’s Handbook (2014)", sourcePage: 284,
+    description: "Belebe ein berührtes Wesen mit vollen TP wieder, wenn es höchstens 200 Jahre tot ist, nicht an Altersschwäche starb und seine Seele frei und willig ist. Der Zauber schließt Wunden, neutralisiert Gifte, heilt Krankheiten, hebt beim Tod wirkende Flüche auf und ersetzt fehlende oder beschädigte Körperteile. Ist der ursprüngliche Körper verschwunden, genügt der Name. Das Wesen erscheint dann an einem freien Ort deiner Wahl innerhalb von 3 m.",
+  },
+
+  {
+    id: "grasping-vine", name: "Greifende Ranke", level: 4, school: "conjuration",
+    castingTime: "1 Bonusaktion", range: "9 m", duration: "Bis zu 1 Minute",
+    components: { verbal: true, somatic: true, material: false }, ritual: false, concentration: true,
+    classIds: ["druid", "ranger"], sourceLabel: "D&D Player’s Handbook (2014)", sourcePage: 246,
+    savingThrowAbility: "dexterity",
+    description: "Eine Ranke wächst an einem sichtbaren freien Bodenpunkt in Reichweite. Beim Wirken und als Bonusaktion in weiteren Zügen kannst du sie nach einer sichtbaren Kreatur innerhalb von 9 m um die Ranke greifen lassen. Bei misslungenem GE-Rettungswurf wird die Kreatur 6 m direkt zur Ranke gezogen.",
+  },
+  {
+    id: "destructive-wave", name: "Zerstörerische Welle", level: 5, school: "evocation",
+    castingTime: "1 Aktion", range: "Selbst (9 m Radius)", duration: "Sofort",
+    components: { verbal: true, somatic: false, material: false }, ritual: false, concentration: false,
+    classIds: ["paladin"], sourceLabel: "D&D Player’s Handbook (2014)", sourcePage: 231,
+    savingThrowAbility: "constitution",
+    description: "Jede Kreatur deiner Wahl innerhalb von 9 m legt einen KO-Rettungswurf ab. Bei Fehlschlag erleidet sie 5W6 Schallschaden und zusätzlich 5W6 Strahlen- oder nekrotischen Schaden deiner Wahl und stürzt zu Boden. Bei Erfolg halbiert sich der Schaden und sie bleibt aufrecht.",
+  },
+
   {
     id: "acid-splash",
     name: "Säurespritzer",
@@ -1376,8 +1418,8 @@ function applySpellMechanics(spell: SpellDefinition): SpellDefinition {
     healing: spell.healing ?? mechanics.healing,
     scaling: spell.scaling ?? mechanics.scaling,
     ...(source ? { castingTime:spellFact(source.castingTime), range:spellFact(source.range), duration:spellFact(source.duration), components: parseSourceComponents(source.components) } : {}),
-    sourceLabel: source?.source,
-    sourcePage: source && "sourcePage" in source ? source.sourcePage : undefined,
+    sourceLabel: source?.source ?? spell.sourceLabel,
+    sourcePage: source && "sourcePage" in source ? source.sourcePage ?? spell.sourcePage : spell.sourcePage,
     mechanicsReview: override ? "checked" : "source-excerpt",
     ...(rulesText && rulesText !== spell.description ? { rulesText } : {}),
     higherLevels: spell.higherLevels || higherLevels || undefined,
@@ -1401,7 +1443,7 @@ function applySpellMechanics(spell: SpellDefinition): SpellDefinition {
 }
 
 /** Zentrale, deduplizierte Zauber-Registry für Creator, Sheet und Compendium. */
-export const spells: SpellDefinition[] = [...curatedSpells, ...importedSpells].map(applySpellMechanics).concat(grimHollowLevel6)
+export const spells: SpellDefinition[] = [...curatedSpells, ...importedSpells].map(applySpellMechanics).concat(grimHollowLevel6, grimHollowHighLevel)
   .sort((a, b) => a.level - b.level || a.name.localeCompare(b.name, "de"));
 
 export const spellRegistry = new Map(spells.map((spell) => [spell.id, spell]));

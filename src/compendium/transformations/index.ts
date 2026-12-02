@@ -15,6 +15,7 @@ export {
   getActiveTransformationStagesFromDefinition,
   getTransformationFeatureById,
   getTransformationFeatureGroup,
+  getFixedTransformationFlaw,
   getTransformationSelectionSummary,
   getTransformationStageSelectionState,
   isTransformationSelectionComplete,

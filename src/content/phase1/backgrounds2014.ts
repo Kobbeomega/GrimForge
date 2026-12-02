@@ -8,7 +8,7 @@ export const sourceBackgrounds2014 = [
     "skills": "Motiv erkennen, Religion",
     "tools": "-",
     "languages": "2 nach Wahl",
-    "equipment": "Heiliges Symbol; Gebetbuch/-rad; 5 Räucherstäbchen; Gewänder; gewöhnliche Kleidung; 15 GM",
+    "equipment": "Heiliges Symbol; Gebetbuch/-rad; 5 Räucherstäbchen; Gewänder; gewöhnliche Kleidung; Gürtelbeutel; 15 GM",
     "feature": "Zuflucht der Gläubigen",
     "app_id": "acolyte"
   },
@@ -18,7 +18,7 @@ export const sourceBackgrounds2014 = [
     "skills": "Täuschen, Fingerfertigkeit",
     "tools": "Verkleidungsset, Fälscherwerkzeug",
     "languages": "-",
-    "equipment": "Feine Kleidung; Verkleidungsset; Betrugsutensilien nach Wahl; 15 GM",
+    "equipment": "Feine Kleidung; Verkleidungsset; Betrugsutensilien nach Wahl; Gürtelbeutel; 15 GM",
     "feature": "Falsche Identität",
     "app_id": "charlatan"
   },
@@ -28,7 +28,7 @@ export const sourceBackgrounds2014 = [
     "skills": "Täuschen, Heimlichkeit",
     "tools": "Ein Spielset, Diebeswerkzeug",
     "languages": "-",
-    "equipment": "Brecheisen; dunkle gewöhnliche Kleidung mit Kapuze; 15 GM",
+    "equipment": "Brecheisen; dunkle gewöhnliche Kleidung mit Kapuze; Gürtelbeutel; 15 GM",
     "feature": "Krimineller Kontakt",
     "app_id": "criminal"
   },
@@ -38,7 +38,7 @@ export const sourceBackgrounds2014 = [
     "skills": "Akrobatik, Auftreten",
     "tools": "Verkleidungsset, ein Musikinstrument",
     "languages": "-",
-    "equipment": "Musikinstrument; Gunstbeweis eines Bewunderers; Kostüm; 15 GM",
+    "equipment": "Musikinstrument; Gunstbeweis eines Bewunderers; Kostüm; Gürtelbeutel; 15 GM",
     "feature": "Auf vielfachen Wunsch",
     "app_id": "entertainer"
   },
@@ -48,7 +48,7 @@ export const sourceBackgrounds2014 = [
     "skills": "Tierkunde, Überleben",
     "tools": "Ein Handwerkszeug, Landfahrzeuge",
     "languages": "-",
-    "equipment": "Handwerkszeug; Schaufel; Eisentopf; gewöhnliche Kleidung; 10 GM",
+    "equipment": "Handwerkszeug; Schaufel; Eisentopf; gewöhnliche Kleidung; Gürtelbeutel; 10 GM",
     "feature": "Rustikale Gastfreundschaft",
     "app_id": "folk_hero"
   },
@@ -58,7 +58,7 @@ export const sourceBackgrounds2014 = [
     "skills": "Motiv erkennen, Überzeugen",
     "tools": "Ein Handwerkszeug",
     "languages": "1 nach Wahl",
-    "equipment": "Handwerkszeug; Empfehlungsschreiben der Gilde; Reisekleidung; 15 GM",
+    "equipment": "Handwerkszeug; Empfehlungsschreiben der Gilde; Reisekleidung; Gürtelbeutel; 15 GM",
     "feature": "Gildenmitgliedschaft",
     "app_id": "guild_artisan"
   },
@@ -78,7 +78,7 @@ export const sourceBackgrounds2014 = [
     "skills": "Geschichte, Überzeugen",
     "tools": "Ein Spielset",
     "languages": "1 nach Wahl",
-    "equipment": "Feine Kleidung; Siegelring; Stammbaumrolle; 25 GM",
+    "equipment": "Feine Kleidung; Siegelring; Stammbaumrolle; Geldbörse; 25 GM",
     "feature": "Privilegierte Stellung",
     "app_id": "noble"
   },
@@ -88,7 +88,7 @@ export const sourceBackgrounds2014 = [
     "skills": "Athletik, Überleben",
     "tools": "Ein Musikinstrument",
     "languages": "1 nach Wahl",
-    "equipment": "Stab; Jagdfalle; Trophäe eines Tiers; Reisekleidung; 10 GM",
+    "equipment": "Stab; Jagdfalle; Trophäe eines Tiers; Reisekleidung; Gürtelbeutel; 10 GM",
     "feature": "Wanderer",
     "app_id": "outlander"
   },
@@ -98,17 +98,17 @@ export const sourceBackgrounds2014 = [
     "skills": "Arkane Kunde, Geschichte",
     "tools": "-",
     "languages": "2 nach Wahl",
-    "equipment": "Tintenfass; Feder; kleines Messer; Brief eines verstorbenen Kollegen; gewöhnliche Kleidung; 10 GM",
+    "equipment": "Tintenfass; Feder; kleines Messer; Brief eines verstorbenen Kollegen; gewöhnliche Kleidung; Gürtelbeutel; 10 GM",
     "feature": "Forscher",
     "app_id": "sage"
   },
   {
     "id": "sailor",
-    "name_de": "Seemann / Pirat",
+    "name_de": "Seemann",
     "skills": "Athletik, Wahrnehmung",
     "tools": "Navigatorwerkzeug, Wasserfahrzeuge",
     "languages": "-",
-    "equipment": "Belegnagel; 50 Fuß Seidenseil; Glücksbringer; gewöhnliche Kleidung; 10 GM",
+    "equipment": "Belegnagel; 50 Fuß Seidenseil; Glücksbringer; gewöhnliche Kleidung; Gürtelbeutel; 10 GM",
     "feature": "Schiffspassage",
     "app_id": "sailor"
   },
@@ -118,7 +118,7 @@ export const sourceBackgrounds2014 = [
     "skills": "Athletik, Einschüchtern",
     "tools": "Ein Spielset, Landfahrzeuge",
     "languages": "-",
-    "equipment": "Rangabzeichen; Trophäe; Spielset; gewöhnliche Kleidung; 10 GM",
+    "equipment": "Rangabzeichen; Trophäe; Spielset; gewöhnliche Kleidung; Gürtelbeutel; 10 GM",
     "feature": "Militärischer Rang",
     "app_id": "soldier"
   },
@@ -128,7 +128,7 @@ export const sourceBackgrounds2014 = [
     "skills": "Fingerfertigkeit, Heimlichkeit",
     "tools": "Verkleidungsset, Diebeswerkzeug",
     "languages": "-",
-    "equipment": "Kleines Messer; Stadtkarte; Hausmaus; Andenken an die Eltern; gewöhnliche Kleidung; 10 GM",
+    "equipment": "Kleines Messer; Stadtkarte; Hausmaus; Andenken an die Eltern; gewöhnliche Kleidung; Gürtelbeutel; 10 GM",
     "feature": "Stadtgeheimnisse",
     "app_id": "urchin"
   }

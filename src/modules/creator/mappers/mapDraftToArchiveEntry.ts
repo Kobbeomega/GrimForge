@@ -106,6 +106,15 @@ export function mapDraftToArchiveEntry(
     ? normalizeSkillChoice(samuraiBonusChoice)
     : [];
 
+  const knowledgeSkills = draft.classId === "cleric" && draft.subclassId === "knowledge-domain"
+    ? normalizeSkillChoice(draft.pathChoices["knowledge-domain-skills"])
+      .filter((id) => ["arcana", "history", "nature", "religion"].includes(id)).slice(0, 2)
+    : [];
+  const natureSkills = draft.classId === "cleric" && draft.subclassId === "nature-domain"
+    ? normalizeSkillChoice(draft.pathChoices["nature-domain-skill"])
+      .filter((id) => ["animal-handling", "nature", "survival"].includes(id)).slice(0, 1)
+    : [];
+
   const ancestryLabel =
     selectedAncestry
       ? selectedVariant
@@ -123,6 +132,7 @@ export function mapDraftToArchiveEntry(
         ),
 
         ...draft.classSkillProficiencies,
+        ...(draft.ancestryId === "halforc" ? ["intimidation" as const] : []),
         ...(subclassProficiencies?.skills ?? []),
         ...(draft.classId === "bard" && draft.subclassId === "college-of-lore" && draft.level >= 3
           ? normalizeSkillChoice(draft.pathChoices["lore-bonus-skills"])
@@ -131,6 +141,8 @@ export function mapDraftToArchiveEntry(
           ? (["deception", "persuasion"] as SkillId[])
           : []),
         ...samuraiBonusSkills,
+        ...knowledgeSkills,
+        ...natureSkills,
       ]),
     );
 
@@ -154,6 +166,10 @@ export function mapDraftToArchiveEntry(
       backgroundEquipment,
     );
   const backgroundGold = getBackgroundStartingGold(backgroundEquipment);
+  const classGold = getStartingEquipment(draft)?.choices.reduce((total, choice) => {
+    const selection = draft.startingEquipmentSelections.find((entry) => entry.choiceId === choice.id);
+    return total + (choice.options.find((option) => option.id === selection?.optionId)?.gold ?? 0);
+  }, 0) ?? 0;
 
   const maximumHitPoints =
     calculateMaximumHitPoints({
@@ -231,21 +247,22 @@ ancestryUsesReducedSpeed:
           }
         : undefined,
 
-    toolProficiencies:
-      selectedBackground
-        ? [
-            ...(backgroundStartingTool ? [backgroundStartingTool] : selectedBackground.toolProficiencies),
-            ...(subclassProficiencies?.tools ?? []),
-            ...(battleMasterTool ? [battleMasterTool] : []),
-          ]
-        : [
-            ...(subclassProficiencies?.tools ?? []),
-            ...(battleMasterTool ? [battleMasterTool] : []),
-          ],
+    toolProficiencies: [
+      ...(backgroundStartingTool
+        ? toolChoice?.proficiency
+          ? (selectedBackground?.toolProficiencies ?? []).map((name) =>
+              toolChoice.proficiency?.test(name) ? backgroundStartingTool : name)
+          : [backgroundStartingTool]
+        : selectedBackground?.toolProficiencies ?? []),
+      ...(subclassProficiencies?.tools ?? []),
+      ...(battleMasterTool ? [battleMasterTool] : []),
+    ],
 
     languageChoices:
       (selectedBackground?.languageChoices ?? 0) +
-      (samuraiBonusChoice === "language" ? 1 : 0),
+      (samuraiBonusChoice === "language" ? 1 : 0) +
+      (draft.ancestryId === "halfelf" ? 1 : 0) +
+      (draft.classId === "cleric" && draft.subclassId === "knowledge-domain" ? 2 : 0),
 
     className:
       selectedClass?.name ??
@@ -271,6 +288,7 @@ ancestryUsesReducedSpeed:
 
     skillExpertise: Array.from(new Set<SkillId>([
       ...draft.skillExpertise,
+      ...knowledgeSkills,
       ...normalizeSkillChoice(draft.pathChoices["bard-expertise"]),
       ...normalizeSkillChoice(draft.pathChoices["rogue-expertise"]),
     ])),
@@ -309,7 +327,7 @@ ancestryUsesReducedSpeed:
       currency: {
         copper: 0,
         silver: 0,
-        gold: backgroundGold,
+        gold: backgroundGold + classGold,
       },
     },
 

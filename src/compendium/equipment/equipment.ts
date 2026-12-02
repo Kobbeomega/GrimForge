@@ -35,11 +35,17 @@ function parseRange(value: string): WeaponItem["range"] | undefined {
   const match = value.match(/(?:Wurf|Munition)\s+(\d+)\/(\d+)/i);
   return match ? { normal: Number(match[1]), long: Number(match[2]) } : undefined;
 }
+// Player’s Handbook (2014), Sonderwaffen, S. 148.
+export const standardWeaponSpecialRules: Readonly<Record<string, string>> = {
+  lanze: "Nachteil gegen Ziele innerhalb von 1,5 m. Ohne Reittier sind zwei Hände erforderlich.",
+  netz: "Ein Treffer setzt ein höchstens großes Ziel fest, sofern es eine feste Gestalt hat. Als Aktion kann eine Kreatur sich oder ein Ziel in Reichweite mit einer ST-Probe SG 10 befreien. 5 Hiebschaden gegen das Netz (RK 10) zerstören es und befreien das Ziel unversehrt. Bei einem Netzangriff ist mit der verwendeten Aktion, Bonusaktion oder Reaktion nur ein Angriff möglich.",
+};
+
 export const weapons: WeaponItem[] = [...grimHollowWeapons, ...sourceWeapons2014.map((source): WeaponItem => ({
   id: ids[source.app_id] ?? source.app_id, name: source.name_de, category: "weapon", weaponCategory: source.category.startsWith("Kriegswaffe") ? "martial" : "simple",
   damage: parseDamage(source.damage), properties: parseWeaponProperties(source.properties), range: parseRange(source.properties), weight: source.weight_lb, price: source.cost_gp,
   versatile: source.properties.includes("Vielseitig") ? parseDamage(source.properties.match(/Vielseitig (\d+W\d+)/)![1] + " " + source.damage.split(" ").at(-1)) : undefined,
-  description: `2014-Referenz: ${source.properties === "-" ? "keine besonderen Eigenschaften" : source.properties}.`,
+  description: standardWeaponSpecialRules[source.app_id] ?? `2014-Referenz: ${source.properties === "-" ? "keine besonderen Eigenschaften" : source.properties}.`,
 }))].sort((a,b)=>a.name.localeCompare(b.name,"de"));
 
 function parseArmorClass(value: string) { const match=value.match(/\d+/); return Number(match?.[0] ?? 10); }
@@ -95,7 +101,7 @@ export const gear: GearItem[] = [
   {"id":"tent","name":"Zweipersonenzelt","weight":20,"price":2,"category":"gear"},
   {"id":"quiver","name":"Köcher","weight":1,"price":1,"category":"gear"},
   {"id":"sling-bullets","name":"Schleuderkugeln","weight":0.075,"price":0.002,"category":"ammunition"},
-  {"id":"blowgun-needles","name":"Blasrohrnadeln","weight":0.02,"price":0.05,"category":"ammunition"},
+  {"id":"blowgun-needles","name":"Blasrohrnadeln","weight":0.02,"price":0.02,"category":"ammunition"},
   {"id":"herbalism-kit","name":"Kräuterkundeausstattung","weight":3,"price":5,"category":"tool"},
   {"id":"bagpipes","name":"Dudelsack","category":"tool","weight":6,"price":30},
   {"id":"drum","name":"Trommel","category":"tool","weight":3,"price":6},
@@ -174,6 +180,7 @@ export const gear: GearItem[] = [
     weight: 0.25,
     price: 0.05,
   },
+  { id: "silk-rope", name: "Seidenseil (50 Fuß)", category: "gear", weight: 5, price: 10 },
   {
     id: "rope",
     name: "Hanfseil (50 ft)",
@@ -251,6 +258,11 @@ export const gear: GearItem[] = [
     weight: 1,
     price: 1,
   },
+  { id: "arcane-focus-crystal", name: "Arkaner Fokus: Kristall", category: "focus", weight: 1, price: 10 },
+  { id: "arcane-focus-orb", name: "Arkaner Fokus: Kugel", category: "focus", weight: 3, price: 20 },
+  { id: "arcane-focus-rod", name: "Arkaner Fokus: Rute", category: "focus", weight: 2, price: 10 },
+  { id: "arcane-focus-staff", name: "Arkaner Fokus: Stab", category: "focus", weight: 4, price: 5 },
+  { id: "arcane-focus-wand", name: "Arkaner Fokus: Zauberstab", category: "focus", weight: 1, price: 10 },
   {
     id: "arcane-focus",
     name: "Arkaner Fokus",

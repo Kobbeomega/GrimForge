@@ -12,6 +12,7 @@ import {
   getTransformationStageFeatures,
   getTransformationStageFlaws,
   getTransformationStageSelectionState,
+  getFixedTransformationFlaw,
   sanitizeTransformationFeatureIds,
   transformations,
 } from "../../../../compendium/transformations";
@@ -620,6 +621,8 @@ export function TransformationStep({
                         stage,
                       );
 
+                    const fixedFlaw = getFixedTransformationFlaw(stage);
+
                     return (
                       <section
                         key={
@@ -710,32 +713,20 @@ export function TransformationStep({
                           </FeatureGroup>
                         )}
 
-                        {flaws.length > 0 && (
-                          <FeatureGroup
-                            title="Makel"
-                            note={`${state.selectedFlaws} / ${state.requiredFlaws}`}
-                          >
-                            {flaws.map(
-                              (feature) => (
-                                <SelectableFeature
-                                  key={feature.id}
-  transformation={
-    selectedTransformation
-  }
-  currentStage={
-    activeStage
-  }
-  stage={stage}
-  feature={feature}
-  selectedFeatureIds={
-    selectedFeatureIds
-  }
-  onToggle={
-    toggleFeature
-  }
-/>
-                              ),
-                            )}
+                        {fixedFlaw ? (
+                          <FeatureGroup title="Makel" note="Automatisch erhalten">
+                            <article className="transformation-feature-option transformation-feature-option--automatic">
+                              <FeatureHeader stage={stage.stage} name={fixedFlaw.name} label="Makel" />
+                              <p>{fixedFlaw.description}</p>
+                            </article>
+                          </FeatureGroup>
+                        ) : flaws.length > 0 && (
+                          <FeatureGroup title="Makel" note={`${state.selectedFlaws} / ${state.requiredFlaws}`}>
+                            {flaws.map((feature) => (
+                              <SelectableFeature key={feature.id} transformation={selectedTransformation}
+                                currentStage={activeStage} stage={stage} feature={feature}
+                                selectedFeatureIds={selectedFeatureIds} onToggle={toggleFeature} />
+                            ))}
                           </FeatureGroup>
                         )}
                       </section>
