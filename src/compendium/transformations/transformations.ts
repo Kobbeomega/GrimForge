@@ -166,6 +166,7 @@ const aberrantHorror: TransformationDefinition = {
                     "Solange Sich windende Tentakel aktiv ist, kannst du als Bonusaktion eine Kreatur in 1,5 m festsetzen, sofern ihr ST- oder GE-Rettungswurf scheitert. SG = 8 + Übungsbonus + Wandlungsstufe. Sie kann sich mit einer Aktion und ST (Athletik) gegen denselben SG befreien. Der Effekt endet auch, wenn du kampfunfähig wirst, dich bewegst, die Tentakel einziehst oder anders einsetzt.",
                     "action",
                     136,
+                    ["aberrant-horror-writhing-tentacles"],
                   ),
       ],
       flaws: [
@@ -193,7 +194,6 @@ const aberrantHorror: TransformationDefinition = {
                     "Voraussetzung: Zauberplätze. Einmal pro Zug kannst du nach einem Treffer mit deinen fremdartigen Gliedmaßen einen Platz für +1W6 Schaden pro Grad ausgeben. Wähle Säure, Kälte, Feuer, Kraft, Blitz oder Schall. Zeigt ein Zusatzwürfel eine 6, stürzt das Ziel zu Boden.",
                     "passive",
                     137,
-                    ["aberrant-horror-writhing-tentacles"],
                   ),
         feature(
                     "aberrant-horror-venomous-tentacles",
@@ -378,6 +378,7 @@ const fey: TransformationDefinition = {
                     "Die feenhafte Magie wird mächtiger und eröffnet stärkere übernatürliche Effekte.",
                     "action",
                     141,
+                    ["fey-magical-tricks"],
                   ),
         feature(
                     "fey-twilight-enchantment",
@@ -479,6 +480,7 @@ const fiend: TransformationDefinition = {
                     "Übernatürliche Verträge werden mächtiger und schwerer zu umgehen.",
                     "passive",
                     143,
+                    ["fiend-devilish-contract-partner"],
                   ),
       ],
       flaws: [
@@ -506,6 +508,7 @@ const fiend: TransformationDefinition = {
                     "Die Figur kann Macht über weitere Abmachungen verteilen oder für sich nutzen.",
                     "action",
                     144,
+                    ["fiend-improved-contract"],
                   ),
         feature(
                     "fiend-overwhelming-brand",
@@ -513,6 +516,7 @@ const fiend: TransformationDefinition = {
                     "Das Brandzeichen erhält stärkere Schadens- oder Kontrolleffekte.",
                     "passive",
                     144,
+                    ["fiend-demonic-brand"],
                   ),
       ],
       flaws: [
@@ -554,6 +558,7 @@ const fiend: TransformationDefinition = {
                     "Das unheilige Brandzeichen erreicht seine mächtigste Form.",
                     "action",
                     145,
+                    ["fiend-overwhelming-brand"],
                   ),
       ],
       flaws: [
@@ -890,6 +895,7 @@ const lich: TransformationDefinition = {
                     "Die Figur kontrolliert und stärkt Untote mit größerer Macht.",
                     "passive",
                     152,
+                    ["lich-acolyte-of-the-undead"],
                   ),
         feature(
                     "lich-unholy-healing",
@@ -938,6 +944,7 @@ const lich: TransformationDefinition = {
                     "Die Figur erreicht die höchste Form der Herrschaft über Untote.",
                     "passive",
                     153,
+                    ["lich-master-of-the-undead"],
                   ),
       ],
       flaws: [
@@ -979,32 +986,32 @@ const lycanthrope: TransformationDefinition = {
         feature(
                     "lycanthrope-rat-hybrid",
                     "Hybridgestalt: Ratte",
-                    "Die Hybridgestalt konzentriert sich auf Beweglichkeit, List und schwer fassbare Bewegung.",
+                    "Du zählst zusätzlich als Monstrosität und verwandelst dich mit einer Magieaktion. GE beträgt mindestens 18. Heimlichkeit erhält Übung und doppelten Übungsbonus. Verstecken und Rückzug sind Bonusaktionen. Krallen und Biss verursachen je 1W6 + ST- oder GE-Modifikator Hiebschaden. Du greifst damit mit Vorteil an, wenn ein Feind des Ziels höchstens 1,5 m vom Ziel entfernt ist. Mit Krallen oder Biss kannst du einen Waffenangriff ersetzen. Du bist geübt und wählst ST oder GE für Angriff und Schaden. Nach der Angriffsaktion ist ein weiterer solcher Angriff als Bonusaktion möglich. Die Form dauert 1 Stunde je Wandlungsstufe. Bei freiwilliger Wandlung kannst du sie mit einer Magieaktion beenden. Waffen und Ausrüstung sind nutzbar. Du kannst weder zaubern noch dich auf Zauber konzentrieren und sprichst nur in kurzen Lauten.",
                     "benefit",
-                    154,
+                    155,
                   ),
         feature(
                     "lycanthrope-wolf-hybrid",
                     "Hybridgestalt: Wolf",
-                    "Die Hybridgestalt konzentriert sich auf Rudeljagd, Sinne und Verfolgung.",
+                    "Du zählst zusätzlich als Monstrosität und verwandelst dich mit einer Magieaktion. ST beträgt mindestens 18. Dein Bewegungstempo steigt um 3 m und Sprinten ist eine Bonusaktion. Krallen und Biss verursachen je 1W8 + ST- oder GE-Modifikator Hiebschaden. Mit Krallen oder Biss kannst du einen Waffenangriff ersetzen. Du bist geübt und wählst ST oder GE für Angriff und Schaden. Nach der Angriffsaktion ist ein weiterer solcher Angriff als Bonusaktion möglich. Die Form dauert 1 Stunde je Wandlungsstufe. Bei freiwilliger Wandlung kannst du sie mit einer Magieaktion beenden. Waffen und Ausrüstung sind nutzbar. Du kannst weder zaubern noch dich auf Zauber konzentrieren und sprichst nur in kurzen Lauten.",
                     "benefit",
-                    154,
+                    155,
                   ),
         feature(
                     "lycanthrope-bear-hybrid",
                     "Hybridgestalt: Bär",
-                    "Die Hybridgestalt konzentriert sich auf Kraft, Zähigkeit und rohe Gewalt.",
+                    "Du zählst zusätzlich als Monstrosität und verwandelst dich mit einer Magieaktion. ST beträgt mindestens 20. Dein Klettertempo entspricht deinem Bewegungstempo. Krallen ersetzen einen Waffenangriff und verursachen 1W8 + ST- oder GE-Modifikator Hiebschaden. Du bist geübt und wählst ST oder GE für Angriff und Schaden. Nach einem Treffer kannst du als Bonusaktion das Ziel packen, wenn es höchstens eine Größenkategorie größer ist. Befreiungs-SG = 8 + ST-Modifikator + Übungsbonus. Die Form dauert 1 Stunde je Wandlungsstufe. Bei freiwilliger Wandlung kannst du sie mit einer Magieaktion beenden. Waffen und Ausrüstung sind nutzbar. Du kannst weder zaubern noch dich auf Zauber konzentrieren und sprichst nur in kurzen Lauten.",
                     "benefit",
-                    154,
+                    155,
                   ),
       ],
       flaws: [
         feature(
                     "lycanthrope-lust-for-the-hunt",
                     "Lust auf die Jagd",
-                    "Blut, verwundete Beute und Jagdsituationen können Kontrollverlust auslösen.",
+                    "Wenn deine TP nach einer kurzen oder langen Rast erstmals auf die Hälfte oder weniger fallen, würfle einen WE-Rettungswurf SG 10. Im Licht des Vollmonds scheiterst du automatisch. Bei Fehlschlag wechselst du sofort in die wilde Hybridgestalt und verlierst den Zugriff auf Ausrüstung und Klassenmerkmale. Nähere dich der nächsten wahrnehmbaren Kreatur und bevorzuge Ziele bei halben TP oder darunter. Sprinte, falls nach der Bewegung kein Ziel innerhalb von 1,5 m ist. Greife sonst mit Krallen an und bleibe nach einem Treffer beim gleichen Ziel, solange es über 0 TP liegt. Die Form endet nach 1 Stunde, durch Fluch brechen oder zu Beginn deines Zugs bei vollen TP mit einem WE-Rettungswurf SG 10.",
                     "drawback",
-                    155,
+                    156,
                   ),
       ],
       featureSelection: {
@@ -1020,32 +1027,32 @@ const lycanthrope: TransformationDefinition = {
         feature(
                     "lycanthrope-hunters-focus",
                     "Jägerfokus",
-                    "Die Figur kann Beute besser verfolgen und an ein Ziel gebunden bleiben.",
+                    "Markiere in Hybridgestalt als Bonusaktion eine Kreatur innerhalb von 18 m. Die Markierung hält 1 Stunde oder bis zum Tod des Ziels und gilt nur für ein Ziel gleichzeitig. Deine Nahkampftreffer verursachen an ihm zusätzlich 1W6 Schaden desselben Typs. WE-Proben auf Wahrnehmung oder Überlebenskunst zum Auffinden des Ziels haben Vorteil.",
                     "passive",
-                    155,
+                    156,
                   ),
         feature(
                     "lycanthrope-iron-hide",
                     "Eisenfell",
-                    "Die natürliche Verteidigung der Hybridgestalt wird erhöht.",
+                    "In Hybridgestalt erhältst du Resistenz gegen Wucht-, Stich- und Hiebschaden. Magische und versilberte Waffen umgehen diese Resistenz.",
                     "passive",
-                    155,
+                    156,
                   ),
         feature(
                     "lycanthrope-kindred-form",
                     "Verwandte Gestalt",
-                    "Die Figur erhält eine zusätzliche tierische oder humanoide Form.",
+                    "Nimm nach den Regeln von Verwandlung die Gestalt eines Schwarzbären, einer Riesenratte oder eines Wolfs an, passend zu deiner Hybridgestalt. Du verstehst deine bekannten Sprachen und kannst mit Tieren deiner Form kommunizieren. Deine Ausrüstung fällt ab und du kannst nicht sprechen.",
                     "action",
-                    155,
+                    156,
                   ),
       ],
       flaws: [
         feature(
                     "lycanthrope-silver-sensitivity",
                     "Silberempfindlichkeit",
-                    "Silber umgeht Teile des übernatürlichen Schutzes und verursacht zusätzliche Nachteile.",
+                    "In jeder Gestalt bist du anfällig für Wucht-, Stich- und Hiebschaden versilberter Waffen. Gegen Schaden solcher Waffen kannst du keine Resistenz haben.",
                     "drawback",
-                    155,
+                    156,
                   ),
       ],
       featureSelection: {
@@ -1061,25 +1068,25 @@ const lycanthrope: TransformationDefinition = {
         feature(
                     "lycanthrope-bestial-vitality",
                     "Bestialische Lebenskraft",
-                    "Die Figur erhält erhöhte Zähigkeit und Regenerationsfähigkeit.",
+                    "Dein TP-Maximum steigt um deine Charakterstufe und bei jedem weiteren Stufenaufstieg um 1. In Hybridgestalt erhältst du zu Beginn jedes deiner Züge 5 temporäre TP.",
                     "passive",
-                    156,
+                    157,
                   ),
         feature(
                     "lycanthrope-shapeshifters-ferocity",
                     "Wildheit des Gestaltwandlers",
-                    "Natürliche Angriffe und Verwandlungsfähigkeiten werden stärker.",
+                    "In Hybridgestalt verursachen Krallen- und Bissangriffe zusätzlich 1W8 Hiebschaden. Du bist immun gegen Bezaubert und Verängstigt.",
                     "passive",
-                    156,
+                    157,
                   ),
       ],
       flaws: [
         feature(
                     "lycanthrope-frayed-thoughts",
                     "Ausgefranste Gedanken",
-                    "Tierische Instinkte stören Konzentration, Vernunft und soziale Kontrolle.",
+                    "Du hast Nachteil auf Intelligenzproben und Intelligenzrettungswürfe.",
                     "drawback",
-                    156,
+                    157,
                   ),
       ],
       featureSelection: {
@@ -1095,14 +1102,14 @@ const lycanthrope: TransformationDefinition = {
         feature(
                     "lycanthrope-hybrid-form-affinity",
                     "Affinität zur Hybridgestalt",
-                    "Die Hybridgestalt kann leichter, länger oder zuverlässiger genutzt werden.",
+                    "In freiwilliger Hybridgestalt kannst du normal sprechen und zaubern. Verbale, somatische und Materialkomponenten ohne angegebenen Goldwert entfallen. Verbündete innerhalb von 6 m haben Vorteil auf Weisheitsproben und Weisheitsrettungswürfe.",
                     "passive",
                     157,
                   ),
         feature(
                     "lycanthrope-wild-instincts",
                     "Wilde Instinkte",
-                    "Die Figur erhält überragende Sinne und Jagdfähigkeiten.",
+                    "In Hybridgestalt verursachst du bei einem Krallen- oder Bisstreffer gegen ein Ziel mit höchstens der Hälfte seiner TP zusätzlich 1W8 Hiebschaden.",
                     "passive",
                     157,
                   ),
@@ -1111,7 +1118,7 @@ const lycanthrope: TransformationDefinition = {
         feature(
                     "lycanthrope-ultimate-predator",
                     "Ultimativer Räuber",
-                    "Bei Kontrollverlust übernimmt das Raubtier vollständig und gefährdet auch Verbündete.",
+                    "Du hast Nachteil auf WE-Rettungswürfe, wenn du eine Kreatur mit höchstens der Hälfte ihrer TP sehen, hören oder riechen kannst. Nimmst du zu Beginn deines Zugs auf diese Weise eine bewusstlose Kreatur wahr, würfle einen WE-Rettungswurf SG 15. Bei Fehlschlag wechselst du in Hybridgestalt oder wirst in bestehender Hybridgestalt wild wie bei Lust auf die Jagd. Ein Erfolg schützt bis zur nächsten langen Rast. Tötest du eine Kreatur in Hybridgestalt, kannst du dich erst am nächsten Morgen bei Tagesanbruch zurückverwandeln.",
                     "drawback",
                     157,
                   ),
@@ -1308,16 +1315,14 @@ const primordial: TransformationDefinition = {
         feature(
                     "primordial-primordial-form",
                     "Urelementare Gestalt",
-                    "Die Figur erhält Elementar als zusätzlichen Kreaturentyp.",
+                    "Du erhältst Elementar als zusätzlichen Kreaturentyp. Deine KO steigt um 1, höchstens auf 20.",
                     "passive",
                     162,
                   ),
-      ],
-      boons: [
         feature(
                     "primordial-elemental-affinity",
                     "Elementare Affinität",
-                    "Wähle ein Element, das Resistenz, Angriff und besondere Bewegung der Wandlung prägt.",
+                    "Wähle ein Element. Luft: Blitzresistenz und einmal je eigenem Zug Vorteil auf einen Fernkampfwaffen- oder Fernkampfzauberangriff, sofern Luft vorhanden ist. Erde: Wuchtresistenz und zusätzliche temporäre TP in Höhe deines Übungsbonus, wenn du temporäre TP erhältst. Feuer: Feuerresistenz und addiere deinen KO-Modifikator, wenn du Feuerschaden verursachst. Wasser: Kälteresistenz. Wenn eine Kreatur in 9 m TP zurückerhält, kannst du ihr als Reaktion zusätzlich 1W6 TP geben.",
                     "benefit",
                     162,
                   ),
@@ -1332,7 +1337,7 @@ const primordial: TransformationDefinition = {
                   ),
       ],
       featureSelection: {
-        boons: 1,
+        boons: 0,
         flaws: 1,
       },
     },
@@ -1388,6 +1393,7 @@ const primordial: TransformationDefinition = {
                     "Die Auswahl und Beherrschung elementarer Kräfte wird erweitert.",
                     "passive",
                     164,
+                    ["primordial-dual-nature"],
                   ),
         feature(
                     "primordial-aura-of-awakening",
@@ -1422,6 +1428,7 @@ const primordial: TransformationDefinition = {
                     "Eine dauerhafte und mächtige elementare Aura umgibt die Figur.",
                     "passive",
                     165,
+                    ["primordial-aura-of-awakening"],
                   ),
         feature(
                     "primordial-elemental-mastery",
@@ -1429,6 +1436,7 @@ const primordial: TransformationDefinition = {
                     "Affinitätskräfte werden stärker und können häufiger genutzt werden.",
                     "passive",
                     165,
+                    ["primordial-master-of-many-elements"],
                   ),
       ],
       flaws: [
@@ -1470,21 +1478,23 @@ const seraph: TransformationDefinition = {
         feature(
                     "seraph-celestial-form",
                     "Himmlische Gestalt",
-                    "Die Figur erhält einen himmlisch geprägten Kreaturentyp und erkennbare göttliche Merkmale.",
+                    "Du erhältst Himmlischer als zusätzlichen Kreaturentyp und Resistenz gegen Strahlenschaden.",
                     "passive",
                     166,
                   ),
+      ],
+      boons: [
         feature(
                     "seraph-angelic-wings",
                     "Engelsflügel",
-                    "Die Figur entwickelt Flügel und erhält eine Form des Fluges.",
+                    "Als Bonusaktion erscheinen Flügel für 1 Stunde. Ohne schwere Rüstung entspricht deine Flugbewegung deiner Bewegung. Anwendungen in Höhe deiner Wandlungsstufe je kurzer oder langer Rast.",
                     "passive",
                     166,
                   ),
         feature(
                     "seraph-holy-strikes",
                     "Heilige Schläge",
-                    "Angriffe können durch strahlende himmlische Kraft verstärkt werden.",
+                    "Bei einem Waffen- oder waffenlosen Treffer oder wenn ein Zaubertrick einer Kreatur Schaden zufügt, kannst du je Wandlungsstufe 1W6 Strahlenschaden hinzufügen. Anwendungen in Höhe von Übungsbonus plus Wandlungsstufe je kurzer oder langer Rast.",
                     "passive",
                     166,
                   ),
@@ -1493,13 +1503,13 @@ const seraph: TransformationDefinition = {
         feature(
                     "seraph-planar-binding",
                     "Ebenenbindung",
-                    "Die höhere Ebene und der himmlische Auftrag beanspruchen die Figur.",
+                    "Du hast Nachteil auf Todesrettungswürfe.",
                     "drawback",
                     167,
                   ),
       ],
       featureSelection: {
-        boons: 0,
+        boons: 1,
         flaws: 1,
       },
     },
@@ -1548,6 +1558,7 @@ const seraph: TransformationDefinition = {
                     "Die Figur kann Zustände, Leiden oder schädliche Einflüsse entfernen.",
                     "action",
                     168,
+                    ["seraph-divine-mercy"],
                   ),
         feature(
                     "seraph-protective-wings",
@@ -1555,6 +1566,7 @@ const seraph: TransformationDefinition = {
                     "Flügel können als defensive Reaktion oder schützende Aura eingesetzt werden.",
                     "reaction",
                     168,
+                    ["seraph-angelic-wings"],
                   ),
         feature(
                     "seraph-bow-of-celestial-judgment",
@@ -1603,6 +1615,7 @@ const seraph: TransformationDefinition = {
                     "Die himmlische Fernkampfwaffe erreicht ihre vollendete Form.",
                     "action",
                     169,
+                    ["seraph-bow-of-celestial-judgment"],
                   ),
       ],
       flaws: [
@@ -1678,14 +1691,14 @@ const shadowsteelGhoul: TransformationDefinition = {
         feature(
                     "shadowsteel-ghoul-magic-resistance",
                     "Magieresistenz",
-                    "Die Figur erhält stärkere Verteidigung gegen Magie.",
+                    "Du hast Vorteil auf Rettungswürfe gegen Zauber.",
                     "passive",
                     171,
                   ),
         feature(
                     "shadowsteel-ghoul-shadowsteel-absorption",
                     "Schattenstahlabsorption",
-                    "Schattenstahlenergie kann aufgenommen oder umgeleitet werden.",
+                    "Ohne getragene Rüstung steigt deine RK um 1.",
                     "reaction",
                     171,
                   ),
@@ -1695,26 +1708,28 @@ const shadowsteelGhoul: TransformationDefinition = {
                     "Die Figur nutzt Schattenstahl als Quelle oder Verstärker magischer Effekte.",
                     "passive",
                     171,
+                    ["shadowsteel-ghoul-shadowsteel-curser"],
                   ),
         feature(
                     "shadowsteel-ghoul-shadowsteel-weapon-master",
                     "Schattenstahl-Waffenmeister",
-                    "Die Beherrschung gebundener Schattenstahlwaffen wird deutlich verbessert.",
+                    "Mit deiner Schattenstahlwaffe erhältst du +4 auf Schadenswürfe.",
                     "passive",
                     171,
+                    ["shadowsteel-ghoul-shadowsteel-weapon"],
                   ),
       ],
       flaws: [
         feature(
                     "shadowsteel-ghoul-friendless",
                     "Freundlos",
-                    "Die Figur gilt für viele Humanoide und unterstützende Effekte nicht mehr als normaler Verbündeter.",
+                    "Humanoide und Tiere können dich nicht als Verbündeten betrachten. Lebende Kreaturen können dir gegenüber nicht freundlich sein. Du hast Nachteil auf alle CH-Proben.",
                     "drawback",
                     171,
                   ),
       ],
       featureSelection: {
-        boons: 1,
+        boons: 2,
         flaws: 1,
       },
     },
@@ -1735,7 +1750,7 @@ const shadowsteelGhoul: TransformationDefinition = {
         feature(
                     "shadowsteel-ghoul-healing-resistance",
                     "Heilungsresistenz",
-                    "Magische und gewöhnliche Heilung wirken vermindert.",
+                    "Du erhältst nur die Hälfte normaler oder magischer Heilung. Eine lange Rast stellt weiterhin alle TP wieder her.",
                     "drawback",
                     172,
                   ),
@@ -1756,6 +1771,7 @@ const shadowsteelGhoul: TransformationDefinition = {
                     "Die Figur kann arkane Energie im Schattenstahl speichern.",
                     "passive",
                     173,
+                    ["shadowsteel-ghoul-shadowsteel-caster"],
                   ),
         feature(
                     "shadowsteel-ghoul-shadowsteel-wrath",
@@ -1804,21 +1820,23 @@ const specter: TransformationDefinition = {
         feature(
                     "specter-spectral-form",
                     "Spektrale Gestalt",
-                    "Die Figur erhält einen geisterhaften Kreaturentyp und übernatürliche Resistenzen.",
+                    "Du erhältst Untoter als zusätzlichen Kreaturentyp und kannst von Untote vertreiben nicht ausgenommen werden. Du hast Resistenz gegen nekrotischen Schaden. Hast du diese bereits, wirst du stattdessen immun. Du alterst nicht und bist gegen Alterungseffekte immun.",
                     "passive",
                     174,
                   ),
+      ],
+      boons: [
         feature(
                     "specter-incorporeal-movement",
                     "Körperlose Bewegung",
-                    "Die Figur kann durch Kreaturen und feste Gegenstände gleiten.",
+                    "Als Magieaktion bis zum Beginn deines nächsten Zugs körperlos werden. Du bewegst dich mit voller Bewegung durch feste Gegenstände, bist leicht verschleiert und hast Resistenz gegen alle Schadensarten außer Kraft. Endet dein Zug in einem Gegenstand, erleidest du 1W10 Kraftschaden und wirst auf das nächste freie Feld versetzt. Übungsbonus Anwendungen pro langer Rast.",
                     "passive",
                     174,
                   ),
         feature(
                     "specter-horrifying-touch",
                     "Grauenhafte Berührung",
-                    "Die Figur erhält einen geisterhaften Nahkampfangriff.",
+                    "Einmal pro Zug bei einem Nahkampftreffer gegen ein Ziel in 1,5 m kannst du 1W6 nekrotischen Schaden hinzufügen. Anwendungen in Höhe von Übungsbonus plus Wandlungsstufe je kurzer oder langer Rast.",
                     "action",
                     174,
                   ),
@@ -1827,13 +1845,13 @@ const specter: TransformationDefinition = {
         feature(
                     "specter-drawn-to-darkness",
                     "Von der Dunkelheit angezogen",
-                    "Helles Licht und Dunkelheit beeinflussen Bewegung, Ruhe oder Kräfte der Figur.",
+                    "Du hast Nachteil auf Todesrettungswürfe.",
                     "drawback",
                     175,
                   ),
       ],
       featureSelection: {
-        boons: 0,
+        boons: 1,
         flaws: 1,
       },
     },
@@ -1882,6 +1900,7 @@ const specter: TransformationDefinition = {
                     "Das Durchqueren von Kreaturen kann diese schädigen oder schwächen.",
                     "passive",
                     176,
+                    ["specter-incorporeal-movement", "specter-haunting-flight"],
                   ),
         feature(
                     "specter-paralyzing-touch",
@@ -1889,6 +1908,7 @@ const specter: TransformationDefinition = {
                     "Die geisterhafte Berührung kann Ziele lähmen.",
                     "action",
                     176,
+                    ["specter-horrifying-touch"],
                   ),
       ],
       flaws: [
@@ -1964,7 +1984,7 @@ const vampire: TransformationDefinition = {
         feature(
                     "vampire-fanged-bite",
                     "Fangbiss",
-                    "Die Figur erhält einen natürlichen Angriff mit den Fängen und kann über Blutraub Kraft gewinnen.",
+                    "Angriffsaktion: geübter Biss mit ST oder GE für 1W6 Stichschaden plus Attributsmodifikator. Er zählt weder als Waffe noch als waffenloser Angriff. Hat das getroffene Ziel Blut, erleidet es bei misslungenem KO-Rettungswurf zusätzlich 1W6 nekrotischen Schaden. Du heilst dich um den verursachten nekrotischen Schaden. SG = 8 + Übungsbonus + Wandlungsstufe.",
                     "action",
                     178,
                   ),
@@ -2014,28 +2034,28 @@ const vampire: TransformationDefinition = {
         feature(
                     "vampire-eyes-of-the-night",
                     "Augen der Nacht",
-                    "Die Sinne der Figur werden an Dunkelheit und nächtliche Jagd angepasst.",
+                    "Du erhältst Dunkelsicht auf 18 m. Bestehende Dunkelsicht erhöht sich um 18 m.",
                     "passive",
                     179,
                   ),
         feature(
                     "vampire-grave-touched-soul",
                     "Grabberührte Seele",
-                    "Die untote Natur der Seele wird stärker und widerstandsfähiger.",
+                    "Du erhältst Resistenz gegen nekrotischen Schaden. Hast du diese bereits, wirst du stattdessen immun.",
                     "passive",
                     179,
                   ),
         feature(
                     "vampire-inhuman-reflexes",
                     "Unmenschliche Reflexe",
-                    "Die Figur reagiert mit übernatürlicher Geschwindigkeit.",
+                    "Du hast Vorteil auf GE-Rettungswürfe.",
                     "reaction",
                     179,
                   ),
         feature(
                     "vampire-undead-resilience",
                     "Untote Widerstandskraft",
-                    "Die Figur erhält zusätzliche Widerstandskraft einer untoten Kreatur.",
+                    "Wenn dich Schaden außer Strahlenschaden auf 0 TP bringt, kannst du stattdessen auf 1 TP fallen. Einmal pro langer Rast.",
                     "passive",
                     179,
                   ),
@@ -2044,13 +2064,13 @@ const vampire: TransformationDefinition = {
         feature(
                     "vampire-greater-sanguine-curse",
                     "Größerer sanguinischer Fluch",
-                    "Hunger und vampirische Verwundbarkeiten verschärfen sich.",
+                    "Im Sonnenlicht hast du Nachteil auf alle W20-Tests. Du musst mindestens alle vier Tage Blut trinken.",
                     "drawback",
                     179,
                   ),
       ],
       featureSelection: {
-        boons: 1,
+        boons: 2,
         flaws: 1,
       },
     },
@@ -2062,21 +2082,21 @@ const vampire: TransformationDefinition = {
         feature(
                     "vampire-improved-fanged-bite",
                     "Verbesserter Fangbiss",
-                    "Der natürliche Fangangriff und sein Blutraub werden stärker.",
+                    "Du kannst mit der Angriffsaktion zweimal zubeißen. Hast du deinen Fangbiss in dieser Aktion nicht eingesetzt, steht er in diesem Zug als Bonusaktion zur Verfügung.",
                     "passive",
                     180,
                   ),
         feature(
                     "vampire-mist-form",
                     "Nebelgestalt",
-                    "Die Figur kann eine schwer greifbare Nebelgestalt annehmen.",
+                    "Du kannst Gasförmige Gestalt als Aktion oder als Reaktion unmittelbar vor erlittenem Hieb-, Stich- oder Wuchtschaden wirken. Du brauchst weder Komponenten noch Zauberplatz. Anwendungen in Höhe deiner Wandlungsstufe pro langer Rast.",
                     "action",
                     180,
                   ),
         feature(
                     "vampire-sangromancy-specialist",
                     "Sangromantie-Spezialist",
-                    "Die Figur spezialisiert sich auf Magie, die Blut als Quelle oder Fokus verwendet.",
+                    "Voraussetzung: Du kannst Zaubertricks wirken. Du erhältst pro Wandlungsstufe einen W12-Sangromantiewürfel für Sangromantie. Lange Rast erneuert alle, Heilung durch Fangbiss stellt einen verbrauchten Würfel wieder her. Nach bekanntem Treffer oder Rettungswurf eines nekrotischen Zaubertricks kannst du bis zu zwei Treffer- oder Sangromantiewürfel für zusätzlichen nekrotischen Schaden ausgeben.",
                     "passive",
                     180,
                   ),
@@ -2098,7 +2118,7 @@ const vampire: TransformationDefinition = {
                   ),
       ],
       featureSelection: {
-        boons: 1,
+        boons: 2,
         flaws: 1,
       },
     },
@@ -2106,6 +2126,15 @@ const vampire: TransformationDefinition = {
       stage: 4,
       title: "Vollendeter Vampir",
       description: "Die Blutlinie erreicht ihre vollendete Gestalt oder entwickelt mächtige Regeneration.",
+      automaticFeatures: [
+        feature(
+                    "vampire-regeneration",
+                    "Regeneration",
+                    "Zu Beginn deines Zugs erhältst du 15 TP, wenn du mindestens 1 und weniger als 60 TP hast. Dies entfällt im Sonnenlicht oder wenn du seit dem Ende deines letzten Zugs Strahlenschaden erlitten hast.",
+                    "passive",
+                    181,
+                  ),
+      ],
       boons: [
         feature(
                     "vampire-perfected-strigoi-bloodline",
@@ -2136,13 +2165,6 @@ const vampire: TransformationDefinition = {
                     [
                       "vampire-fzeg-bloodline",
                     ],
-                  ),
-        feature(
-                    "vampire-regeneration",
-                    "Regeneration",
-                    "Die Figur regeneriert sich mit unnatürlicher Geschwindigkeit, sofern ihre Schwächen dies nicht verhindern.",
-                    "passive",
-                    181,
                   ),
       ],
       flaws: [

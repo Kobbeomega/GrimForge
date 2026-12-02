@@ -1,5 +1,5 @@
 import { getTransformationById, getTransformationStageAutomaticFeatures, getTransformationStageBoons, getTransformationStageFlaws, transformations, type TransformationFeature } from "./transformations";
-import { getTransformationSelectionSummary } from "./selection";
+import { getTransformationSelectionSummary, sanitizeTransformationFeatureIds } from "./selection";
 
 type SavedTransformation = {transformation?: string; transformationId?: string; transformationStage?: number; transformationFeatureIds?: readonly string[]};
 export type ActiveTransformationFeature = TransformationFeature & {
@@ -21,7 +21,10 @@ export function resolveCharacterTransformation(saved:SavedTransformation) {
   const raw=saved.transformationStage;
   const stage=typeof raw==="number" && Number.isInteger(raw) && raw>=1 && raw<=4?raw:0;
   const activeStages=definition?.stages.filter(s=>s.stage<=stage)??[];
-  const selected=new Set(saved.transformationFeatureIds??[]);
+  const storedIds=saved.transformationFeatureIds??[];
+  const selected=new Set(definition && stage ? sanitizeTransformationFeatureIds({
+    transformation: definition, currentStage: stage, selectedFeatureIds: storedIds,
+  }) : storedIds);
   const seen=new Set<string>();
   const features:ActiveTransformationFeature[]=[];
   for(const current of activeStages){
@@ -39,8 +42,9 @@ export function resolveCharacterTransformation(saved:SavedTransformation) {
   }
   const name=definition?.name||legacy||id;
   const selection=definition && stage ? getTransformationSelectionSummary(definition,stage,[...selected]) : undefined;
+  const activeFeatures = features.filter(({ id }) => !(id === "aberrant-horror-unstable-existence" && seen.has("aberrant-horror-entropic-abomination")));
   const warning=!name ? undefined : !definition ? "Katalogeintrag fehlt. Gespeicherte Wandlung bitte in der Akte prüfen."
     : !stage ? "Keine aktive Stufe gespeichert. Bitte die Wandlungsstufe in der Akte prüfen."
-    : !selection?.isComplete || [...selected].some(id=>!seen.has(id)) ? "Die Auswahl ist unvollständig oder enthält ungültige Merkmale. Bitte Gaben und Makel in der Akte prüfen." : undefined;
-  return {name,definition,stage,activeStages,features,warning};
+    : !selection?.isComplete || storedIds.some(id=>!seen.has(id)) ? "Die Auswahl ist unvollständig oder enthält ungültige Merkmale. Bitte Gaben und Makel in der Akte prüfen." : undefined;
+  return {name,definition,stage,activeStages,features:activeFeatures,warning};
 }

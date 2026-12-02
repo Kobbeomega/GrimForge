@@ -198,7 +198,7 @@ test("Alte Vampir-Akte zeigt automatische, gewählte und situative Merkmale auf 
 test("Alle Katalog-Wandlungen zeigen automatische Merkmale erst auf der richtigen Stufe",()=>{
   for(const t of transformations)for(let stage=1;stage<=4;stage++){
     const all=resolveCharacterTransformation({transformationId:t.id,transformationStage:stage});
-    assert.deepEqual(all.features.map(f=>f.id),[...new Set(t.stages.filter(s=>s.stage<=stage).flatMap(s=>getTransformationStageAutomaticFeatures(s).map(f=>f.id)))],t.id);
+    assert.deepEqual(all.features.filter(f=>f.group==="automatic").map(f=>f.id),[...new Set(t.stages.filter(s=>s.stage<=stage).flatMap(s=>getTransformationStageAutomaticFeatures(s).map(f=>f.id)))],t.id);
   }
 });
 
@@ -1297,4 +1297,18 @@ test("Quellwerte für Seitengriff-Schlagstock und Grim-Hollow-Zauberseiten", () 
   const hunter = fixture("monster-hunter", 6);
   assert.match(calculateCharacterRules(createCharacterRuleInput(hunter)).classFeatures
     .find(({ id }) => id === "monster-hunter-improved-grimoire")!.description, /19 oder 20/);
+});
+
+test("Pflichtmakel werden auch in Altakten ohne gespeicherte Wahl aktiviert", () => {
+  const record = resolveCharacterTransformation({
+    transformationId: "lycanthrope",
+    transformationStage: 2,
+    transformationFeatureIds: ["lycanthrope-wolf-hybrid", "lycanthrope-iron-hide"],
+  });
+  assert.equal(record.warning, undefined);
+  assert.deepEqual(record.features.filter(({ group }) => group === "flaw").map(({ id }) => id), [
+    "lycanthrope-lust-for-the-hunt",
+    "lycanthrope-silver-sensitivity",
+  ]);
+  assert.match(record.features.find(({ id }) => id === "lycanthrope-wolf-hybrid")!.description, /1W8/);
 });

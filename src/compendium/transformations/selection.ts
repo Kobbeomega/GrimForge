@@ -183,12 +183,20 @@ export function areTransformationFeaturePrerequisitesMet({
   );
 }
 
+export function getFixedTransformationFlaw(stage: TransformationStage): TransformationFeature | undefined {
+  const flaws = getTransformationStageFlaws(stage);
+  return flaws.length === 1 && stage.featureSelection?.flaws === 1 ? flaws[0] : undefined;
+}
+
 export function getTransformationStageSelectionState(
   stage: TransformationStage,
   selectedFeatureIds: readonly string[],
 ): TransformationStageSelectionState {
   const selectedIds =
     new Set(selectedFeatureIds);
+
+  const fixedFlaw = getFixedTransformationFlaw(stage);
+  if (fixedFlaw) selectedIds.add(fixedFlaw.id);
 
   const selectedBoons =
     getTransformationStageBoons(
@@ -457,17 +465,11 @@ export function sanitizeTransformationFeatureIds({
       ),
     );
 
-  let remainingIds =
-    Array.from(
-      new Set(
-        selectedFeatureIds.filter(
-          (featureId) =>
-            validSelectableFeatureIds.has(
-              featureId,
-            ),
-        ),
-      ),
-    );
+  const fixedFlawIds = activeStages.flatMap((stage) => getFixedTransformationFlaw(stage)?.id ?? []);
+  let remainingIds = [...new Set([
+    ...selectedFeatureIds.filter((featureId) => validSelectableFeatureIds.has(featureId)),
+    ...fixedFlawIds,
+  ])];
 
   /*
    * Mehrfach durchlaufen, damit ganze
