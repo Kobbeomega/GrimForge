@@ -1,15 +1,60 @@
 @media print {
-  .character-print-root .print-sheet { border: .3mm solid #645446; }
+  .character-print-root {
+    --folio-rule: #a38b80;
+    --folio-accent: #581f2d;
+    --folio-tint: #f5efea;
+    color: #241e1a;
+  }
+  .character-print-root .print-sheet { border: .3mm solid var(--folio-rule); }
+  .print-sheet::before { display: none; }
   .print-sheet .print-banner {
-    text-align: left; clip-path: none; border: 0; border-block: .35mm solid #695a4d;
-    background: white; padding-inline: 2mm; margin-inline: 0;
+    text-align: left;
+    clip-path: none;
+    border: 0;
+    border-top: .55mm solid var(--folio-accent);
+    border-bottom: .2mm solid var(--folio-rule);
+    background: white;
+    padding: 1.4mm 0 2mm;
+    margin: 0 0 2.4mm;
+    break-inside: avoid;
   }
-  .print-banner h1 { font-family: Georgia, serif; text-transform: none; letter-spacing: .025em; }
-  .print-sheet .print-banner span { color: #483b30; font-weight: 700; }
+  .print-banner__masthead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2mm;
+    color: var(--folio-accent);
+  }
+  .print-banner__masthead > strong { font: bold 10pt Georgia, serif; }
+  .print-banner__masthead > span { font-size: 7pt; font-weight: 700; }
+  .print-sheet .print-banner h1 {
+    margin: 1.4mm 0 0;
+    border-inline-start: .6mm solid var(--folio-accent);
+    padding-inline-start: 2mm;
+    color: var(--folio-accent);
+    font: bold 21pt/1.05 Georgia, serif;
+    text-transform: none;
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+  }
+  .print-sheet .print-banner p { margin: 1mm 0 0; font-size: 8pt; line-height: 1.25; }
   .print-sheet .print-panel > h2, .print-sheet .print-journal-text > h2 {
-    color: #211b16 !important; background: #f4f1eb !important; text-align: left;
-    border-bottom: .25mm solid #776655 !important; padding-inline: 1.5mm; letter-spacing: .045em;
+    color: var(--folio-accent) !important;
+    background: var(--folio-tint) !important;
+    text-align: left;
+    border-bottom: .25mm solid var(--folio-rule) !important;
+    padding-inline: 1.5mm;
+    font-family: Georgia, serif;
+    letter-spacing: .045em;
   }
+  .print-sheet .print-stat {
+    border: 0;
+    border-block-start: .35mm solid var(--folio-accent);
+    border-block-end: .2mm solid var(--folio-rule);
+    clip-path: none;
+    background: #fcf9f6;
+  }
+  .print-sheet .print-stat strong { color: var(--folio-accent); font-family: Georgia, serif; }
   .print-sheet .print-field { background: white; border-color: #827669; }
   .print-sheet .print-note-line { border-bottom: .2mm dotted #90867c; }
   .print-spell-detail-row:nth-child(even) { background: #f7f5f1; }
