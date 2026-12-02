@@ -29,6 +29,7 @@ const schoolLabels: Record<string, string> = {
 };
 
 const damageTypeLabels: Record<string, string> = {
+  fire: "Feuer",
   slashing: "Hieb",
   piercing: "Stich",
   bludgeoning: "Wucht",

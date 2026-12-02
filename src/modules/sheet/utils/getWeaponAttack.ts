@@ -1,3 +1,4 @@
+import { advancedWeaponTraining } from "../../../compendium/feats/feats";
 import {
   classes,
   getSubclassProficiencyPackage,
@@ -58,6 +59,7 @@ const abilityLabels: Record<AbilityId, string> = {
 };
 
 const damageTypeLabels = {
+  fire: "Feuer",
   slashing: "Hieb",
   piercing: "Stich",
   bludgeoning: "Wucht",
@@ -210,13 +212,22 @@ function createWeaponAttackSummary(
         weaponPropertyLabels[property],
     );
   const masteries = character.pathChoices?.["monster-hunter-weapon-mastery"];
-  const mastery = character.classId === "monster-hunter" && Array.isArray(masteries) && masteries.includes(catalogWeapon.id)
+  const mastery = weapon.advanced && proficient ? weapon.advancedMastery : character.classId === "monster-hunter" && Array.isArray(masteries) && masteries.includes(catalogWeapon.id)
     ? getWeaponMastery2024(weapon.id) : undefined;
   if (mastery) properties.push(`Meisterschaft: ${mastery}`);
+  const strongDraw = mastery === "Starker Zug";
+  const strength = character.abilityScores?.strength ?? defaultAbilityScores.strength;
+  const strongDrawBonus = strongDraw ? getAbilityModifier(strength) : 0;
+  const baseCriticalMinimum = character.classId === "fighter" && character.subclassId === "champion" && character.level >= 3
+    ? character.level >= 15 ? 18 : 19
+    : 20;
   const versatileDamage = weapon.versatile
     ? formatDamage(weapon.versatile.dice, weapon.versatile.die, calculation.abilityModifier + expertStrike + homebrewWeaponBonus(inventoryItem,"damageBonus")) : undefined;
 
   const details = [
+    weapon.advanced && !proficient ? "Nachteil auf Angriffe ohne Übung" : undefined,
+    strongDraw && strength < 13 ? "Nachteil auf Angriffe bei Stärke unter 13" : undefined,
+    weapon.advanced && proficient ? weapon.description : undefined,
     printReference && qualifiesForDueling ? "Duellieren: +2 Schaden, wenn einhändig geführt und keine andere Waffe geführt wird" : undefined,
     printReference && martialArts ? "Kampfkunst: Werte gelten ohne Rüstung und Schild" : undefined,
     expertStrike ? `Meisterschlag +${expertStrike} Angriff und Schaden` : undefined,
@@ -248,10 +259,8 @@ function createWeaponAttackSummary(
       calculation.attackBonus + attackStyleBonus + expertStrike + homebrewWeaponBonus(inventoryItem,"attackBonus"),
     attackBonusLabel:
       formatSigned(calculation.attackBonus + attackStyleBonus + expertStrike + homebrewWeaponBonus(inventoryItem,"attackBonus")),
-    criticalMinimum: character.classId === "fighter" && character.subclassId === "champion" && character.level >= 3
-      ? (character.level >= 15 ? 18 : 19)
-      : 20,
-    damage: formatDamage(weapon.damage.dice, martialArts ? Math.max(weapon.damage.die, character.level >= 5 ? 6 : 4) : weapon.damage.die, calculation.abilityModifier + damageStyleBonus + expertStrike + homebrewWeaponBonus(inventoryItem,"damageBonus")),
+    criticalMinimum: baseCriticalMinimum - (mastery === "Brutal" ? 1 : 0),
+    damage: formatDamage(weapon.damage.dice, martialArts ? Math.max(weapon.damage.die, character.level >= 5 ? 6 : 4) : weapon.damage.die, calculation.abilityModifier + strongDrawBonus + damageStyleBonus + expertStrike + homebrewWeaponBonus(inventoryItem,"damageBonus")),
     versatileDamage,
     damageType: weapon.damage.dice ? damageType : "",
     range,
@@ -264,6 +273,10 @@ function isProficientWithWeapon(
   character: CharacterArchiveEntry,
   weapon: WeaponItem,
 ): boolean {
+  if (weapon.advanced) {
+    return character.featIds?.includes(advancedWeaponTraining.id) === true ||
+      character.pathChoices?.[`${character.classId}-fighting-style`] === advancedWeaponTraining.id;
+  }
   const classDefinition =
     classes.find(
       (entry) =>

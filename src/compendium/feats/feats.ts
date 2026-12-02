@@ -14,6 +14,7 @@ export interface FeatDefinition {
   id: string;
   name: string;
   description: string;
+  minimumLevel?: number;
   abilityIncreases?: Partial<Record<AbilityId, number>>;
   abilityChoice?: FeatChoiceDefinition;
   grantsSavingThrowProficiency?: "chosen-ability";
@@ -28,7 +29,14 @@ export interface FeatDefinition {
 
 export type CharacterFeatChoices = Record<string, Record<string, string[]>>;
 
+export const advancedWeaponTraining = {
+  id: "gh-advanced-weapon-proficiency",
+  name: "Übung mit fortgeschrittenen Waffen",
+  description: "Du bist im Umgang mit fortgeschrittenen Waffen geübt und kannst deren besonderen Eigenschaften und Waffenmeisterschaften einsetzen.",
+};
+
 export const feats: FeatDefinition[] = [
+  { ...advancedWeaponTraining, minimumLevel: 8 },
   {
     id: "alert",
     name: "Wachsam",

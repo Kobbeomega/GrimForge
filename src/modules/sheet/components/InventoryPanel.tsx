@@ -1245,7 +1245,8 @@ function getDamageTypeLabel(
   damageType:
     | "slashing"
     | "piercing"
-    | "bludgeoning",
+    | "bludgeoning"
+    | "fire",
 ): string {
   switch (damageType) {
     case "slashing":
@@ -1256,6 +1257,9 @@ function getDamageTypeLabel(
 
     case "bludgeoning":
       return "Wucht";
+
+    case "fire":
+      return "Feuer";
   }
 }
 

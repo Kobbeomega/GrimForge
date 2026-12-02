@@ -445,7 +445,11 @@ export const sourceSpellRulesLevel0To3 = [
     "duration": "Instantaneous",
     "concentration": false,
     "classIds": [
-      "sangromancy"
+      "cleric",
+      "druid",
+      "ranger",
+      "sorcerer",
+      "warlock"
     ],
     "classLabelsGerman": [
       "Sangromancy"
@@ -1787,7 +1791,10 @@ export const sourceSpellRulesLevel0To3 = [
     "duration": "Concentration, up to 1 hour",
     "concentration": true,
     "classIds": [
-      "sangromancy"
+      "bard",
+      "cleric",
+      "druid",
+      "wizard"
     ],
     "classLabelsGerman": [
       "Sangromancy"

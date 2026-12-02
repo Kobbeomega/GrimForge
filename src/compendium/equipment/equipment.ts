@@ -3,6 +3,8 @@ import { sourceArmor2014 } from "../../content/phase1/armor2014";
 
 import { grimHollowGear, grimHollowShields } from "./grimHollowEquipment";
 
+import { grimHollowWeapons } from "./grimHollowWeapons";
+
 import type {
   ArmorItem,
   EquipmentDefinition,
@@ -32,12 +34,12 @@ function parseRange(value: string): WeaponItem["range"] | undefined {
   const match = value.match(/(?:Wurf|Munition)\s+(\d+)\/(\d+)/i);
   return match ? { normal: Number(match[1]), long: Number(match[2]) } : undefined;
 }
-export const weapons: WeaponItem[] = sourceWeapons2014.map((source): WeaponItem => ({
+export const weapons: WeaponItem[] = [...grimHollowWeapons, ...sourceWeapons2014.map((source): WeaponItem => ({
   id: ids[source.app_id] ?? source.app_id, name: source.name_de, category: "weapon", weaponCategory: source.category.startsWith("Kriegswaffe") ? "martial" : "simple",
   damage: parseDamage(source.damage), properties: parseWeaponProperties(source.properties), range: parseRange(source.properties), weight: source.weight_lb, price: source.cost_gp,
   versatile: source.properties.includes("Vielseitig") ? parseDamage(source.properties.match(/Vielseitig (\d+W\d+)/)![1] + " " + source.damage.split(" ").at(-1)) : undefined,
   description: `2014-Referenz: ${source.properties === "-" ? "keine besonderen Eigenschaften" : source.properties}.`,
-})).sort((a,b)=>a.name.localeCompare(b.name,"de"));
+}))].sort((a,b)=>a.name.localeCompare(b.name,"de"));
 
 function parseArmorClass(value: string) { const match=value.match(/\d+/); return Number(match?.[0] ?? 10); }
 export const armor: ArmorItem[] = sourceArmor2014.map((source): ArmorItem => ({

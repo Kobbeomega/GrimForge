@@ -1,3 +1,4 @@
+import { grimHollowOriginFeatRules } from "./grimHollowOriginFeats";
 import type {
   SkillId,
 } from "../skills";
@@ -300,7 +301,7 @@ function ghBackground(
   id: string,
   name: string,
   abilityScoreOptions: string[],
-  originFeat: string,
+  originFeat: keyof typeof grimHollowOriginFeatRules,
   skillProficiencies: CharacterBackground["skillProficiencies"],
   toolProficiencies: string[],
   equipment: string[],
@@ -320,8 +321,7 @@ function ghBackground(
     feature: {
       id: `${id}-origin-feat`,
       name: originFeat,
-      description:
-        "Dieses Ursprungstalent gehört zu diesem Grim-Hollow-Hintergrund und sollte im Spiel als Starttalent der Figur berücksichtigt werden.",
+      description: grimHollowOriginFeatRules[originFeat],
       source: "grim-hollow-2025",
     },
   };
