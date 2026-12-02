@@ -919,54 +919,59 @@ function EquipmentDefinitionDetails({
     definition.category === "shield"
   ) {
     return (
-      <dl className="equipment-live-facts">
-        <div>
-          <dt>Rüstungsklasse</dt>
-
-          <dd>
-            {definition.category ===
-            "shield"
-              ? `+${definition.armorClass}`
-              : definition.armorClass}
-          </dd>
-        </div>
-
-        <div>
-          <dt>GE-Bonus</dt>
-
-          <dd>
-            {definition.dexterityModifier
-              ? typeof definition.maximumDexterityBonus ===
-                "number"
-                ? `bis +${definition.maximumDexterityBonus}`
-                : "voll"
-              : "keiner"}
-          </dd>
-        </div>
-
-        {definition.strengthRequirement && (
+      <>
+        <dl className="equipment-live-facts">
           <div>
-            <dt>Mindeststärke</dt>
+            <dt>Rüstungsklasse</dt>
 
             <dd>
-              {
-                definition
-                  .strengthRequirement
-              }
+              {definition.category ===
+              "shield"
+                ? `+${definition.armorClass}`
+                : definition.armorClass}
             </dd>
           </div>
+
+          <div>
+            <dt>GE-Bonus</dt>
+
+            <dd>
+              {definition.dexterityModifier
+                ? typeof definition.maximumDexterityBonus ===
+                  "number"
+                  ? `bis +${definition.maximumDexterityBonus}`
+                  : "voll"
+                : "keiner"}
+            </dd>
+          </div>
+
+          {definition.strengthRequirement && (
+            <div>
+              <dt>Mindeststärke</dt>
+
+              <dd>
+                {
+                  definition
+                    .strengthRequirement
+                }
+              </dd>
+            </div>
+          )}
+
+          <div>
+            <dt>Heimlichkeit</dt>
+
+            <dd>
+              {definition.stealthDisadvantage
+                ? "Nachteil"
+                : "Normal"}
+            </dd>
+          </div>
+        </dl>
+        {definition.description && definition.category === "shield" && (
+          <p className="equipment-live-notes">{definition.description}</p>
         )}
-
-        <div>
-          <dt>Heimlichkeit</dt>
-
-          <dd>
-            {definition.stealthDisadvantage
-              ? "Nachteil"
-              : "Normal"}
-          </dd>
-        </div>
-      </dl>
+      </>
     );
   }
 

@@ -1,6 +1,8 @@
 import { sourceWeapons2014 } from "../../content/phase1/weapons2014";
 import { sourceArmor2014 } from "../../content/phase1/armor2014";
 
+import { grimHollowGear, grimHollowShields } from "./grimHollowEquipment";
+
 import type {
   ArmorItem,
   EquipmentDefinition,
@@ -46,6 +48,7 @@ export const armor: ArmorItem[] = sourceArmor2014.map((source): ArmorItem => ({
 })).sort((a,b)=>a.name.localeCompare(b.name,"de"));
 
 export const gear: GearItem[] = [
+  ...grimHollowGear,
   {"id":"healing-potion","name":"Heiltrank","weight":0.5,"price":50,"category":"consumable","description":"Stellt 2W4 + 2 Trefferpunkte wieder her. Heilung über die Trefferpunktleiste eintragen."},
   {"id":"antitoxin","name":"Gegengift (Phiole)","weight":0,"price":50,"category":"consumable","description":"Gewährt eine Stunde lang Vorteil auf Rettungswürfe gegen Gift; wirkt nicht bei Konstrukten oder Untoten."},
   {"id":"caltrops","name":"Krähenfüße (Beutel mit 20)","weight":2,"price":1,"category":"gear","description":"Beim Betreten der bestreuten Fläche: GE-Rettungswurf SG 15 oder Bewegung endet und das Ziel erleidet 1 Stichschaden. Bei halbem Tempo ist kein Wurf nötig."},
@@ -257,6 +260,7 @@ export const gear: GearItem[] = [
 export const equipment: EquipmentDefinition[] = [
   ...weapons,
   ...armor,
+  ...grimHollowShields,
   ...gear,
 ];
 

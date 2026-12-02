@@ -82,6 +82,8 @@ export interface ArmorItem
 
   strengthRequirement?: number;
 
+  movementPenalty?: number;
+
   stealthDisadvantage?: boolean;
 }
 
