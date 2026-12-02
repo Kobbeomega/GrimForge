@@ -54,6 +54,7 @@
   .gf-spell-choice-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    align-items: stretch;
     gap: var(--space-md);
     min-width: 0;
   }
@@ -85,9 +86,34 @@
     font: 700 1.2rem/1.3 var(--sheet-heading);
   }
 
-  .gf-spell-choice > header span,
-  .gf-spell-quick__effect strong {
+  .gf-spell-choice > header span {
     color: var(--sheet-link);
+    font-size: .875rem;
+  }
+
+  .gf-spell-choice:has(.gf-spell-choice__actions input:checked) {
+    border-color: var(--sheet-link);
+    box-shadow: inset 0 2px var(--sheet-link);
+  }
+
+  .gf-spell-choice > details {
+    border-top: 1px solid var(--sheet-edge);
+    padding-block-start: var(--space-xs);
+  }
+
+  .gf-spell-choice .gf-spell-quick__facts,
+  .gf-spell-choice .gf-spell-quick__effect {
+    margin: 0;
+  }
+
+  .gf-spell-choice .gf-spell-quick__effect strong { color: var(--sheet-link); }
+
+  .gf-spell-choice .gf-spell-quick__key {
+    border-inline-start-color: var(--sheet-link);
+  }
+
+  .gf-spell-choice .gf-spell-quick__key dd {
+    font-variant-numeric: tabular-nums;
   }
 
   .gf-spell-choice__actions {
