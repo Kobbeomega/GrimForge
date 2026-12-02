@@ -1,9 +1,8 @@
 import { useState } from "react";
 import type { SpellDefinition } from "../../compendium/spells";
 import { GrimButton } from "../ui/GrimButton";
-import { LevelUpSpellPreview, type LevelUpSpellContext } from "../../modules/level-up/LevelUpSpellPreview";
-import { getSpellDisplayValues } from "../../modules/sheet/utils/getSpellDisplayValues";
-import "./spell-browser.css";
+import type { LevelUpSpellContext } from "../../modules/level-up/LevelUpSpellPreview";
+import { SpellChoiceCard } from "./SpellChoiceCard";
 
 const schools = {abjuration:"Bannmagie",conjuration:"Beschwörung",divination:"Erkenntnismagie",enchantment:"Verzauberung",evocation:"Hervorrufung",illusion:"Illusion",necromancy:"Nekromantie",transmutation:"Verwandlung"};
 const roles = ["Schaden","Schutz","Heilung","Kontrolle","Erkundung"] as const;
@@ -31,15 +30,13 @@ export function SpellBrowser({candidates,context,onAdd}:{candidates:SpellDefinit
       <label>Grad <select value={grade} onChange={e=>{setGrade(e.target.value);more(6)}}><option value="">Alle Grade</option>{[...new Set(candidates.map(s=>s.level))].sort().map(g=><option key={g} value={g}>{g || "Zaubertrick"}</option>)}</select></label>
       <label><input type="checkbox" checked={conc} onChange={e=>{setConc(e.target.checked);more(6)}}/> Konzentration</label></div></details>
     <p aria-live="polite">{matches.length ? Math.min(limit,matches.length)+" von "+matches.length+" Treffern" : "Keine Treffer. Ändere deine Suche oder Filter."}</p>
-    <div className="gf-level-spell-grid">{matches.slice(0,limit).map(s=>{
-      const v=getSpellDisplayValues({...context,spell:s});
-      const first=s.description.match(/^.*?[.!?](?:\s|$)/)?.[0].trim() || s.description;
-      return <article key={s.id} className="gf-level-spell-card"><header><strong>{s.name}</strong><span>{s.level ? "Grad "+s.level : "Zaubertrick"}</span></header>
-        <p>{first.length>155?first.slice(0,152)+"…":first}</p>
-        <small>{[s.castingTime,s.range,s.concentration&&"Konzentration",v.damage && ((v.attackCount??1)>1?v.attackCount+"× je ":"")+v.damage.dice+" "+v.damage.type,v.healing?.formatted && "Heilung "+v.healing.formatted].filter(Boolean).join(" · ")}</small>
-        <details><summary>Wirkung und Regeln</summary><LevelUpSpellPreview spell={s} context={context}/></details>
-        <GrimButton type="button" onClick={()=>onAdd(s.id)}>{s.name} wählen</GrimButton></article>;
-    })}</div>
+    <div className="gf-spell-choice-grid">
+      {matches.slice(0, limit).map((spell) => (
+        <SpellChoiceCard key={spell.id} spell={spell} context={context}>
+          <GrimButton type="button" onClick={() => onAdd(spell.id)}>{spell.name} wählen</GrimButton>
+        </SpellChoiceCard>
+      ))}
+    </div>
     {matches.length>limit && <GrimButton type="button" onClick={()=>more(limit+6)}>Weitere anzeigen</GrimButton>}
   </section>;
 }

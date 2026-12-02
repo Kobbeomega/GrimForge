@@ -19,7 +19,7 @@ const { getSpellById } = require('../src/compendium/spells/spells.ts');
 const { defaultAbilityScores } = require('../src/compendium/core/abilities.ts');
 const spell = getSpellById('acid-splash');
 assert.ok(spell);
-const facts = renderToStaticMarkup(React.createElement(SpellQuickFacts, {spell, characterLevel:1}));
+const facts = renderToStaticMarkup(React.createElement(SpellQuickFacts, {spell, context:{characterLevel:1}}));
 for (const term of ['Wirkzeit','Reichweite','Schaden','1W6','Wirkung']) assert.ok(facts.includes(term),term);
 const deaths = renderToStaticMarkup(React.createElement(DeathSavesPanel, {
   vitals: {maximumHitPoints:20,currentHitPoints:0,temporaryHitPoints:0,armorClass:12,initiativeModifier:1,speed:9},
@@ -67,10 +67,18 @@ assert.ok(levelup.includes('Zauber suchen') && levelup.includes('Wirkung'), 'lev
 const magic = renderToStaticMarkup(React.createElement(SpellcastingPanel, {character:wizard,stats:getSpellcastingStats(wizard),onChange:()=>{}}));
 assert.ok(magic.includes('Zauberplatz') && magic.includes('Wirken'), 'cast slot UI missing');
 console.log('SSR smoke: creator, level-up picker, spell slot casting rendered successfully.');
+const { SpellChoiceCard } = require('../src/components/spells/SpellChoiceCard.tsx');
+for (const [id, term] of [['fireball', 'Schaden'], ['cure-wounds', 'Heilung'], ['hold-person', 'Rettungswurf']]) {
+  const card = renderToStaticMarkup(React.createElement(SpellChoiceCard, {
+    spell: getSpellById(id), context: { characterLevel: 5, spellcastingAbilityModifier: 3 },
+  }));
+  const visible = card.split('<details>')[0];
+  for (const label of ['Wirkung', 'Reichweite', term]) assert.ok(visible.includes(label), id + ': ' + label);
+}
 const { SpellBrowser, spellRoles } = require('../src/components/spells/SpellBrowser.tsx');
 const { spells } = require('../src/compendium/spells/spells.ts');
 const picker = renderToStaticMarkup(React.createElement(SpellBrowser, {candidates:spells,context:{characterLevel:1},onAdd:()=>{}}));
-assert.equal((picker.match(/class="gf-level-spell-card"/g)||[]).length,6);
+assert.equal((picker.match(/class="gf-spell-choice"/g)||[]).length,6);
 for(const label of ['Weitere anzeigen','Erkundung','Weitere Filter']) assert.ok(picker.includes(label));
 assert.ok(spellRoles(getSpellById('magic-missile')).includes('Schaden'));
 assert.ok(spellRoles(getSpellById('cure-wounds')).includes('Heilung'));

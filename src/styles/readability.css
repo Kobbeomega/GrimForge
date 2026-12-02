@@ -8,55 +8,34 @@
   .app-layout :is(button, select, input[type=number], input[type=search]) { min-height: 42px; }
   .app-layout :is(button, select, input, textarea):focus-visible { outline: 3px solid var(--sheet-focus); outline-offset: 2px; }
   .app-layout :is(h1,h2,h3,h4) { line-height: 1.25; }
-  .app-layout :is(.level-up__spell-facts dt, .gf-spell-quick dt, .gf-exhaustion label) { color: var(--sheet-muted); }
-  .app-layout :is(.level-up__spell-facts dd, .gf-spell-quick dd) { color: var(--sheet-text); }
+  .app-layout :is(.level-up__spell-facts dt, .gf-exhaustion label) { color: var(--sheet-muted); }
+  .app-layout .level-up__spell-facts dd { color: var(--sheet-text); }
 
-  /* Creator: previous 7–11px captions made spells almost impossible to compare. */
-  .compact-spell-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 335px), 1fr)); gap: .9rem; }
-  .compact-spell-card { background: var(--sheet-surface); border-color: var(--sheet-edge); border-radius: 6px; }
-  .compact-spell-card__main { font: 400 1rem/1.5 system-ui, sans-serif; padding: 1rem; gap: .85rem; }
-  .compact-spell-card__main h4 { font: 700 1.25rem/1.25 Georgia, serif; letter-spacing: 0; }
-  .compact-spell-card__main :is(header span, header > strong) { font-size: .82rem; line-height: 1.4; }
-  .compact-spell-section__header :is(p, span), .compact-spell-card__main footer span { font-size: .9rem; }
-  .compact-spell-section__header h3 { font-size: 1.28rem; }
-  .compact-spell-card__main footer span { padding: .35rem .55rem; border: 1px solid var(--sheet-edge); }
-  .compact-spell-card__prepare { font-size: .95rem; min-height: 44px; }
-  .creator-spell-toolbar { gap: .8rem; }
-  .creator-spell-toolbar :is(label, span, button, input, select), .compact-spell-summary :is(dt, dd) { font-size: max(.9rem, 14px); }
-  .gf-granted-spells { display: grid; gap: .6rem; }
-  .gf-granted-spell { background: var(--sheet-surface); border: 1px solid var(--sheet-edge); padding: .8rem; }
-  .gf-granted-spell summary { color: var(--sheet-link); cursor: pointer; font-weight: 700; }
-
-  /* Compact spell synopsis with high-contrast effect, no content dependency on tiny icons. */
-  .gf-spell-quick { display: grid; gap: .65rem; min-width: 0; font: 400 .97rem/1.5 system-ui, sans-serif; color: var(--sheet-text); }
-  .gf-spell-quick__facts { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
-  .gf-spell-quick__facts > div { min-width: 0; display: grid; gap: .12rem; padding: .55rem .65rem; background: #352b27; border: 1px solid #604c3c; border-radius: 3px; }
-  .gf-spell-quick dt { font-size: .83rem; font-weight: 650; }
-  .gf-spell-quick dd { margin: 0; font-size: .98rem; font-weight: 600; overflow-wrap: anywhere; }
-  .gf-spell-quick__effect { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--sheet-text); }
-  .gf-spell-quick__effect strong { color: var(--sheet-link); }
-  .gf-spell-quick__tags { display: flex; flex-wrap: wrap; gap: .35rem; }
-  .gf-spell-quick__tags:empty { display: none; }
-  .gf-spell-quick__tags span { border: 1px solid var(--sheet-edge); border-radius: 3px; color: var(--sheet-link); padding: .2rem .45rem; font-size: .86rem; }
-
-  /* Level-up: searchable option cards show a summary without a dropdown/hover. */
-  .gf-spell-search { font-weight: 700; }
-  .gf-spell-search input { width: 100%; padding: .7rem .85rem; border: 1px solid var(--sheet-edge); border-radius: 4px; }
-  .gf-spell-count { margin: 0; color: var(--sheet-muted); font-size: .95rem; }
-  .gf-level-spell-grid { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 335px), 1fr)); gap: .85rem; }
-  .gf-level-spell-card { display: flex; flex-direction: column; align-items: stretch; gap: .75rem; padding: 1rem; min-width: 0; border: 1px solid var(--sheet-edge); border-radius: 5px; background: #241e1c; }
-  .gf-level-spell-card > header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem .8rem; }
-  .gf-level-spell-card > header strong { font: 700 1.25rem/1.3 Georgia, serif; }
-  .gf-level-spell-card > header span { color: var(--sheet-link); font-size: .94rem; }
-  .gf-level-spell-card > .grim-button { align-self: start; margin-top: auto; }
-  .gf-level-spell-details { border-top: 1px solid var(--sheet-edge); padding-top: .5rem; }
-  .gf-level-spell-details > summary { font-size: .96rem; font-weight: 700; color: var(--sheet-link); cursor: pointer; }
   .level-up__spell-preview { line-height: 1.6; font-size: 1rem; }
   .level-up__spell-facts dt { font-size: .87rem; }
   .level-up__spell-facts dd { font-size: 1rem; }
   .level-up__spell-effect { font-size: 1rem; }
-  .level-up__spell-list :is(summary, button, label) { font-size: .95rem; }
   .level-up__card { line-height: 1.65; }
+
+  .app-layout .workflow-actions {
+    align-items: center;
+    gap: var(--space-sm);
+    border-top: 1px solid var(--sheet-edge);
+    padding-block: var(--space-md);
+  }
+
+  .app-layout .workflow-actions .grim-button {
+    min-height: 44px;
+    font: 650 1rem/1.35 var(--sheet-body);
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  .app-layout .workflow-actions .workflow-actions__primary {
+    margin-inline-start: auto;
+    border-color: var(--sheet-link);
+    background-color: var(--color-primary-dark);
+  }
 
   /* Play mode: legible reference values, without app-based dice rolls. */
   .ability-sheet-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: .85rem; }
@@ -114,7 +93,6 @@
   .gf-cast-control { justify-content: flex-start; }
 }
 @media screen and (max-width: 520px) {
-  .gf-spell-quick__facts { grid-template-columns: 1fr 1fr; }
   .gf-death-saves__tracks { grid-template-columns: 1fr; }
   .ability-skill-row { grid-template-columns: 18px minmax(0,1fr); }
 }
@@ -173,24 +151,10 @@
   }
 }
 @media screen {
-  .gf-spell-card-select { display: block; width: 100%; padding: .3rem 0 .65rem; background: transparent; border: 0; border-bottom: 1px solid var(--sheet-edge); color: var(--sheet-text); cursor: pointer; text-align: left; }
-  .gf-spell-card-select > header { display: flex; justify-content: space-between; gap: .7rem; flex-wrap: wrap; align-items: start; }
-  .gf-spell-card-select > header > div { display: grid; gap: .2rem; min-width: 0; }
-  .gf-spell-card-select h4 { font: 700 1.22rem/1.3 Georgia, serif; color: var(--sheet-text); }
-  .gf-spell-card-select header span, .gf-spell-card-select header > strong { font-size: .9rem; color: var(--sheet-link); font-weight: 700; }
-  .gf-spell-card-select:hover, .gf-spell-card-select:focus-visible { background: var(--sheet-control); }
-  .gf-spell-card-select[aria-pressed=true] { border-bottom-color: var(--sheet-focus); }
-  .gf-spell-full { border-top: 1px solid var(--sheet-edge); padding-top: .55rem; font-size: 1rem; }
-  .gf-spell-full > summary { cursor: pointer; color: var(--sheet-link); font-size: .97rem; font-weight: 700; }
-  .gf-spell-full p { margin: .6rem 0; color: var(--sheet-text); line-height: 1.6; }
   .compact-empty-state :is(strong, span) { font-size: 1rem; line-height: 1.55; }
 }
 
 @media screen {
-  .gf-spell-card-select__layout { display: flex; justify-content: space-between; gap: .7rem; flex-wrap: wrap; align-items: start; }
-  .gf-spell-card-select__heading { display: grid; gap: .2rem; min-width: 0; }
-  .gf-spell-card-select__name { font: 700 1.22rem/1.3 Georgia, serif; color: var(--sheet-text); }
-  .gf-spell-card-select__heading > span, .gf-spell-card-select__status { font-size: .9rem; color: var(--sheet-link); font-weight: 700; }
   .compact-spell-row > summary { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
   .compact-spell-row__identity { flex: 1 1 145px; }
   .compact-spell-row__values { flex: 1 1 170px; }

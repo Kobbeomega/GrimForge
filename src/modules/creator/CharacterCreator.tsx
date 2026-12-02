@@ -1056,7 +1056,7 @@ export function CharacterCreator({
                 .currentStep,
             )}
 
-            <footer className="creator-footer">
+            <footer className="creator-footer workflow-actions">
               <div className="creator-footer__group">
                 <GrimButton
                   type="button"
@@ -1082,6 +1082,7 @@ export function CharacterCreator({
                 {!isLastStep ? (
                   <GrimButton
                     type="button"
+                    className="workflow-actions__primary"
                     onClick={
                       creator.goToNextStep
                     }
@@ -1091,6 +1092,7 @@ export function CharacterCreator({
                 ) : (
                   <GrimButton
                     type="button"
+                    className="workflow-actions__primary"
                     onClick={
                       handleSealRecord
                     }

@@ -797,11 +797,11 @@ test("the wizard offers preview first and displays already learned and granted s
     rules, value: previous, previous, needsBlast: false, context: { characterLevel: 3 }, onChange: () => {},
   }));
   assert.match(markup, /Automatisch erhaltene Zauber/);
-  assert.match(markup, /<summary>Magierhand<\/summary>/);
-  assert.match(markup, /<summary>Feuerpfeil<\/summary>/);
-  assert.match(markup, /Zaubertricks wählen · noch/);
+  assert.match(markup, /<h4>Magierhand<\/h4>/);
+  assert.match(markup, /<h4>Feuerpfeil<\/h4>/);
+  assert.match(markup, /Zaubertricks wählen/);
   assert.equal((markup.match(/aria-label="Zauber auswählen"/g) ?? []).length, 1);
-  assert.match(markup, /<summary>Wirkung und Regeln<\/summary>/);
+  assert.match(markup, /<summary>Vollständige Wirkung und Regeln<\/summary>/);
   assert.doesNotMatch(markup, /<button[^>]*>[^<]* hinzufügen/);
 });
 

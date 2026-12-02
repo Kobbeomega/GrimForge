@@ -29,16 +29,7 @@
 .level-up__summary dt { font-size: .85rem; }
 .level-up__summary dd { margin: .4rem 0 0; font-weight: 700; }
 .level-up__errors { border-left: 3px solid #953b30; padding: 1rem; background: #953b3010; }
-.level-up__footer { padding: 1rem 0; }
 .level-up__optional summary { cursor: pointer; padding: .75rem 0; }
-.level-up__spell-picker { display: grid; gap: .85rem; }
-.level-up__spell-list { list-style: none; padding: 0; margin: 0 0 .75rem; }
-.level-up__spell-list:empty { display: none; }
-.level-up__spell-list li { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; padding: .45rem 0; border-bottom: 1px solid var(--sheet-edge); }
-.level-up__spell-list li > span { flex: 1 1 10rem; }
-.level-up__spell-choice { display: grid; gap: .8rem; justify-items: start; }
-.level-up__spell-choice > label { display: grid; gap: .4rem; align-self: stretch; width: 100%; }
-.level-up__spell-list .level-up__spell-details { flex: 1 1 14rem; min-width: 0; }
 .level-up__spell-details summary { cursor: pointer; padding-block: .4rem; }
 .level-up__spell-details summary:focus-visible { outline: 3px solid var(--sheet-focus); outline-offset: 3px; }
 .level-up__spell-preview { width: 100%; box-sizing: border-box; display: grid; gap: .65rem; padding: .8rem; background: var(--sheet-surface); border: 1px solid var(--sheet-edge); overflow-wrap: anywhere; }
@@ -55,7 +46,6 @@
 .level-up__steps li[aria-current="step"] { box-shadow: inset 0 -3px var(--sheet-focus); }
 .level-up :is(button, select, input[type=number], input[type=text]) { min-height: 44px; }
 .level-up__header p, .level-up__card p, .level-up__summary { overflow-wrap: anywhere; }
-.level-up__footer { border-top: 1px solid var(--sheet-edge); }
 @media (max-width: 480px) {
   .level-up__card { padding: .8rem; }
   .level-up__steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
