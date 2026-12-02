@@ -15,7 +15,8 @@ export type WeaponCategory =
 export type DamageType =
   | "slashing"
   | "piercing"
-  | "bludgeoning";
+  | "bludgeoning"
+  | "fire";
 
 export type WeaponProperty =
   | "light"
@@ -57,6 +58,12 @@ export interface WeaponItem
   category: "weapon";
 
   weaponCategory: WeaponCategory;
+
+  advanced?: boolean;
+
+  advancedMastery?: string;
+
+  usesStrengthAtRange?: boolean;
 
   damage: DamageDice;
 

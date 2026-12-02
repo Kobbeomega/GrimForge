@@ -78,6 +78,8 @@ export function getWeaponAbility(
   weapon: WeaponItem,
   abilityScores: AbilityScores,
 ): AbilityId {
+  if (weapon.usesStrengthAtRange) return "strength";
+
   if (
     weapon.properties.includes("ammunition") || weapon.id === "netz"
   ) {

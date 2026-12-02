@@ -64,7 +64,7 @@ export function LevelUpPanel({ character, onCancel, onSave }: Props) {
   const hasAbilityScoreImprovement = isAbilityScoreImprovementLevel(classId, level);
   const selectedFeat = getFeatById(draft.featId);
   const selectableFeats = feats.filter((feat) =>
-    !character.featIds?.includes(feat.id) &&
+    !character.featIds?.includes(feat.id) && level >= (feat.minimumLevel ?? 1) &&
     (feat.id !== "war-caster" || canChooseWarCaster(character, draft)) &&
     Object.entries(feat.abilityIncreases ?? {}).every(([id, increase]) => currentAbilityScores[id as AbilityId] + (increase ?? 0) <= 20) &&
     (!feat.abilityChoice || feat.abilityChoice.options.filter((id) => currentAbilityScores[id] + (feat.abilityIncreases?.[id] ?? 0) < 20).length >= feat.abilityChoice.choose));

@@ -1098,3 +1098,24 @@ test("Grim-Hollow-Turmschild wirkt nur ausgerüstet und ab Stärke 15", () => {
   assert.equal(stats().speed, 9);
   assert.equal(stats().armorClass, 10);
 });
+
+test("Fortgeschrittene Waffen nutzen eigene Übung und passende Angriffsattribute", () => {
+  const character = fixture("fighter", 4);
+  const item = {
+    id: "gh-flame-bellows", name: "Flammenbalg", category: "weapon" as const,
+    quantity: 1, equipped: true, weight: 11, notes: "", createdAt: "", updatedAt: "",
+  };
+  const attack = () => getEquippedWeaponAttacks(character, { ...character.inventory!, items: [item] })[0];
+  character.abilityScores = { ...defaultAbilityScores, strength: 16, dexterity: 12 };
+  assert.equal(attack().proficient, false);
+  assert.match(attack().details, /Nachteil auf Angriffe ohne Übung/);
+  assert.equal(attack().damageType, "Feuer");
+  assert.equal(attack().abilityId, "strength");
+  character.pathChoices = { "fighter-fighting-style": "gh-advanced-weapon-proficiency" };
+  assert.equal(attack().attackBonus, 5);
+  assert.ok(attack().properties.includes("Meisterschaft: Streuung 3 m"));
+  item.id = "gh-composite-longbow";
+  assert.equal(attack().damage, "1W8 +4");
+  item.id = "gh-claymore";
+  assert.equal(attack().criticalMinimum, 19);
+});

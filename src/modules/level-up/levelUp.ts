@@ -179,6 +179,7 @@ export function validateLevelUp(character: CharacterArchiveEntry, draft: LevelUp
     if (draft.abilityScoreMode === "feat") {
       const feat = getFeatById(draft.featId);
       if (!feat) errors.push("Wähle ein Talent.");
+      if (feat?.minimumLevel && level < feat.minimumLevel) errors.push(`${feat.name} erfordert Stufe ${feat.minimumLevel}.`);
       if (feat && character.featIds?.includes(feat.id)) errors.push("Dieses Talent ist bereits gewählt.");
       if (feat?.id === "war-caster" && !canChooseWarCaster(character, draft)) errors.push("Kriegszauberer setzt voraus, dass du mindestens einen Zauber wirken kannst.");
       if (feat?.abilityChoice) {

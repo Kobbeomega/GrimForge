@@ -1,3 +1,4 @@
+import { advancedWeaponTraining } from "../feats/feats";
 import { weapons } from "../equipment/equipment";
 import { getWeaponMastery2024 } from "../equipment/weaponMasteries2024";
 import { getMaximumSpellLevel, spells } from "../spells";
@@ -57,13 +58,13 @@ export const characterPathChoices: CharacterPathChoiceDefinition[] = [
   {
     id: "monster-hunter-fighting-style", classId: "monster-hunter", name: "Kampfstil",
     description: "Wähle ein Kampfstiltalent für deinen Monsterjäger.", level: 2, choose: 1,
-    options: [
+    options: [...[
       ["archery", "Bogenschießen"], ["defense", "Verteidigung"], ["dueling", "Duellieren"],
       ["great-weapon-fighting", "Kampf mit großen Waffen"], ["interception", "Abfangen"],
       ["protection", "Schutz"], ["two-weapon-fighting", "Kampf mit zwei Waffen"],
       ["thrown-weapon-fighting", "Kampf mit Wurfwaffen"], ["unarmed-fighting", "Waffenloser Kampf"],
       ["blind-fighting", "Blindkampf"], ["opportunist", "Opportunist"],
-    ].map(([id, name]) => ({ id, name, description: "Kampfstiltalent nach 2024er-Regeln und Kampagnenfreigabe." })),
+    ].map(([id, name]) => ({ id, name, description: "Kampfstiltalent nach 2024er-Regeln und Kampagnenfreigabe." })), advancedWeaponTraining],
   },
   {
     id: "monster-hunter-occult-rituals", classId: "monster-hunter", subclassId: "monster-hunter-occultist-guild", name: "Okkultes Wissen · Rituale",
@@ -73,6 +74,7 @@ export const characterPathChoices: CharacterPathChoiceDefinition[] = [
   {
     id: "fighter-fighting-style", classId: "fighter", name: "Kampfstil", description: "Wähle deinen Kampfstil.", level: 1, choose: 1,
     options: [
+      advancedWeaponTraining,
       { id: "archery", name: "Bogenschießen", description: "+2 auf Angriffswürfe mit Fernkampfwaffen." },
       { id: "defense", name: "Verteidigung", description: "+1 RK, solange du Rüstung trägst." },
       { id: "dueling", name: "Duellieren", description: "+2 Schaden mit einer einhändig geführten Nahkampfwaffe, wenn du keine andere Waffe führst." },
@@ -84,6 +86,7 @@ export const characterPathChoices: CharacterPathChoiceDefinition[] = [
   {
     id: "paladin-fighting-style", classId: "paladin", name: "Kampfstil", description: "Wähle deinen Kampfstil.", level: 2, choose: 1,
     options: [
+      advancedWeaponTraining,
       { id: "defense", name: "Verteidigung", description: "+1 RK, solange du Rüstung trägst." },
       { id: "dueling", name: "Duellieren", description: "+2 Schaden mit einer einhändig geführten Nahkampfwaffe, wenn du keine andere Waffe führst." },
       { id: "great-weapon-fighting", name: "Kampf mit großen Waffen", description: "Bei 1 oder 2 auf einem Schadenswürfel einer zweihändig geführten Nahkampfwaffe darfst du den Würfel neu werfen." },
@@ -93,6 +96,7 @@ export const characterPathChoices: CharacterPathChoiceDefinition[] = [
   {
     id: "ranger-fighting-style", classId: "ranger", name: "Kampfstil", description: "Wähle deinen Kampfstil.", level: 2, choose: 1,
     options: [
+      advancedWeaponTraining,
       { id: "archery", name: "Bogenschießen", description: "+2 auf Angriffswürfe mit Fernkampfwaffen." },
       { id: "defense", name: "Verteidigung", description: "+1 RK, solange du Rüstung trägst." },
       { id: "dueling", name: "Duellieren", description: "+2 Schaden mit einer einhändig geführten Nahkampfwaffe, wenn du keine andere Waffe führst." },
