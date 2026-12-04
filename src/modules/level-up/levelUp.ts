@@ -1,4 +1,5 @@
-import { getClassProgression } from "../../rules/multiclass";
+import { getClassSkillChoice } from "../../compendium/classes/skillChoices";
+import { canMulticlassInto, getClassProgression, getMulticlassEntryProficiencies } from "../../rules/multiclass";
 import { originHitPointsPerLevel } from "../../rules/hitPoints";
 import { getCharacterPathChoices, getClassById, getClassSubclassUnlockLevel, getSubclassUnlockLevel, isCharacterPathChoiceComplete, type CharacterPathChoices } from "../../compendium/classes";
 import { defaultAbilityScores, getAbilityModifier, isAbilityId, type AbilityId, type AbilityScores } from "../../compendium/core";
@@ -159,7 +160,7 @@ export function previewLevelUp(character: CharacterArchiveEntry, draft: LevelUpD
   };
 }
 
-export function validateLevelUp(character: CharacterArchiveEntry, draft: LevelUpDraft, phase: "all" | "choices" | "spells" = "all"): string[] {
+export function validateLevelUp(character: CharacterArchiveEntry, draft: LevelUpDraft, phase: "all" | "choices" | "spells" = "all", enteringClass = false): string[] {
   if (getClassProgression(character).length > 1) {
     return ["Aufstiege für Mehrklassenakten benötigen eine Auswahl der Zielklasse."];
   }
@@ -168,7 +169,7 @@ export function validateLevelUp(character: CharacterArchiveEntry, draft: LevelUp
   const definition = getClassById(classId);
   const level = character.level + 1;
   if (!definition) return ["Dieser Akte fehlt eine gültige Klasse. Ergänze sie zuerst über Bearbeiten."];
-  if (!Number.isInteger(character.level) || character.level < 1 || level > MAX_LEVEL_UP_LEVEL) return [`Der aktuelle Regelumfang unterstützt Aufstiege bis Stufe ${MAX_LEVEL_UP_LEVEL}.`];
+  if (!Number.isInteger(character.level) || character.level < (enteringClass ? 0 : 1) || level > MAX_LEVEL_UP_LEVEL) return [`Der aktuelle Regelumfang unterstützt Aufstiege bis Stufe ${MAX_LEVEL_UP_LEVEL}.`];
   if (draft.fromLevel !== character.level) errors.push("Die Charakterstufe hat sich geändert. Öffne den Aufstieg erneut.");
   if (draft.hitPointMode === "roll" && (!Number.isInteger(draft.hitDieRoll) || draft.hitDieRoll < 1 || draft.hitDieRoll > definition.hitDie)) errors.push(`Trage ein Würfelergebnis von 1 bis ${definition.hitDie} ein.`);
   if (isAbilityScoreImprovementLevel(classId, level)) {
@@ -276,8 +277,8 @@ export function canChooseWarCaster(character: CharacterArchiveEntry, draft: Leve
   }).enabled;
 }
 
-export function applyLevelUp(character: CharacterArchiveEntry, draft: LevelUpDraft): CharacterArchiveEntry {
-  const errors = validateLevelUp(character, draft);
+export function applyLevelUp(character: CharacterArchiveEntry, draft: LevelUpDraft, enteringClass = false): CharacterArchiveEntry {
+  const errors = validateLevelUp(character, draft, "all", enteringClass);
   if (errors.length) throw new Error(errors.join(" "));
   const next = previewLevelUp(character, draft);
   const timestamp = new Date().toISOString();
@@ -297,5 +298,64 @@ export function applyLevelUp(character: CharacterArchiveEntry, draft: LevelUpDra
       subclassId: next.subclassId, pathChoices: structuredClone(next.pathChoices ?? {}),
       spellIds: next.spellcasting?.spellIds.map((selection) => selection.spellId) ?? [],
     }],
+  };
+}
+
+export const multiclassInstruments = ["Dudelsack", "Flöte", "Hackbrett", "Horn", "Laute", "Leier", "Panflöte", "Schalmei", "Trommel", "Viola"];
+
+export function projectClassLevel(character: CharacterArchiveEntry, classId: string): CharacterArchiveEntry {
+  const progression = getClassProgression(character);
+  const entry = progression.find((item) => item.classId === classId);
+  return {
+    ...character,
+    classProgression: undefined,
+    classId,
+    className: getClassById(classId)?.name ?? classId,
+    level: entry?.level ?? 0,
+    subclassId: entry?.subclassId,
+    spellcasting: {
+      spellIds: entry?.spellIds ?? (progression.length === 1 && entry ? character.spellcasting?.spellIds ?? [] : []),
+      slots: character.spellcasting?.slots ?? { spentSlots: {}, spentPactSlots: 0 },
+    },
+  };
+}
+
+export function applyClassLevelUp(character: CharacterArchiveEntry, classId: string, draft: LevelUpDraft, skill?: import("../../compendium/skills").SkillId, instrument?: string): CharacterArchiveEntry {
+  if (character.level >= MAX_LEVEL_UP_LEVEL) throw new Error("Die maximale Charakterstufe ist erreicht.");
+  const progression = getClassProgression(character);
+  if (progression.length === 1 && progression[0].classId === classId) return applyLevelUp(character, draft);
+  const projected = projectClassLevel(character, classId);
+  const entering = projected.level === 0;
+  if (entering && !canMulticlassInto(progression, classId, character.abilityScores ?? defaultAbilityScores)) {
+    throw new Error("Die Attributsvoraussetzungen für den Klassenwechsel sind nicht erfüllt.");
+  }
+  const proficiencies: { tools?: string[]; skillChoices?: number; instrumentChoices?: number } | undefined = entering ? getMulticlassEntryProficiencies(classId) : undefined;
+  if (proficiencies?.skillChoices && (!skill || !getClassSkillChoice(classId)?.options.includes(skill) || character.skillProficiencies?.includes(skill))) {
+    throw new Error("Wähle eine noch ungeübte Fertigkeit der neuen Klasse.");
+  }
+  if (proficiencies?.instrumentChoices && (!instrument || !multiclassInstruments.includes(instrument))) throw new Error("Wähle ein Musikinstrument.");
+  const next = applyLevelUp(projected, draft, entering);
+  const updated = { classId, level: next.level, subclassId: next.subclassId, spellIds: next.spellcasting?.spellIds };
+  const existing = progression.map((item) => item.classId === classId ? updated : {
+    ...item, spellIds: projectClassLevel(character, item.classId).spellcasting?.spellIds,
+  });
+  const classProgression = entering ? [...existing, updated] : existing;
+  const [primary] = classProgression;
+  const spellIds = [...new Map(classProgression.flatMap((item) => item.spellIds ?? []).map((item) => [item.spellId, item])).values()];
+  const constitutionChange = (getAbilityModifier(next.abilityScores?.constitution ?? 10) - getAbilityModifier(character.abilityScores?.constitution ?? 10)) * (character.level - projected.level);
+  const history = next.levelUpHistory?.at(-1);
+  return {
+    ...next,
+    classId: character.classId,
+    className: classProgression.map((entry) => `${getClassById(entry.classId)?.name ?? entry.classId} ${entry.level}`).join(" / "),
+    subclassId: primary.subclassId,
+    subclass: getClassById(primary.classId)?.subclasses.find(({ id }) => id === primary.subclassId)?.name,
+    level: character.level + 1,
+    classProgression,
+    skillProficiencies: [...new Set([...(next.skillProficiencies ?? []), ...(proficiencies?.skillChoices && skill ? [skill] : [])])],
+    toolProficiencies: [...new Set([...(next.toolProficiencies ?? []), ...(proficiencies?.tools ?? []), ...(proficiencies?.instrumentChoices && instrument ? [instrument] : [])])],
+    spellcasting: { slots: projected.spellcasting!.slots, spellIds },
+    vitals: next.vitals ? { ...next.vitals, maximumHitPoints: next.vitals.maximumHitPoints + constitutionChange } : undefined,
+    levelUpHistory: history ? [...(character.levelUpHistory ?? []), { ...history, fromLevel: character.level, toLevel: character.level + 1, hitPointGain: history.hitPointGain + constitutionChange }] : character.levelUpHistory,
   };
 }

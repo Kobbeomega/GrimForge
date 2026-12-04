@@ -44,8 +44,19 @@ export function mergeEditedCharacter(
 
   const previousTransformation=resolveCharacterTransformation(original);
   const preserveUnknownTransformation=Boolean(previousTransformation.name && !previousTransformation.definition && !preview.transformationId);
+  const isMulticlass = (original.classProgression?.length ?? 0) > 1;
+  const keptClass = isMulticlass ? {
+    classId: original.classId,
+    className: original.className,
+    subclassId: original.subclassId,
+    subclass: original.subclass,
+    pathChoices: original.pathChoices,
+  } : {};
   return {
     ...preview,
+    ...keptClass,
+    classProgression: original.classProgression,
+    spentHitDiceByDie: original.spentHitDiceByDie,
     conditionIds: original.conditionIds?.slice(),
     exhaustionLevel: original.exhaustionLevel,
     deathSaves: original.deathSaves && { ...original.deathSaves },
@@ -59,7 +70,7 @@ export function mergeEditedCharacter(
     levelUpHistory: original.levelUpHistory,
     featIds: original.featIds,
     featChoices: original.featChoices,
-    spellcasting: preview.spellcasting ? {
+    spellcasting: isMulticlass ? original.spellcasting : preview.spellcasting ? {
       ...preview.spellcasting,
       slots: structuredClone(original.spellcasting?.slots ?? { spentSlots: {}, spentPactSlots: 0 }),
     } : original.spellcasting,

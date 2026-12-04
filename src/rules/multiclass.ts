@@ -1,3 +1,4 @@
+import type { CharacterSpellcasting } from "../compendium/spells";
 import { getClassById, getSubclassSpellcastingProfile, getThirdCasterSlots } from "../compendium/classes";
 import type { AbilityId, AbilityScores } from "../compendium/core";
 import { getClassSpellcasting, getPactSpellSlotsForClassLevel, getSpellSlotsForClassLevel } from "../compendium/spells";
@@ -6,6 +7,7 @@ export interface ClassProgression {
   classId: string;
   subclassId?: string;
   level: number;
+  spellIds?: CharacterSpellcasting["spellIds"];
 }
 
 export function getClassProgression(character: {
@@ -43,7 +45,15 @@ export function canMulticlassInto(progression: readonly ClassProgression[], clas
     .every((id) => meetsMulticlassRequirements(id, scores));
 }
 
-const entryProficiencies = {
+interface EntryProficiencies {
+  armor?: string[];
+  weapons?: string[];
+  tools?: string[];
+  skillChoices?: number;
+  instrumentChoices?: number;
+}
+
+const entryProficiencies: Record<string, EntryProficiencies> = {
   barbarian: { armor: ["Schilde"], weapons: ["Einfache Waffen", "Kriegswaffen"] },
   bard: { armor: ["Leichte Rüstung"], skillChoices: 1, instrumentChoices: 1 },
   cleric: { armor: ["Leichte Rüstung", "Mittlere Rüstung", "Schilde"] },
@@ -57,12 +67,14 @@ const entryProficiencies = {
   warlock: { armor: ["Leichte Rüstung"], weapons: ["Einfache Waffen"] },
   wizard: {},
   "monster-hunter": { armor: ["Leichte Rüstung", "Mittlere Rüstung", "Schilde"], weapons: ["Kriegswaffen"] },
-} satisfies Record<string, {
-  armor?: string[]; weapons?: string[]; tools?: string[]; skillChoices?: number; instrumentChoices?: number;
-}>;
+};
 
-export function getMulticlassEntryProficiencies(classId: string) {
-  return entryProficiencies[classId as keyof typeof entryProficiencies];
+export function getMulticlassEntryProficiencies(classId: string): EntryProficiencies | undefined {
+  return entryProficiencies[classId];
+}
+
+export function formatMulticlassRequirement(classId: string, label: (id: AbilityId) => string): string {
+  return (requirements[classId] ?? []).map((group) => group.map((id) => label(id)).join(" oder ") + " 13").join(" und ");
 }
 
 export function getMulticlassHitDice(progression: readonly ClassProgression[]): Partial<Record<number, number>> {

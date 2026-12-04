@@ -1,3 +1,4 @@
+import { getClassProgression, getMulticlassEntryProficiencies } from "../../../rules/multiclass";
 import { standardWeaponSpecialRules } from "../../../compendium/equipment/equipment";
 import { bucklerAttack } from "../../../compendium/equipment/grimHollowEquipment";
 import { advancedWeaponTraining } from "../../../compendium/feats/feats";
@@ -155,7 +156,11 @@ function createWeaponAttackSummary(
   inventoryItem: CharacterInventory["items"][number],
   printReference = false,
 ): WeaponAttackSummary {
-  const weapon = !inventoryItem.homebrew && character.classId === "monster-hunter" ? get2024WeaponDamage(catalogWeapon) : catalogWeapon;
+  const progression = getClassProgression(character);
+  const hunterLevel = progression.find(({ classId }) => classId === "monster-hunter")?.level ?? 0;
+  const monkLevel = progression.find(({ classId }) => classId === "monk")?.level ?? 0;
+  const championLevel = progression.find(({ classId, subclassId }) => classId === "fighter" && subclassId === "champion")?.level ?? 0;
+  const weapon = !inventoryItem.homebrew && hunterLevel > 0 ? get2024WeaponDamage(catalogWeapon) : catalogWeapon;
   const proficient =
     isProficientWithWeapon(
       character,
@@ -164,7 +169,7 @@ function createWeaponAttackSummary(
 
   const isRanged = weapon.properties.includes("ammunition") || ["dart","netz"].includes(weapon.id);
   const unarmored = !inventory.items.some(i => i.equipped && i.quantity > 0 && (i.category === "armor" || i.id === "shield"));
-  const martialArts = character.classId === "monk" && unarmored && !isRanged &&
+  const martialArts = monkLevel > 0 && unarmored && !isRanged &&
     (weapon.weaponCategory === "simple" || weapon.id === "shortsword") && !weapon.properties.some(p => p === "heavy" || p === "two-handed");
   const attackWeapon = martialArts ? { ...weapon, properties: [...weapon.properties, "finesse" as const] } : weapon;
   const calculation =
@@ -188,7 +193,7 @@ function createWeaponAttackSummary(
   const attackStyleBonus = fightingStyle === "archery" && isRanged ? 2 : 0;
   const qualifiesForDueling = fightingStyle === "dueling" && isOneHandedMelee;
   const damageStyleBonus = qualifiesForDueling && !otherEquippedWeapon && !printReference ? 2 : 0;
-  const expertStrike = character.classId === "monster-hunter" && character.level >= 5
+  const expertStrike = hunterLevel >= 5
     ? Math.max(0, getAbilityModifier(character.abilityScores?.intelligence ?? 10)) : 0;
 
   const damageType =
@@ -208,14 +213,14 @@ function createWeaponAttackSummary(
         weaponPropertyLabels[property],
     );
   const masteries = character.pathChoices?.["monster-hunter-weapon-mastery"];
-  const mastery = weapon.advanced && proficient ? weapon.advancedMastery : character.classId === "monster-hunter" && Array.isArray(masteries) && masteries.includes(catalogWeapon.id)
+  const mastery = weapon.advanced && proficient ? weapon.advancedMastery : hunterLevel > 0 && Array.isArray(masteries) && masteries.includes(catalogWeapon.id)
     ? getWeaponMastery2024(weapon.id) : undefined;
   if (mastery) properties.push(`Meisterschaft: ${mastery}`);
   const strongDraw = mastery === "Starker Zug";
   const strength = character.abilityScores?.strength ?? defaultAbilityScores.strength;
   const strongDrawBonus = strongDraw ? getAbilityModifier(strength) : 0;
-  const baseCriticalMinimum = character.classId === "fighter" && character.subclassId === "champion" && character.level >= 3
-    ? character.level >= 15 ? 18 : 19
+  const baseCriticalMinimum = championLevel >= 3
+    ? championLevel >= 15 ? 18 : 19
     : 20;
   const versatileDamage = weapon.versatile
     ? formatDamage(weapon.versatile.dice, weapon.versatile.die, calculation.abilityModifier + expertStrike + homebrewWeaponBonus(inventoryItem,"damageBonus")) : undefined;
@@ -260,7 +265,7 @@ function createWeaponAttackSummary(
     attackBonusLabel:
       formatSigned(calculation.attackBonus + attackStyleBonus + expertStrike + homebrewWeaponBonus(inventoryItem,"attackBonus")),
     criticalMinimum: baseCriticalMinimum - (mastery === "Brutal" ? 1 : 0),
-    damage: formatDamage(weapon.damage.dice, martialArts ? Math.max(weapon.damage.die, character.level >= 5 ? 6 : 4) : weapon.damage.die, calculation.abilityModifier + strongDrawBonus + damageStyleBonus + expertStrike + homebrewWeaponBonus(inventoryItem,"damageBonus")),
+    damage: formatDamage(weapon.damage.dice, martialArts ? Math.max(weapon.damage.die, monkLevel >= 17 ? 10 : monkLevel >= 11 ? 8 : monkLevel >= 5 ? 6 : 4) : weapon.damage.die, calculation.abilityModifier + strongDrawBonus + damageStyleBonus + expertStrike + homebrewWeaponBonus(inventoryItem,"damageBonus")),
     versatileDamage,
     damageType: weapon.damage.dice ? damageType : "",
     range,
@@ -288,11 +293,13 @@ function isProficientWithWeapon(
   }
 
   if (character.ancestryId === "dwarf" && ["battleaxe","handaxe","leichter-hammer","warhammer"].includes(weapon.id)) return true;
-  const subclassProficiencies = getSubclassProficiencyPackage(character.classId ?? "", character.subclassId, character.level);
-  const proficiencies = [
-    ...classDefinition.weaponProficiencies,
-    ...(subclassProficiencies?.weapons ?? []),
-  ];
+  const proficiencies = getClassProgression(character).flatMap(({ classId, subclassId, level }, index) => {
+    const entry: { weapons?: string[] } | undefined = getMulticlassEntryProficiencies(classId);
+    return [
+      ...(index === 0 ? classDefinition.weaponProficiencies : entry?.weapons ?? []),
+      ...(getSubclassProficiencyPackage(classId, subclassId, level)?.weapons ?? []),
+    ];
+  });
 
   if (
     weapon.weaponCategory === "simple" &&

@@ -236,6 +236,7 @@ export interface CharacterArchiveEntry {
   spentClassResources?: Record<string, number>;
 
   /** Bereits verbrauchte Trefferwürfel. Gesamtzahl entspricht der Charakterstufe. */
+  spentHitDiceByDie?: Partial<Record<number, number>>;
   spentHitDice?: number;
 
   /** D&D-5e-Inspiration: maximal ein Inspirationspunkt gleichzeitig. */

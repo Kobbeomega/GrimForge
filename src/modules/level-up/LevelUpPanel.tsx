@@ -1,3 +1,8 @@
+import { canMulticlassInto, formatMulticlassRequirement, getClassProgression, getMulticlassEntryProficiencies } from "../../rules/multiclass";
+import { classes } from "../../compendium/classes";
+import { getClassSkillChoice } from "../../compendium/classes/skillChoices";
+import { skillsById, type SkillId } from "../../compendium/skills";
+import { applyClassLevelUp, multiclassInstruments, projectClassLevel, type LevelUpDraft } from "./levelUp";
 import { useRef, useState } from "react";
 import { getCharacterClassFeatures, getCharacterPathChoices, getClassById, getClassSubclassUnlockLevel, getSubclassUnlockLevel, isCharacterPathChoiceComplete } from "../../compendium/classes";
 import { abilityIds, abilityLabels, defaultAbilityScores, getAbilityModifier, getProficiencyBonus, type AbilityId } from "../../compendium/core";
@@ -10,7 +15,7 @@ import { LevelUpReview } from "./LevelUpReview";
 import { LevelUpSpellPreview, type LevelUpSpellContext } from "./LevelUpSpellPreview";
 import { mapArchiveEntryToDraft } from "../creator/mappers/mapArchiveEntryToDraft";
 import { getSpellSelectionRules } from "../creator/utils/getSpellSelectionRules";
-import { applyLevelUp, canChooseWarCaster, choiceValues, createLevelUpDraft, invocationRequiresEldritchBlast, isAbilityScoreImprovementLevel, needsEldritchBlast, previewLevelUp, validateLevelUp } from "./levelUp";
+import { canChooseWarCaster, choiceValues, createLevelUpDraft, invocationRequiresEldritchBlast, isAbilityScoreImprovementLevel, needsEldritchBlast, previewLevelUp, validateLevelUp } from "./levelUp";
 import { getCharacterVitals } from "../archives/utils/getCharacterVitals";
 import "./level-up.css";
 
@@ -21,6 +26,48 @@ interface Props {
 }
 
 export function LevelUpPanel({ character, onCancel, onSave }: Props) {
+  const progression = getClassProgression(character);
+  const [selected, select] = useState(character.classId ?? "");
+  const [skill, setSkill] = useState<SkillId | "">("");
+  const [instrument, setInstrument] = useState("");
+  const existing = progression.some(({ classId }) => classId === selected);
+  const proficiencies: { skillChoices?: number; instrumentChoices?: number } | undefined = existing ? undefined : getMulticlassEntryProficiencies(selected);
+  const scores = character.abilityScores ?? defaultAbilityScores;
+  const projected = projectClassLevel(character, selected);
+  return <>
+    <fieldset className="level-up__card">
+      <legend>Klasse für den Aufstieg</legend>
+      <label>Klasse<select value={selected} onChange={(event) => {
+        select(event.target.value);
+        setSkill("");
+        setInstrument("");
+      }}>
+        {classes.map(({ id, name }) => {
+          const prior = progression.find(({ classId }) => classId === id);
+          const qualified = prior || canMulticlassInto(progression, id, scores);
+          return <option key={id} value={id} disabled={!qualified}>{name}{prior ? ` · Stufe ${prior.level} → ${prior.level + 1}` : qualified ? " · neu" : ` · benötigt ${formatMulticlassRequirement(id, (ability) => abilityLabels[ability])}`}</option>;
+        })}
+      </select></label>
+      {proficiencies?.skillChoices && <label>Zusätzliche Fertigkeitsübung<select value={skill} onChange={(event) => setSkill(event.target.value as SkillId)}>
+        <option value="">Bitte wählen</option>
+        {getClassSkillChoice(selected)?.options.filter((id) => !character.skillProficiencies?.includes(id)).map((id) => <option key={id} value={id}>{skillsById[id].name}</option>)}
+      </select></label>}
+      {proficiencies?.instrumentChoices && <label>Instrumentenübung<select value={instrument} onChange={(event) => setInstrument(event.target.value)}>
+        <option value="">Bitte wählen</option>
+        {multiclassInstruments.map((name) => <option key={name}>{name}</option>)}
+      </select></label>}
+    </fieldset>
+    <ClassLevelUpPanel key={selected} character={projected} onCancel={onCancel} onSave={onSave}
+      characterLevel={character.level} enteringClass={!existing}
+      saveDraft={(draft) => applyClassLevelUp(character, selected, draft, skill || undefined, instrument || undefined)} />
+  </>;
+}
+
+function ClassLevelUpPanel({ character, onCancel, onSave, enteringClass, characterLevel, saveDraft }: Props & {
+  enteringClass: boolean;
+  characterLevel: number;
+  saveDraft: (draft: LevelUpDraft) => CharacterArchiveEntry;
+}) {
   const [draft, setDraft] = useState(() => createLevelUpDraft(character));
   const [step, setStep] = useState<"choices" | "spells" | "review">("choices");
   const [saveError, setSaveError] = useState("");
@@ -29,7 +76,7 @@ export function LevelUpPanel({ character, onCancel, onSave }: Props) {
   const definition = getClassById(classId);
   const level = character.level + 1;
   const preview = previewLevelUp(character, draft);
-  const errors = validateLevelUp(character, draft, step === "review" ? "all" : step);
+  const errors = validateLevelUp(character, draft, step === "review" ? "all" : step, enteringClass);
   const choices = getCharacterPathChoices(classId, draft.subclassId, level, draft.pathChoices);
   const unlock = getClassSubclassUnlockLevel(classId);
   const hasLegacySubclass = definition?.subclasses.some((entry) => entry.id === character.subclassId && entry.legacy);
@@ -39,10 +86,10 @@ export function LevelUpPanel({ character, onCancel, onSave }: Props) {
   const newMaximum = preview.vitals?.maximumHitPoints ?? oldMaximum;
   const spellRules = getSpellSelectionRules({ classId, subclassId: draft.subclassId, level, abilityScores: targetScores, pathChoices: draft.pathChoices });
   const castingModifier = spellRules.abilityId ? getAbilityModifier(targetScores[spellRules.abilityId]) : undefined;
-  const spellContext: LevelUpSpellContext = { invocations: draft.pathChoices["warlock-invocations"], characterLevel: level, lifeDomainHealing: classId === "cleric" && draft.subclassId === "life-domain" };
+  const spellContext: LevelUpSpellContext = { invocations: draft.pathChoices["warlock-invocations"], characterLevel: characterLevel + 1, lifeDomainHealing: classId === "cleric" && draft.subclassId === "life-domain" };
   if (castingModifier !== undefined) {
     spellContext.spellcastingAbilityModifier = castingModifier;
-    spellContext.spellAttackBonus = castingModifier + getProficiencyBonus(level);
+    spellContext.spellAttackBonus = castingModifier + getProficiencyBonus(characterLevel + 1);
     spellContext.spellSaveDifficultyClass = 8 + spellContext.spellAttackBonus;
   }
   const invalidOldSpells = spellRules.restrictedSchools
@@ -91,7 +138,7 @@ export function LevelUpPanel({ character, onCancel, onSave }: Props) {
   }
 
   function save() {
-    try { onSave(applyLevelUp(character, draft)); }
+    try { onSave(saveDraft(draft)); }
     catch (error) { setSaveError(error instanceof Error ? error.message : "Der Aufstieg konnte nicht gespeichert werden."); }
   }
 
@@ -246,7 +293,7 @@ export function LevelUpPanel({ character, onCancel, onSave }: Props) {
             <div><dt>Stufe</dt><dd>{character.level} → {level}</dd></div>
             <div><dt>Maximale TP</dt><dd>{character.vitals?.maximumHitPoints ?? 10} → {Number.isFinite(preview.vitals?.maximumHitPoints) ? preview.vitals?.maximumHitPoints : "—"}</dd></div>
             <div><dt>Trefferwürfel</dt><dd>{character.level} → {level} W{definition?.hitDie}</dd></div>
-            <div><dt>Übungsbonus</dt><dd>+{getProficiencyBonus(character.level)} → +{getProficiencyBonus(level)}</dd></div>
+            <div><dt>Übungsbonus</dt><dd>+{getProficiencyBonus(character.level)} → +{getProficiencyBonus(characterLevel + 1)}</dd></div>
             <div><dt>Unterklasse</dt><dd>{preview.subclass ?? "Noch keine"}</dd></div>
             {hasAbilityScoreImprovement && <div><dt>Stufe-{level}-Wahl</dt><dd>{draft.abilityScoreMode === "feat" ? selectedFeat?.name ?? "Talent offen" : "Attribute"}</dd></div>}
           </dl>

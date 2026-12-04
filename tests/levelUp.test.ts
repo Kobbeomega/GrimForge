@@ -1439,3 +1439,35 @@ test("Migration behält Grim-Hollow-Hintergrundsboni", () => {
   const record = mapDraftToArchiveEntry(draft);
   assert.deepEqual(migrateCharacterArchiveEntry(record).character.abilityScores, record.abilityScores);
 });
+
+import { applyClassLevelUp, projectClassLevel } from "../src/modules/level-up/levelUp";
+
+test("Aufstieg in eine zweite Klasse prüft Voraussetzungen und speichert getrennte Stufen", () => {
+  const character = fixture("fighter", 2);
+  character.abilityScores = { ...defaultAbilityScores, strength: 13 };
+  character.baseAbilityScores = character.abilityScores;
+  const draft = createLevelUpDraft(projectClassLevel(character, "barbarian"));
+  const next = applyClassLevelUp(character, "barbarian", draft);
+  assert.equal(next.level, 3);
+  assert.deepEqual(next.classProgression?.map(({ classId, level }) => [classId, level]), [["fighter", 2], ["barbarian", 1]]);
+  assert.equal(next.vitals!.maximumHitPoints - character.vitals!.maximumHitPoints, 7);
+  assert.throws(() => applyClassLevelUp({ ...character, abilityScores: defaultAbilityScores }, "barbarian", draft), /Attributsvoraussetzungen/);
+});
+
+test("Mehrklassenaufstieg kann eine bestehende Klasse steigern und bewahrt die andere", () => {
+  const character = fixture("fighter", 2);
+  character.classProgression = [{ classId: "fighter", level: 1 }, { classId: "barbarian", level: 1 }];
+  character.pathChoices = { "fighter-fighting-style": "defense" };
+  const draft = createLevelUpDraft(projectClassLevel(character, "fighter"));
+  const next = applyClassLevelUp(character, "fighter", draft);
+  assert.deepEqual(next.classProgression?.map(({ level }) => level), [2, 1]);
+  assert.equal(next.levelUpHistory?.at(-1)?.toLevel, 3);
+});
+
+test("Magier und Hexenmeister führen getrennte Zauberplatzvorräte", () => {
+  const character = fixture("wizard", 5);
+  character.classProgression = [{ classId: "wizard", level: 3 }, { classId: "warlock", level: 2 }];
+  const magic = getSpellcastingStats(character);
+  assert.deepEqual(magic.spellSlots, { 1: 4, 2: 2 });
+  assert.equal(magic.pactSlots?.slots, 2);
+});
