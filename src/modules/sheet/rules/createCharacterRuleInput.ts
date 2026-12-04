@@ -1,3 +1,4 @@
+import { getClassProgression } from "../../../rules/multiclass";
 import {
   defaultAbilityScores,
 } from "../../../compendium/core";
@@ -40,6 +41,8 @@ export function createCharacterRuleInput(
       };
     }
   }
+  const progression = getClassProgression(character);
+  const defenseClass = progression.find(({ classId }) => classId === "barbarian" || classId === "monk");
   return {
     classId:
       character.classId ?? "",
@@ -71,15 +74,16 @@ export function createCharacterRuleInput(
       character
         .ancestryUsesReducedSpeed ??
       false,
-    classMovementBonus: getClassMovementBonus(character.classId ?? "", character.level, armor),
+    classMovementBonus: progression.reduce((sum, entry) => sum + getClassMovementBonus(entry.classId, entry.level, armor), 0),
     equipmentMovementPenalty,
     hitPointFlatBonus: hulkingCurseHitPointBonus(character),
     hitPointBonusPerLevel: ancestryHitPointsPerLevel(character) + originHitPointsPerLevel(character),
     armorClass: {
       armor: armorRules,
       shieldBonus,
-      flatBonus: armorRules && character.pathChoices?.[`${character.classId}-fighting-style`] === "defense" ? 1 : 0,
-      useUnarmoredClassDefense: !armorRules && (character.classId === "barbarian" || (character.classId === "monk" && !shieldBonus)),
+      flatBonus: armorRules && progression.some(({ classId }) => character.pathChoices?.[`${classId}-fighting-style`] === "defense") ? 1 : 0,
+      unarmoredDefenseClassId: defenseClass?.classId,
+      useUnarmoredClassDefense: !armorRules && (defenseClass?.classId === "barbarian" || (defenseClass?.classId === "monk" && !shieldBonus)),
     },
     spentClassResources:
       character

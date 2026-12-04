@@ -1,3 +1,5 @@
+import { getClassProgression, getMulticlassHitDice } from "../../rules/multiclass";
+import { getSpellcastingStats } from "../sheet/utils/getSpellcastingStats";
 import { abilityIds, abilityLabels, defaultAbilityScores, getAbilityModifier, formatAbilityModifier } from "../../compendium/core";
 import { getClassById, getSubclassById, getGrantedSubclassSpellIds } from "../../compendium/classes";
 import { getAncestryTraitById } from "../../compendium/ancestries";
@@ -33,6 +35,11 @@ export function makeGrimHollowPlayPdf(c:CharacterArchiveEntry): Uint8Array {
   const rules=calculateCharacterRules(createCharacterRuleInput(c));
   const scores={...defaultAbilityScores,...c.abilityScores};
   const cls=c.classId ? getClassById(c.classId) : undefined;
+  const progression = getClassProgression(c);
+  const hitDice = Object.entries(getMulticlassHitDice(progression)).map(([die, total = 0]) => {
+    const spent = c.spentHitDiceByDie?.[Number(die)] ?? (c.spentHitDiceByDie === undefined && Number(die) === cls?.hitDie ? c.spentHitDice ?? 0 : 0);
+    return `W${die} ${Math.max(0, total - spent)}/${total}`;
+  }).join(" · ");
   const pdf=new PlayPdf(c.name);
   pdf.title(c.name || "Unbenannter Charakter");
   const subclass=getSubclassById(c.classId??"",c.subclassId??"");
@@ -48,7 +55,7 @@ export function makeGrimHollowPlayPdf(c:CharacterArchiveEntry): Uint8Array {
   ]);
   pdf.heading("Reserven & Zustand");
   pdf.metrics([
-    ["Trefferwürfel",Math.max(0,c.level-(c.spentHitDice??0))+" / "+c.level,cls?"W"+cls.hitDie+" je Würfel":"verfügbar / gesamt"],
+    ["Trefferwürfel",Math.max(0,c.level-(c.spentHitDice??0))+" / "+c.level,hitDice || "verfügbar / gesamt"],
     ["Inspiration",c.inspiration?"Ja":"Nein","am Tisch nutzbar"],
     ["Erschöpfung",c.exhaustionLevel ? String(c.exhaustionLevel)+" / 6" : c.conditionIds?.includes("exhaustion") ? "Klärung" : "0 / 6","aktuelle Stufe"],
   ]);
@@ -106,16 +113,21 @@ export function makeGrimHollowPlayPdf(c:CharacterArchiveEntry): Uint8Array {
     const totals=Object.entries(magic.spellSlots).filter(([,n])=>n>0);
     for(const [grade,n] of totals) pdf.row("Grad "+grade+" · "+Math.max(0,n-(slots?.spentSlots[Number(grade) as 1]??0))+"/"+n+" Plätze frei");
     if(magic.pactSlots)pdf.row("Paktplätze · Grad "+magic.pactSlots.slotLevel+" · "+Math.max(0,magic.pactSlots.slots-(slots?.spentPactSlots??0))+"/"+magic.pactSlots.slots+" frei");
-    const granted=getGrantedSubclassSpellIds({classId:c.classId??"",subclassId:c.subclassId,level:c.level,pathChoices:c.pathChoices});
-    const selected=new Map((c.spellcasting?.spellIds??[]).map(s=>[s.spellId,s.prepared]));
-    granted.forEach(id=>selected.set(id,true));
-    const entries=[...selected].map(([id,prepared])=>({id,prepared,spell:getSpellById(id)})).sort((a,b)=>(a.spell?.level??99)-(b.spell?.level??99)||(a.spell?.name??a.id).localeCompare(b.spell?.name??b.id,"de"));
+    const entries = progression.flatMap((entry) => {
+      const granted = getGrantedSubclassSpellIds({ ...entry, pathChoices: c.pathChoices });
+      const choices = progression.length > 1 ? entry.spellIds ?? [] : c.spellcasting?.spellIds ?? [];
+      const selected = new Map(choices.map((spell) => [spell.spellId, spell.prepared]));
+      granted.forEach((id) => selected.set(id, true));
+      const local = progression.length > 1 ? getSpellcastingStats({ ...c, ...entry, classProgression: undefined }) : magic;
+      return [...selected].map(([id, prepared]) => ({ id, prepared, spell: getSpellById(id), granted, entry, local }));
+    }).sort((a,b)=>(a.spell?.level??99)-(b.spell?.level??99)||(a.spell?.name??a.id).localeCompare(b.spell?.name??b.id,"de"));
     let last=-1;
-    for(const {id,prepared,spell:s} of entries){
+    for(const {id,prepared,spell:s,granted,entry,local} of entries){
       if(!s){pdf.row(id,"Kein Katalogtext vorhanden.");continue;}
       if(last!==s.level){last=s.level;pdf.heading(last?"Grad "+last:"Zaubertricks");}
-      const v=getSpellDisplayValues({spell:s,characterLevel:c.level,spellcastingAbilityModifier:magic.abilityModifier,spellSaveDifficultyClass:magic.spellSaveDifficultyClass,spellAttackBonus:magic.spellAttackBonus,lifeDomainHealing:c.subclassId==="life-domain",invocations:c.pathChoices?.["warlock-invocations"]});
-      pdf.row(s.name+(granted.includes(id)?" · automatisch":s.level && prepared?" · vorbereitet":""),[
+      const attack = local.abilityModifier === undefined ? undefined : local.abilityModifier + stats.proficiencyBonus;
+      const v=getSpellDisplayValues({spell:s,characterLevel:c.level,spellcastingAbilityModifier:local.abilityModifier,spellSaveDifficultyClass:attack === undefined ? undefined : attack + 8,spellAttackBonus:attack,lifeDomainHealing:entry.subclassId==="life-domain",invocations:c.pathChoices?.["warlock-invocations"]});
+      pdf.row(s.name+(progression.length > 1 ? " · " + (getClassById(entry.classId)?.name ?? entry.classId) : "")+(granted.includes(id)?" · automatisch":s.level && prepared?" · vorbereitet":""),[
         join([s.castingTime,s.range,s.duration,s.concentration&&!/concentr|konzentr/i.test(s.duration)&&"Konzentration",s.ritual&&"Ritual",s.components.verbal&&"V",s.components.somatic&&"G",s.components.material&&("M"+(s.components.materialDescription?": "+s.components.materialDescription:""))]),
         join([v.damage&&((v.attackCount??1)>1?v.attackCount+"× je ":"")+v.damage.dice+" "+v.damage.type+(v.damage.note?" ("+v.damage.note+")":""),v.healing&&"Heilung "+v.healing.formatted,v.savingThrow&&v.savingThrow.abilityLabel+"-RW",v.usesSpellAttack&&"Zauberangriff "+(v.spellAttackLabel??"")]),
         s.description,s.higherLevels&&"Höhere Grade / Stufen: "+s.higherLevels

@@ -1471,3 +1471,13 @@ test("Magier und Hexenmeister führen getrennte Zauberplatzvorräte", () => {
   assert.deepEqual(magic.spellSlots, { 1: 4, 2: 2 });
   assert.equal(magic.pactSlots?.slots, 2);
 });
+
+test("Mehrklassen-Passiva rechnen Bewegung und Ungerüstete Verteidigung nach Klassenstufen", () => {
+  const character = fixture("fighter", 7);
+  character.abilityScores = { ...defaultAbilityScores, dexterity: 14, constitution: 16, wisdom: 18 };
+  character.classProgression = [{ classId: "fighter", level: 2 }, { classId: "barbarian", level: 1 }, { classId: "monk", level: 4 }];
+  const rules = calculateCharacterRules(createCharacterRuleInput(character));
+  assert.equal(rules.armorClass.armorClass, 15);
+  assert.equal(rules.speed, getCharacterVitals(character).speed + 3);
+  assert.equal(rules.proficiencyBonus, 3);
+});
