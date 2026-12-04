@@ -947,7 +947,12 @@
   .compendium-category-card[data-category="weapons"] { --category-art: url("/artwork/categories/weapons-stilllife.webp"); }
   .compendium-category-card[data-category="spells"] { --category-art: url("/artwork/categories/spells-stilllife.webp"); }
 
-  .app-layout .compendium-category-card:is([data-category="ancestries"], [data-category="weapons"], [data-category="spells"]) {
+  .compendium-category-card[data-category="classes"] { --category-art: url("/artwork/classes/fighter.svg"); }
+  .compendium-category-card[data-category="transformations"] { --category-art: url("/artwork/transformations/vampire.svg"); }
+  .compendium-category-card[data-category="armor"] { --category-art: url("/artwork/categories/weapons-stilllife.webp"); }
+  .compendium-category-card[data-category="gear"] { --category-art: url("/artwork/backgrounds/travel.webp"); }
+
+  .app-layout .compendium-category-card[data-category] {
     background-image:
       linear-gradient(90deg, #1a1117 8%, #1a1117ed 39%, #1a111744 100%),
       var(--category-art);

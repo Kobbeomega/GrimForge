@@ -3,7 +3,8 @@ export type ArtworkCategory =
   | "class"
   | "transformation"
   | "equipment"
-  | "spell";
+  | "spell"
+  | "background";
 
 export interface ArtworkDefinition {
   category: ArtworkCategory;
@@ -65,6 +66,7 @@ const categoryDefaults: Record<ArtworkCategory, Pick<ArtworkDefinition, "symbol"
   class: { symbol: "⚔", tone: "gold" },
   transformation: { symbol: "☾", tone: "crimson" },
   equipment: { symbol: "◆", tone: "ashen" },
+  background: { symbol: "◇", tone: "crimson" },
   spell: { symbol: "✧", tone: "azure" },
 };
 
@@ -80,6 +82,7 @@ const artworkFolders: Record<ArtworkCategory, string> = {
   transformation: "transformations",
   equipment: "equipment",
   spell: "spells",
+  background: "backgrounds",
 };
 
 function resolveArtworkImage(
@@ -96,6 +99,16 @@ function resolveArtworkImage(
   if (hasDedicatedArtwork) {
     return `/artwork/${artworkFolders[category]}/${id}.svg`;
   }
+
+  if (category === "background") {
+    const theme = ["travel", "city", "ritual"].includes(id) ? id : "city";
+    return `/artwork/backgrounds/${theme}.webp`;
+  }
+
+  if (category === "spell") return "/artwork/categories/spells-stilllife.webp";
+  if (category === "equipment") return id === "compendium"
+    ? "/artwork/backgrounds/city.webp"
+    : "/artwork/categories/weapons-stilllife.webp";
 
   return `/artwork/categories/${category}.svg`;
 }
