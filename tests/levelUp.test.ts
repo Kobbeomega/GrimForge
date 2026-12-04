@@ -1404,3 +1404,20 @@ test("Grim-Hollow-Hintergrund: Attributspunkte bleiben bei Wiederöffnung erhalt
   const reopened = mapDraftToArchiveEntry(mapArchiveEntryToDraft(record));
   assert.deepEqual(reopened.abilityScores, record.abilityScores);
 });
+
+import { canMulticlassInto, getMulticlassEntryProficiencies, getMulticlassHitDice, getMulticlassSpellSlots } from "../src/rules/multiclass";
+
+test("Multiclass-Regelkern prüft Voraussetzungen und trennt Trefferwürfel und Paktplätze", () => {
+  const progression = [{ classId: "wizard", level: 3 }, { classId: "paladin", level: 3 }, { classId: "warlock", level: 2 }];
+  const scores = { ...defaultAbilityScores, intelligence: 13, strength: 13, charisma: 13, dexterity: 13 };
+  assert.equal(canMulticlassInto(progression, "fighter", scores), true);
+  assert.equal(canMulticlassInto(progression, "fighter", { ...scores, intelligence: 12 }), false);
+  assert.deepEqual(getMulticlassHitDice(progression), { 6: 3, 8: 2, 10: 3 });
+  const slots = getMulticlassSpellSlots(progression);
+  assert.deepEqual(getMulticlassSpellSlots([{ classId: "fighter", level: 2 }]).spellSlots, {});
+  assert.deepEqual(slots.spellSlots, { 1: 4, 2: 3 });
+  assert.equal(slots.pactSlots?.slots, 2);
+  assert.deepEqual(getMulticlassEntryProficiencies("rogue"), {
+    armor: ["Leichte Rüstung"], tools: ["Diebeswerkzeug"], skillChoices: 1,
+  });
+});
