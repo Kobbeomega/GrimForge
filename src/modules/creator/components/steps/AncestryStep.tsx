@@ -1,3 +1,4 @@
+import { ArtworkThumbnail } from "../../../../components/artwork";
 import "./compact-choices.css";
 import {
   ancestries,
@@ -109,7 +110,8 @@ export function AncestryStep({
               aria-pressed={isSelected}
               onClick={() => selectAncestry(ancestry)}
             >
-              <span className="ancestry-choice-card__sigil" aria-hidden="true">
+              <ArtworkThumbnail category="ancestry" entryId={ancestry.id} />
+                <span className="ancestry-choice-card__sigil" aria-hidden="true">
                 {getAncestrySigil(ancestry.id)}
               </span>
               <span className="ancestry-choice-card__copy">

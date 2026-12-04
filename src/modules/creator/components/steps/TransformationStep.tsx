@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 
-import { ArtworkHero } from "../../../../components/artwork";
+import { ArtworkHero, ArtworkThumbnail } from "../../../../components/artwork";
 
 import {
   canSelectTransformationFeature,
@@ -44,15 +44,7 @@ interface TransformationStepProps {
   ) => void;
 }
 
-const transformationSigils: Record<string, string> = {
-  "aberrant-horror": "✦",
-  fey: "❧",
-  fiend: "♠",
-  lich: "☠",
-  lycanthrope: "☾",
-  seraph: "✧",
-  vampire: "◆",
-};
+
 
 const transformationStages = [
   1,
@@ -360,7 +352,7 @@ export function TransformationStep({
                 }
               >
                 <div className="transformation-card__sigil" aria-hidden="true">
-                  {transformationSigils[transformation.id] ?? "◇"}
+                  <ArtworkThumbnail category="transformation" entryId={transformation.id} />
                 </div>
 
                 <header>

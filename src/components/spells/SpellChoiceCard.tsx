@@ -1,3 +1,4 @@
+import { ArtworkThumbnail } from "../artwork";
 import type { ReactNode } from "react";
 import type { SpellDefinition } from "../../compendium/spells";
 import { LevelUpSpellPreview, type LevelUpSpellContext } from "../../modules/level-up/LevelUpSpellPreview";
@@ -12,6 +13,7 @@ export function SpellChoiceCard({ spell, context, children }: {
   return (
     <article className="gf-spell-choice">
       <header>
+        <ArtworkThumbnail category="spell" entryId={spell.id} />
         <h4>{spell.name}</h4>
         <span>{spell.level ? `Grad ${spell.level}` : "Zaubertrick"}</span>
       </header>

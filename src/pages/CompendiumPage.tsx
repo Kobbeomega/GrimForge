@@ -1,7 +1,7 @@
 import { weaponDamageLabel } from "../compendium/equipment";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
-import { ArtworkHero } from "../components/artwork";
+import { ArtworkHero, ArtworkThumbnail } from "../components/artwork";
 import { ChapterHeader } from "../components/ui/ChapterHeader";
 import { PaperPage } from "../components/ui/PaperPage";
 
@@ -104,6 +104,16 @@ function getEntryCategory(entry: CompendiumEntry): Exclude<CompendiumCategoryId,
     return "gear";
   }
   return "ancestries";
+}
+
+function getEntryArtwork(entry: CompendiumEntry) {
+  switch (getEntryCategory(entry)) {
+    case "ancestries": return "ancestry";
+    case "classes": return "class";
+    case "transformations": return "transformation";
+    case "spells": return "spell";
+    default: return "equipment";
+  }
 }
 
 const allEntries = Object.values(entriesByCategory).flat();
@@ -500,6 +510,7 @@ export function CompendiumPage() {
                       className="compendium-entry-card__open"
                       onClick={() => openEntry(entry)}
                     >
+                      <ArtworkThumbnail category={getEntryArtwork(entry)} entryId={entry.id} />
                       <span className="compendium-entry-card__meta">{getEntryMeta(entry)}</span>
                       <strong>{entry.name}</strong>
                       <p>{entry.description || "Keine Beschreibung hinterlegt."}</p>
@@ -666,6 +677,7 @@ function DetailActions({ isFavorite, onToggleFavorite, onPrint, onCopy }: Detail
 function AncestryDetail({ entry, onClose, isFavorite, onToggleFavorite, onPrint, onCopy }: { entry: CharacterAncestry; onClose: () => void } & DetailFavoriteProps) {
   return (
     <CompendiumDetailPanel eyebrow="Abstammungsakte" title={entry.name} description={entry.description} actions={<DetailActions isFavorite={isFavorite} onToggleFavorite={onToggleFavorite} onPrint={onPrint} onCopy={onCopy} />} onClose={onClose}>
+      <ArtworkThumbnail category="ancestry" entryId={entry.id} wide />
       <div className="compendium-stat-grid">
         <CompendiumStat label="Größe" value={entry.size === "small" ? "Klein" : "Mittel"} />
         <CompendiumStat label="Bewegung" value={`${entry.speed} m`} />
@@ -681,6 +693,7 @@ function AncestryDetail({ entry, onClose, isFavorite, onToggleFavorite, onPrint,
 function ClassDetail({ entry, onClose, isFavorite, onToggleFavorite, onPrint, onCopy }: { entry: CharacterClass; onClose: () => void } & DetailFavoriteProps) {
   return (
     <CompendiumDetailPanel eyebrow="Klassenakte" title={entry.name} description={entry.description} actions={<DetailActions isFavorite={isFavorite} onToggleFavorite={onToggleFavorite} onPrint={onPrint} onCopy={onCopy} />} onClose={onClose}>
+      <ArtworkThumbnail category="class" entryId={entry.id} wide />
       <div className="compendium-stat-grid">
         <CompendiumStat label="Trefferwürfel" value={`W${entry.hitDie}`} />
         <CompendiumStat label="Zauberwirken" value={entry.spellcasting ? "Ja" : "Nein"} />
@@ -699,6 +712,7 @@ function ClassDetail({ entry, onClose, isFavorite, onToggleFavorite, onPrint, on
 function TransformationDetail({ entry, onClose, isFavorite, onToggleFavorite, onPrint, onCopy }: { entry: TransformationDefinition; onClose: () => void } & DetailFavoriteProps) {
   return (
     <CompendiumDetailPanel eyebrow="Wandlungsakte" title={entry.name} description={entry.description} actions={<DetailActions isFavorite={isFavorite} onToggleFavorite={onToggleFavorite} onPrint={onPrint} onCopy={onCopy} />} onClose={onClose}>
+      <ArtworkThumbnail category="transformation" entryId={entry.id} wide />
       <div className="compendium-lore-block">
         <span>Thema</span>
         <p>{entry.theme}</p>
