@@ -3,7 +3,6 @@ import {
   useState,
 } from "react";
 
-import { ChapterHeader } from "../components/ui/ChapterHeader";
 import { GrimButton } from "../components/ui/GrimButton";
 import { PaperPage } from "../components/ui/PaperPage";
 
@@ -172,30 +171,17 @@ export function CharacterArchivePage({
 
   return (
     <PaperPage>
-      <ChapterHeader
-        chapter="Kapitel I · Die Akte"
-        title="Charakter"
-        subtitle="Erschaffe, verwalte und bewahre deine Spielfigur."
-      />
+      <header className="archive-masthead">
+        <div className="archive-masthead__content">
+          <h1>Charakterarchiv</h1>
+          <p>Deine Figuren, ihre Ausrüstung und ihre Chronik.</p>
+          <GrimButton type="button" onClick={handleCreateCharacter}>
+            Neue Akte anlegen
+          </GrimButton>
+        </div>
+      </header>
 
-      <div className="intro-copy">
-        <p>
-          Neu am Tisch? Lege zuerst eine Akte an. Im Charakterbogen kannst du später
-          aufsteigen, deine Ausrüstung anlegen und den A4-Spielbogen drucken.
-          Die Akten liegen nur in diesem Browser. Sichere gespielte Figuren zusätzlich als JSON unter „Datensicherung“.
-        </p>
-      </div>
-
-      <div className="intro-actions">
-        <GrimButton
-          type="button"
-          onClick={
-            handleCreateCharacter
-          }
-        >
-          Neue Akte anlegen
-        </GrimButton>
-      </div>
+      <p className="archive-storage-note">Akten bleiben in diesem Browser. JSON-Exporte findest du unter Datensicherung.</p>
 
       <CharacterArchiveToolbar
         searchTerm={searchTerm}
