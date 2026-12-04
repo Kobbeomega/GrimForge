@@ -388,6 +388,7 @@ export function CompendiumPage() {
                   type="button"
                   key={item.id}
                   className="compendium-category-card"
+                  data-category={item.id}
                   onClick={() => openCategory(item.id)}
                 >
                   <span className="compendium-category-card__symbol" aria-hidden="true">

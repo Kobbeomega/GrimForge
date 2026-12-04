@@ -941,3 +941,19 @@
     overscroll-behavior: contain;
   }
 }
+
+@media screen {
+  .compendium-category-card[data-category="ancestries"] { --category-art: url("/artwork/categories/ancestries-stilllife.webp"); }
+  .compendium-category-card[data-category="weapons"] { --category-art: url("/artwork/categories/weapons-stilllife.webp"); }
+  .compendium-category-card[data-category="spells"] { --category-art: url("/artwork/categories/spells-stilllife.webp"); }
+
+  .app-layout .compendium-category-card:is([data-category="ancestries"], [data-category="weapons"], [data-category="spells"]) {
+    background-image:
+      linear-gradient(90deg, #1a1117 8%, #1a1117ed 39%, #1a111744 100%),
+      var(--category-art);
+    background-color: #1a1117;
+    background-repeat: no-repeat;
+    background-size: cover, auto 100%;
+    background-position: center, right center;
+  }
+}
