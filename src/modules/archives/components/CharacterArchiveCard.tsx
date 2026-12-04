@@ -101,15 +101,6 @@ export function CharacterArchiveCard({
           <dd>{formatUpdatedAt(character.updatedAt)}</dd>
         </div>
 
-        <div>
-          <dt>Klasse</dt>
-          <dd>{classDescription}</dd>
-        </div>
-
-        <div>
-          <dt>Status</dt>
-          <dd>{statusLabels[character.status]}</dd>
-        </div>
       </dl>
     </CodexCard>
   );
