@@ -7,6 +7,7 @@
 @import "./workbench.css";
 @import "./readability.css";
 @import "./visual-refinement.css";
+@import "./grimforge-identity.css";
 :root{
 
     background:var(--color-background);

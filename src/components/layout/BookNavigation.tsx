@@ -44,9 +44,9 @@ export function BookNavigation({
     >
       <div className="book-nav__logo">
         <GrimforgeSeal
-          size={48}
+          size={38}
           className="book-nav__seal"
-          title="Grimforge"
+          title="GrimForge-Siegel"
         />
         <strong>GrimForge</strong>
       </div>
@@ -70,18 +70,10 @@ export function BookNavigation({
               aria-current={isActive ? "page" : undefined}
               onClick={() => onNavigate(item.id)}
             >
-              <span className="book-nav__chapter">
-                {item.chapter}
-              </span>
-
               <span className="book-nav__title">
                 {item.title}
               </span>
 
-              <span
-                className="book-nav__marker"
-                aria-hidden="true"
-              />
             </button>
           );
         })}
