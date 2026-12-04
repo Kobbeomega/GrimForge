@@ -13,7 +13,7 @@ export function SpellChoiceCard({ spell, context, children }: {
   return (
     <article className="gf-spell-choice">
       <header>
-        <ArtworkThumbnail category="spell" entryId={spell.id} />
+        <ArtworkThumbnail category="spell" entryId={spell.school} />
         <h4>{spell.name}</h4>
         <span>{spell.level ? `Grad ${spell.level}` : "Zaubertrick"}</span>
       </header>

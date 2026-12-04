@@ -510,7 +510,7 @@ export function CompendiumPage() {
                       className="compendium-entry-card__open"
                       onClick={() => openEntry(entry)}
                     >
-                      <ArtworkThumbnail category={getEntryArtwork(entry)} entryId={entry.id} />
+                      <ArtworkThumbnail category={getEntryArtwork(entry)} entryId={"school" in entry ? entry.school : "category" in entry ? entry.category : entry.id} />
                       <span className="compendium-entry-card__meta">{getEntryMeta(entry)}</span>
                       <strong>{entry.name}</strong>
                       <p>{entry.description || "Keine Beschreibung hinterlegt."}</p>
@@ -780,7 +780,7 @@ function EquipmentDetail({
         </>
       }
     >
-      <ArtworkHero category="equipment" entryId={entry.id} title={entry.name} eyebrow="Gegenstandsillustration" subtitle={getEntryMeta(entry)} compact />
+      <ArtworkHero category="equipment" entryId={entry.category} title={entry.name} eyebrow="Gegenstandsillustration" subtitle={getEntryMeta(entry)} compact />
       <div className="compendium-stat-grid">
         <CompendiumStat label="Kategorie" value={entry.category} />
         <CompendiumStat label="Gewicht" value={`${entry.weight} lb`} />
@@ -817,7 +817,7 @@ function SpellDetail({ entry, onClose, isFavorite, onToggleFavorite, onPrint, on
 
   return (
     <CompendiumDetailPanel eyebrow="Zauberakte" title={entry.name} description={entry.description} actions={<DetailActions isFavorite={isFavorite} onToggleFavorite={onToggleFavorite} onPrint={onPrint} onCopy={onCopy} />} onClose={onClose}>
-      <ArtworkHero category="spell" entryId={entry.id} title={entry.name} eyebrow="Arkanes Siegel" subtitle={getEntryMeta(entry)} compact />
+      <ArtworkHero category="spell" entryId={entry.school} title={entry.name} eyebrow="Arkanes Siegel" subtitle={getEntryMeta(entry)} compact />
       <div className="compendium-stat-grid">
         <CompendiumStat label="Grad" value={entry.level === 0 ? "Zaubertrick" : entry.level} />
         <CompendiumStat label="Schule" value={schoolLabels[entry.school] ?? entry.school} />

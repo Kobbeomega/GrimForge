@@ -76,14 +76,25 @@ export const artworkRegistries: Partial<Record<ArtworkCategory, Record<string, P
   transformation: transformationArtwork,
 };
 
-const artworkFolders: Record<ArtworkCategory, string> = {
-  ancestry: "ancestries",
-  class: "classes",
-  transformation: "transformations",
-  equipment: "equipment",
-  spell: "spells",
-  background: "backgrounds",
-};
+const ancestryPaintings = new Set([
+  "dragonborn", "dwarf", "elf", "gnome", "halfling", "human", "halfelf", "halforc", "tiefling",
+  "dreamer", "grudgel", "laneshi", "ogresh", "cursed", "awakened", "dhampir", "disembodied", "fallen", "changeling", "wulven",
+]);
+const transformationPaintings = new Set([
+  "aberrant-horror", "fey", "fiend", "hag", "lich", "lycanthrope", "ooze", "primordial", "seraph", "shadowsteel-ghoul", "specter", "vampire",
+]);
+
+const backgroundThemes = ["travel", "city", "ritual", "court", "craft", "guard"];
+const spellThemes = ["abjuration", "conjuration", "divination", "enchantment", "evocation", "illusion", "necromancy", "transmutation"];
+
+export function getBackgroundArtworkTheme(skills: readonly string[], tools: readonly string[]): string {
+  if (skills.includes("athletics") && (skills.includes("intimidation") || tools.includes("Landfahrzeuge"))) return "guard";
+  if (skills.some((id) => id === "survival" || id === "animal-handling")) return "travel";
+  if (skills.some((id) => id === "medicine" || id === "arcana" || id === "religion")) return "ritual";
+  if (tools.some((tool) => /handwerk|schmied|zimmermann|töpfer/i.test(tool))) return "craft";
+  if (skills.includes("persuasion")) return "court";
+  return "city";
+}
 
 function resolveArtworkImage(
   category: ArtworkCategory,
@@ -94,21 +105,23 @@ function resolveArtworkImage(
     return explicitImage;
   }
 
-  const hasDedicatedArtwork = Boolean(artworkRegistries[category]?.[id]);
+  if (category === "class" && artworkRegistries.class?.[id]) return `/artwork/paintings/classes/${id}.webp`;
 
-  if (hasDedicatedArtwork) {
-    return `/artwork/${artworkFolders[category]}/${id}.svg`;
-  }
+  if (category === "ancestry") return ancestryPaintings.has(id) ? `/artwork/paintings/ancestries/${id}.webp` : "/artwork/paintings/ancestries.webp";
+  if (category === "transformation") return transformationPaintings.has(id) ? `/artwork/paintings/transformations/${id}.webp` : "/artwork/paintings/transformation.webp";
 
   if (category === "background") {
-    const theme = ["travel", "city", "ritual"].includes(id) ? id : "city";
-    return `/artwork/backgrounds/${theme}.webp`;
+    const theme = backgroundThemes.includes(id) ? id : "city";
+    return `/artwork/paintings/backgrounds/${theme}.webp`;
   }
 
-  if (category === "spell") return "/artwork/categories/spells-stilllife.webp";
-  if (category === "equipment") return id === "compendium"
-    ? "/artwork/backgrounds/city.webp"
-    : "/artwork/categories/weapons-stilllife.webp";
+  if (category === "spell") return spellThemes.includes(id) ? `/artwork/paintings/spells/${id}.webp` : "/artwork/categories/spells-stilllife.webp";
+  if (category === "equipment") {
+    if (id === "compendium") return "/artwork/paintings/backgrounds/city.webp";
+    if (id === "weapon") return "/artwork/paintings/equipment/weapons.webp";
+    if (id === "armor" || id === "shield") return "/artwork/paintings/equipment/armor.webp";
+    return "/artwork/paintings/equipment/gear.webp";
+  }
 
   return `/artwork/categories/${category}.svg`;
 }
@@ -143,5 +156,7 @@ export function hasDedicatedArtwork(
   category: ArtworkCategory,
   id: string,
 ): boolean {
-  return Boolean(artworkRegistries[category]?.[id]);
+  if (category === "ancestry") return ancestryPaintings.has(id);
+  if (category === "transformation") return transformationPaintings.has(id);
+  return category === "class" && Boolean(artworkRegistries.class?.[id]);
 }
