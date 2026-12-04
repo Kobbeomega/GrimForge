@@ -1392,3 +1392,92 @@ test("Gespenst und PHB-Zauber zeigen die Buchschwellen", () => {
   assert.equal(getSpellById("heal")?.sourcePage, 250);
   assert.match(getSpellById("true-resurrection")!.components.materialDescription!, /25.000 GM/);
 });
+
+test("Grim-Hollow-Hintergrund: Attributspunkte bleiben bei Wiederöffnung erhalten", () => {
+  const draft = createEmptyCharacterDraft("Test");
+  draft.classId = "fighter";
+  draft.backgroundId = "ebon-syndicate-smuggler";
+  draft.backgroundAbilityIncreases = ["constitution", "constitution", "dexterity"];
+  const record = mapDraftToArchiveEntry(draft);
+  assert.equal(record.abilityScores?.constitution, draft.baseAbilities.constitution + 2);
+  assert.equal(record.vitals?.maximumHitPoints, 12);
+  const reopened = mapDraftToArchiveEntry(mapArchiveEntryToDraft(record));
+  assert.deepEqual(reopened.abilityScores, record.abilityScores);
+});
+
+import { canMulticlassInto, getMulticlassEntryProficiencies, getMulticlassHitDice, getMulticlassSpellSlots } from "../src/rules/multiclass";
+
+test("Multiclass-Regelkern prüft Voraussetzungen und trennt Trefferwürfel und Paktplätze", () => {
+  const progression = [{ classId: "wizard", level: 3 }, { classId: "paladin", level: 3 }, { classId: "warlock", level: 2 }];
+  const scores = { ...defaultAbilityScores, intelligence: 13, strength: 13, charisma: 13, dexterity: 13 };
+  assert.equal(canMulticlassInto(progression, "fighter", scores), true);
+  assert.equal(canMulticlassInto(progression, "fighter", { ...scores, intelligence: 12 }), false);
+  assert.deepEqual(getMulticlassHitDice(progression), { 6: 3, 8: 2, 10: 3 });
+  const slots = getMulticlassSpellSlots(progression);
+  assert.deepEqual(getMulticlassSpellSlots([{ classId: "fighter", level: 2 }]).spellSlots, {});
+  assert.deepEqual(slots.spellSlots, { 1: 4, 2: 3 });
+  assert.equal(slots.pactSlots?.slots, 2);
+  assert.deepEqual(getMulticlassEntryProficiencies("rogue"), {
+    armor: ["Leichte Rüstung"], tools: ["Diebeswerkzeug"], skillChoices: 1,
+  });
+});
+
+test("Mehrklassenakte trennt Gesamtstufe und Stufen für Merkmale und Ressourcen", () => {
+  const character = fixture("fighter", 5);
+  character.classProgression = [{ classId: "fighter", level: 2 }, { classId: "barbarian", level: 3 }];
+  const rules = calculateCharacterRules(createCharacterRuleInput(character));
+  assert.equal(rules.proficiencyBonus, 3);
+  assert.ok(rules.classResources.some(({ id }) => id === "barbarian-rage-uses"));
+  assert.ok(!rules.classFeatures.some(({ id }) => id === "fighter-extra-attack"));
+});
+
+test("Migration behält Grim-Hollow-Hintergrundsboni", () => {
+  const draft = createEmptyCharacterDraft("Test");
+  draft.classId = "fighter";
+  draft.backgroundId = "ebon-syndicate-smuggler";
+  draft.backgroundAbilityIncreases = ["constitution", "constitution", "dexterity"];
+  const record = mapDraftToArchiveEntry(draft);
+  assert.deepEqual(migrateCharacterArchiveEntry(record).character.abilityScores, record.abilityScores);
+});
+
+import { applyClassLevelUp, projectClassLevel } from "../src/modules/level-up/levelUp";
+
+test("Aufstieg in eine zweite Klasse prüft Voraussetzungen und speichert getrennte Stufen", () => {
+  const character = fixture("fighter", 2);
+  character.abilityScores = { ...defaultAbilityScores, strength: 13 };
+  character.baseAbilityScores = character.abilityScores;
+  const draft = createLevelUpDraft(projectClassLevel(character, "barbarian"));
+  const next = applyClassLevelUp(character, "barbarian", draft);
+  assert.equal(next.level, 3);
+  assert.deepEqual(next.classProgression?.map(({ classId, level }) => [classId, level]), [["fighter", 2], ["barbarian", 1]]);
+  assert.equal(next.vitals!.maximumHitPoints - character.vitals!.maximumHitPoints, 7);
+  assert.throws(() => applyClassLevelUp({ ...character, abilityScores: defaultAbilityScores }, "barbarian", draft), /Attributsvoraussetzungen/);
+});
+
+test("Mehrklassenaufstieg kann eine bestehende Klasse steigern und bewahrt die andere", () => {
+  const character = fixture("fighter", 2);
+  character.classProgression = [{ classId: "fighter", level: 1 }, { classId: "barbarian", level: 1 }];
+  character.pathChoices = { "fighter-fighting-style": "defense" };
+  const draft = createLevelUpDraft(projectClassLevel(character, "fighter"));
+  const next = applyClassLevelUp(character, "fighter", draft);
+  assert.deepEqual(next.classProgression?.map(({ level }) => level), [2, 1]);
+  assert.equal(next.levelUpHistory?.at(-1)?.toLevel, 3);
+});
+
+test("Magier und Hexenmeister führen getrennte Zauberplatzvorräte", () => {
+  const character = fixture("wizard", 5);
+  character.classProgression = [{ classId: "wizard", level: 3 }, { classId: "warlock", level: 2 }];
+  const magic = getSpellcastingStats(character);
+  assert.deepEqual(magic.spellSlots, { 1: 4, 2: 2 });
+  assert.equal(magic.pactSlots?.slots, 2);
+});
+
+test("Mehrklassen-Passiva rechnen Bewegung und Ungerüstete Verteidigung nach Klassenstufen", () => {
+  const character = fixture("fighter", 7);
+  character.abilityScores = { ...defaultAbilityScores, dexterity: 14, constitution: 16, wisdom: 18 };
+  character.classProgression = [{ classId: "fighter", level: 2 }, { classId: "barbarian", level: 1 }, { classId: "monk", level: 4 }];
+  const rules = calculateCharacterRules(createCharacterRuleInput(character));
+  assert.equal(rules.armorClass.armorClass, 15);
+  assert.equal(rules.speed, getCharacterVitals(character).speed + 3);
+  assert.equal(rules.proficiencyBonus, 3);
+});

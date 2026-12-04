@@ -1,3 +1,5 @@
+import { getClassProgression } from "../../../rules/multiclass";
+import { getSpellcastingStats } from "../utils/getSpellcastingStats";
 import { useState } from "react";
 import {
   abilityLabels,
@@ -63,21 +65,15 @@ export function SpellcastingPanel({
   const spellcasting =
     getCharacterSpellcasting(character);
 
-  const grantedIds = getGrantedSubclassSpellIds({
-    classId: character.classId ?? "",
-    subclassId: character.subclassId,
-    level: character.level,
-    pathChoices: character.pathChoices,
-  });
-
-  const selectedSpells = [
-    ...spellcasting.spellIds,
-    ...grantedIds
-      .filter((spellId) => !spellcasting.spellIds.some((selection) => selection.spellId === spellId))
-      .map((spellId) => ({ spellId, prepared: true })),
-  ].flatMap((selection) => {
-    const spell = getSpellById(selection.spellId);
-    return spell ? [{ spell, selection }] : [];
+  const progression = getClassProgression(character);
+  const selectedSpells = progression.flatMap((entry) => {
+    const choices = progression.length > 1 ? entry.spellIds ?? [] : spellcasting.spellIds;
+    const granted = getGrantedSubclassSpellIds({ ...entry, pathChoices: character.pathChoices });
+    return [...choices, ...granted.filter((spellId) => !choices.some((selection) => selection.spellId === spellId))
+      .map((spellId) => ({ spellId, prepared: true }))].flatMap((selection) => {
+        const spell = getSpellById(selection.spellId);
+        return spell ? [{ spell, selection, sourceClass: entry }] : [];
+      });
   });
 
   const cantrips =
@@ -472,6 +468,7 @@ function CompactSlotSection({
 }
 
 interface ResolvedSpell {
+  sourceClass?: ReturnType<typeof getClassProgression>[number];
   selection:
     CharacterSpellcasting["spellIds"][number];
 
@@ -530,7 +527,15 @@ function CompactSpellList({
               ({
                 spell,
                 selection,
+                sourceClass,
               }) => {
+                const spellStats = sourceClass && character.classProgression?.length ? (() => {
+                  const local = getSpellcastingStats({ ...character, ...sourceClass, classProgression: undefined });
+                  const proficiency = Math.ceil(character.level / 4) + 1;
+                  return { ...local,
+                    spellAttackBonus: local.abilityModifier === undefined ? undefined : local.abilityModifier + proficiency,
+                    spellSaveDifficultyClass: local.abilityModifier === undefined ? undefined : 8 + local.abilityModifier + proficiency };
+                })() : stats;
                 const pact = character.pathChoices?.["warlock-pact-boon"];
                 const pactRitual = character.classId === "warlock" && character.level >= 3 &&
                   (pact === "chain" || (Array.isArray(pact) && pact.includes("chain"))) && spell.id === "find-familiar";
@@ -548,16 +553,16 @@ function CompactSpellList({
                       character.level,
 
                     spellcastingAbilityModifier:
-                      stats
+                      spellStats
                         .abilityModifier ??
                       0,
 
                     spellAttackBonus:
-                      stats
+                      spellStats
                         .spellAttackBonus,
 
                     spellSaveDifficultyClass:
-                      stats
+                      spellStats
                         .spellSaveDifficultyClass,
                   });
                 const quickEffect = (
@@ -569,7 +574,7 @@ function CompactSpellList({
 
                 return (
                   <details
-                    key={spell.id}
+                    key={(sourceClass?.classId ?? "") + spell.id}
                     className="compact-spell-row"
                   >
                     <summary>

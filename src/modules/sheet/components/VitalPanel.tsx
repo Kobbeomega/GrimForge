@@ -31,7 +31,9 @@ interface VitalPanelProps {
   hitDie?: number;
   totalHitDice: number;
   spentHitDice: number;
-  onUseHitDie: (rolled: number) => void;
+  hitDice?: Partial<Record<number, number>>;
+  spentHitDiceByDie?: Partial<Record<number, number>>;
+  onUseHitDie: (rolled: number, die?: number) => void;
   inspiration: boolean;
   onToggleInspiration: () => void;
 }
@@ -49,13 +51,19 @@ export function VitalPanel({
   onVitalsChange,
   onShortRest,
   onLongRest,
-  hitDie,
-  totalHitDice,
-  spentHitDice,
+  hitDie: primaryDie,
+  totalHitDice: totalDice,
+  spentHitDice: spentDice,
+  hitDice,
+  spentHitDiceByDie,
   onUseHitDie,
   inspiration,
   onToggleInspiration,
 }: VitalPanelProps) {
+  const [selectedDie, selectDie] = useState<number>();
+  const hitDie = selectedDie && hitDice?.[selectedDie] ? selectedDie : primaryDie;
+  const totalHitDice = hitDie && hitDice ? hitDice[hitDie] ?? 0 : totalDice;
+  const spentHitDice = hitDie && spentHitDiceByDie ? spentHitDiceByDie[hitDie] ?? 0 : hitDie === primaryDie ? spentDice : 0;
   const [rolledHitDie, setRolledHitDie] = useState(1);
   const [customAmount, setCustomAmount] =
     useState(1);
@@ -542,13 +550,21 @@ export function VitalPanel({
       <section className="session-reserves" aria-label="Reserven und Inspiration">
         <div className="session-reserve-card">
           <span>Trefferwürfel</span>
+          {hitDice && Object.keys(hitDice).length > 1 && <label>Würfeltyp
+            <select value={hitDie ?? ""} onChange={(event) => {
+              selectDie(Number(event.target.value));
+              setRolledHitDie(1);
+            }}>
+              {Object.keys(hitDice).map(Number).map((die) => <option key={die} value={die}>W{die}</option>)}
+            </select>
+          </label>}
           <strong>{Math.max(0, totalHitDice - spentHitDice)} / {totalHitDice} {hitDie ? `W${hitDie}` : ""}</strong>
           <label className="gf-manual-hit-die">Würfelergebnis (1–{hitDie ?? "?"})
             <input type="number" inputMode="numeric" min={1} max={hitDie ?? 1} step={1}
               value={rolledHitDie} onChange={(event) => setRolledHitDie(Number(event.target.value))}
               disabled={!hitDie || spentHitDice >= totalHitDice || vitals.currentHitPoints >= vitals.maximumHitPoints}/>
           </label>
-          <button type="button" onClick={() => onUseHitDie(rolledHitDie)}
+          <button type="button" onClick={() => onUseHitDie(rolledHitDie, hitDie)}
             disabled={!hitDie || !Number.isInteger(rolledHitDie) || rolledHitDie < 1 || rolledHitDie > hitDie || spentHitDice >= totalHitDice || vitals.currentHitPoints >= vitals.maximumHitPoints}>
             Ergebnis anwenden
           </button>

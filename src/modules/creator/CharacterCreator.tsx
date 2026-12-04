@@ -215,6 +215,13 @@ export function CharacterCreator({
       return;
     }
 
+    const bonusPoints = creator.draft.backgroundAbilityIncreases ?? [];
+    if (bonusPoints.length > 0 && bonusPoints.length !== 3) {
+      window.alert("Verteile alle drei Attributspunkte oder setze die Auswahl auf null zurück.");
+      creator.setCurrentStep("background");
+      return;
+    }
+
     const backgroundToolChoice = getBackgroundStartingToolChoice(creator.draft.backgroundId);
     if (backgroundToolChoice && (!initialCharacter || initialDraft?.backgroundId !== creator.draft.backgroundId) &&
       !backgroundToolChoice.options.some((option) => option === creator.draft.backgroundStartingTool)) {
@@ -618,6 +625,9 @@ export function CharacterCreator({
       case "background":
         return (
           <BackgroundStep
+            abilityIncreases={creator.draft.backgroundAbilityIncreases ?? []}
+            onAbilityIncreasesChange={(backgroundAbilityIncreases) =>
+              creator.updateDraft((draft) => ({ ...draft, backgroundAbilityIncreases }))}
             startingTool={creator.draft.backgroundStartingTool}
             onStartingToolChange={(backgroundStartingTool) =>
               creator.updateDraft((draft) => ({ ...draft, backgroundStartingTool }))}
@@ -638,6 +648,7 @@ export function CharacterCreator({
                   backgroundId,
                   backgroundStartingEquipment: undefined,
                   backgroundStartingTool: undefined,
+                  backgroundAbilityIncreases: undefined,
 
                   classSkillProficiencies:
                     [],

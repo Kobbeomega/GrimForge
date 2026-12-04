@@ -1,3 +1,4 @@
+import { getClassProgression, type ClassProgression } from "./multiclass";
 import {
   getClassById,
   getSubclassSkillProficiencies,
@@ -83,6 +84,7 @@ import type {
 
 export interface CharacterRuleInput {
   classId: string;
+  classProgression?: readonly ClassProgression[];
   subclassId?: string;
   pathChoices?: CharacterPathChoices;
   level: number;
@@ -93,7 +95,7 @@ export interface CharacterRuleInput {
   classMovementBonus?: number;
   equipmentMovementPenalty?: number;
   usesReducedSpeed?: boolean;
-  armorClass?: Omit<
+  armorClass?: { unarmoredDefenseClassId?: string } & Omit<
     ArmorClassInput,
     | "dexterity"
     | "constitution"
@@ -221,6 +223,7 @@ export function calculateCharacterRules(
         input.expertiseSkillIds,
     });
 
+  const progression = getClassProgression(input);
   let armorClass =
     calculateArmorClass({
       dexterity:
@@ -233,11 +236,11 @@ export function calculateCharacterRules(
         input.abilityScores
           .wisdom,
       classId:
-        input.classId,
+        input.armorClass?.unarmoredDefenseClassId ?? input.classId,
       ...input.armorClass,
     });
 
-  if (input.classId === "sorcerer" && input.subclassId === "draconic-bloodline" && level >= 1 && !input.armorClass?.armor) {
+  if (progression.some(({ classId, subclassId }) => classId === "sorcerer" && subclassId === "draconic-bloodline") && !input.armorClass?.armor) {
     const draconicArmorClass = 13 + abilityModifiers.dexterity + (input.armorClass?.shieldBonus ?? 0) + (input.armorClass?.flatBonus ?? 0);
     if (draconicArmorClass > armorClass.armorClass) {
       armorClass = {
@@ -251,30 +254,18 @@ export function calculateCharacterRules(
     }
   }
 
-  const classFeatures =
-    resolveCharacterClassFeatures({
-      classId:
-        input.classId,
-      subclassId:
-        input.subclassId,
-      level,
-      pathChoices: input.pathChoices,
-    });
 
-  const classResources =
-    resolveCharacterClassResources({
-      classId:
-        input.classId,
-      subclassId:
-        input.subclassId,
-      level,
-      abilityScores:
-        input.abilityScores,
-      spentByResourceId:
-        input
-          .spentClassResources ??
-        {},
-    });
+  const classFeatures = progression.flatMap((entry) => resolveCharacterClassFeatures({
+    ...entry,
+    pathChoices: input.pathChoices,
+  }));
+
+  const classResources = progression.flatMap((entry) => resolveCharacterClassResources({
+    ...entry,
+    characterLevel: level,
+    abilityScores: input.abilityScores,
+    spentByResourceId: input.spentClassResources ?? {},
+  }));
 
   return {
     level,
@@ -295,10 +286,10 @@ export function calculateCharacterRules(
     initiativeModifier:
       calculateInitiativeModifier(input.abilityScores.dexterity) +
       featInitiativeBonus +
-      (input.classId === "ranger" && input.subclassId === "gloom-stalker" && level >= 3
+      (progression.some(({ classId, subclassId, level }) => classId === "ranger" && subclassId === "gloom-stalker" && level >= 3)
         ? abilityModifiers.wisdom
         : 0) +
-      (input.classId === "monster-hunter" && input.subclassId === "monster-hunter-trapper-guild" && level >= 7
+      (progression.some(({ classId, subclassId, level }) => classId === "monster-hunter" && subclassId === "monster-hunter-trapper-guild" && level >= 7)
         ? abilityModifiers.intelligence
         : 0),
     maximumHitPoints:
@@ -316,7 +307,7 @@ export function calculateCharacterRules(
         bonusPerLevel:
           (input.hitPointBonusPerLevel ?? 0) +
           featHitPointBonusPerLevel +
-          (input.classId === "sorcerer" && input.subclassId === "draconic-bloodline" && level >= 1 ? 1 : 0),
+          (progression.some(({ classId, subclassId }) => classId === "sorcerer" && subclassId === "draconic-bloodline") ? 1 : 0),
       }),
     armorClass,
     speed:

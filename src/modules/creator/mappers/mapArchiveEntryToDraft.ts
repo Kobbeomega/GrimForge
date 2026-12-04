@@ -141,6 +141,7 @@ export function mapArchiveEntryToDraft(
     backgroundId:
       character.backgroundId ?? "",
     backgroundStartingEquipment: character.backgroundStartingEquipment,
+    backgroundAbilityIncreases: character.backgroundAbilityIncreases?.slice(),
     backgroundStartingTool: character.backgroundStartingTool,
 
     /*

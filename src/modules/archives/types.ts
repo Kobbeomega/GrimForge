@@ -159,6 +159,7 @@ export interface CharacterArchiveEntry {
   ancestryUsesReducedSpeed?: boolean;
 
   backgroundId?: string;
+  backgroundAbilityIncreases?: import("../../compendium/core").AbilityId[];
   backgroundStartingEquipment?: "package" | "gold";
   backgroundStartingTool?: string;
   backgroundName?: string;
@@ -169,6 +170,7 @@ export interface CharacterArchiveEntry {
 
   className: string;
   classId?: string;
+  classProgression?: import("../../rules/multiclass").ClassProgression[];
 
   subclass?: string;
   subclassId?: string;
@@ -234,6 +236,7 @@ export interface CharacterArchiveEntry {
   spentClassResources?: Record<string, number>;
 
   /** Bereits verbrauchte Trefferwürfel. Gesamtzahl entspricht der Charakterstufe. */
+  spentHitDiceByDie?: Partial<Record<number, number>>;
   spentHitDice?: number;
 
   /** D&D-5e-Inspiration: maximal ein Inspirationspunkt gleichzeitig. */

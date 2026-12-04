@@ -1,3 +1,4 @@
+import { abilityIds, type AbilityId } from "../../../../compendium/core";
 import { getBackgroundStartingToolChoice } from "../../../../compendium/backgrounds/startingTools";
 import { useState } from "react";
 import "./compact-choices.css";
@@ -6,6 +7,8 @@ import { skillsById } from "../../../../compendium/skills";
 
 interface BackgroundStepProps {
   selectedBackgroundId: string;
+  abilityIncreases: AbilityId[];
+  onAbilityIncreasesChange: (choices: AbilityId[]) => void;
   startingTool?: string;
   onStartingToolChange: (choice: string) => void;
   startingEquipment: "package" | "gold";
@@ -31,6 +34,8 @@ const abilityLabels: Record<string, string> = {
 
 export function BackgroundStep({
   selectedBackgroundId,
+  abilityIncreases,
+  onAbilityIncreasesChange,
   startingTool,
   onStartingToolChange,
   startingEquipment,
@@ -160,6 +165,30 @@ export function BackgroundStep({
           );
         })}
       </div>
+
+      {selectedBackground?.source === "grim-hollow-2025" && (
+        <fieldset className="level-up__card">
+          <legend>Attributssteigerung des Hintergrunds</legend>
+          <p>Verteile drei Punkte auf zwei oder drei Attribute. Pro Attribut sind höchstens zwei Punkte möglich.</p>
+          <div className="level-up__fields">
+            {abilityIds.map((id) => {
+              const amount = abilityIncreases.filter((value) => value === id).length;
+              const otherChoices = abilityIncreases.filter((value) => value !== id);
+              return <label key={id}>{abilityLabels[id]}
+                <select value={amount} onChange={(event) => onAbilityIncreasesChange([
+                  ...otherChoices,
+                  ...Array<AbilityId>(Number(event.target.value)).fill(id),
+                ])}>
+                  {[0, 1, 2].filter((value) => value + otherChoices.length <= 3).map((value) => (
+                    <option key={value} value={value}>+{value}</option>
+                  ))}
+                </select>
+              </label>;
+            })}
+          </div>
+          <p aria-live="polite">{abilityIncreases.length} von 3 Punkten verteilt</p>
+        </fieldset>
+      )}
 
       {toolChoice && (
         <label className="grim-field">

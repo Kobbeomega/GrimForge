@@ -1,3 +1,5 @@
+import { getClassProgression, getMulticlassHitDice } from "../rules/multiclass";
+import { applyTransformationHealing } from "../compendium/transformations/activeRecord";
 import { getBackgroundById } from "../compendium/backgrounds";
 import { useState } from "react";
 import { DeathSavesPanel } from "../modules/sheet/components/DeathSavesPanel";
@@ -351,17 +353,8 @@ export function CharacterSheetPage({
     setLevelUpNotice(`${safeAmount} Schaden angewendet.${concentration}`);
   }
 
-  function handleHeal(
-    amount: number,
-  ) {
-    const safeAmount =
-      Math.max(
-        0,
-
-        Number.isFinite(amount)
-          ? amount
-          : 0,
-      );
+  function handleHeal(amount: number) {
+    const safeAmount = applyTransformationHealing(character, Number.isFinite(amount) ? Math.max(0, amount) : 0);
 
     const healed = Math.min(vitals.maximumHitPoints, vitals.currentHitPoints + safeAmount);
     updateCharacter({
@@ -433,20 +426,24 @@ export function CharacterSheetPage({
     setLevelUpNotice("Ressource wiederhergestellt.");
   }
 
-  function handleUseHitDie(rolled: number) {
-    const hitDie = getClassById(character.classId ?? "")?.hitDie;
-    const totalHitDice = Math.max(1, character.level);
-    const spentHitDice = Math.min(character.spentHitDice ?? 0, totalHitDice);
+  function handleUseHitDie(rolled: number, selectedDie?: number) {
+    const primaryDie = getClassById(character.classId ?? "")?.hitDie;
+    const hitDie = selectedDie ?? primaryDie;
+    const pools = getMulticlassHitDice(getClassProgression(character));
+    const totalHitDice = hitDie ? pools[hitDie] ?? 0 : 0;
+    const byDie = character.spentHitDiceByDie ?? (primaryDie ? { [primaryDie]: character.spentHitDice ?? 0 } : {});
+    const spentHitDice = hitDie ? Math.min(byDie[hitDie] ?? 0, totalHitDice) : 0;
     if (!hitDie || spentHitDice >= totalHitDice) return;
 
     const constitutionModifier = Math.floor(((character.abilityScores?.constitution ?? 10) - 10) / 2);
     // The player rolls physical dice and enters the result; no RNG in GrimForge.
     if (!Number.isInteger(rolled) || rolled < 1 || rolled > hitDie) return;
     const roll = rolled;
-    const recoveredHitPoints = Math.max(0, roll + constitutionModifier);
+    const recoveredHitPoints = applyTransformationHealing(character, Math.max(0, roll + constitutionModifier));
 
     updateCharacter({
-      spentHitDice: spentHitDice + 1,
+      spentHitDice: (character.spentHitDice ?? 0) + 1,
+      spentHitDiceByDie: { ...byDie, [hitDie]: spentHitDice + 1 },
       ...(vitals.currentHitPoints === 0 && recoveredHitPoints > 0 ? {
         deathSaves: { successes: 0, failures: 0 },
         conditionIds: (character.conditionIds ?? []).filter((id) => id !== "unconscious"),
@@ -492,6 +489,15 @@ export function CharacterSheetPage({
         ),
       );
 
+    let recovery = Math.max(1, Math.floor(character.level / 2));
+    const spentHitDiceByDie = character.spentHitDiceByDie && { ...character.spentHitDiceByDie };
+    if (spentHitDiceByDie) for (const die of Object.keys(spentHitDiceByDie).map(Number).sort((a, b) => b - a)) {
+      const spent = spentHitDiceByDie[die] ?? 0;
+      const gained = Math.min(recovery, spent);
+      spentHitDiceByDie[die] = spent - gained;
+      recovery -= gained;
+    }
+
     updateCharacter({
       ...getRestExhaustionChanges(2),
       deathSaves: { successes: 0, failures: 0 },
@@ -507,6 +513,7 @@ export function CharacterSheetPage({
             rules.classResources,
           rest: "long-rest",
         }),
+      spentHitDiceByDie,
       spentHitDice: Math.max(
         0,
         (character.spentHitDice ?? 0) - Math.max(1, Math.floor(character.level / 2)),
@@ -777,7 +784,7 @@ interface CharacterOverviewProps {
 
   onLongRest: () => void;
 
-  onUseHitDie: (rolled: number) => void;
+  onUseHitDie: (rolled: number, die?: number) => void;
 
   onToggleInspiration: () => void;
 
@@ -873,6 +880,8 @@ function CharacterOverview({
           onShortRest={onShortRest}
           onLongRest={onLongRest}
           hitDie={getClassById(character.classId ?? "")?.hitDie}
+          hitDice={getMulticlassHitDice(getClassProgression(character))}
+          spentHitDiceByDie={character.spentHitDiceByDie}
           totalHitDice={Math.max(1, character.level)}
           spentHitDice={character.spentHitDice ?? 0}
           onUseHitDie={onUseHitDie}

@@ -1,3 +1,4 @@
+import { getClassProgression, getMulticlassSpellSlots } from "../../../rules/multiclass";
 import {
   getAbilityModifier,
   getProficiencyBonus,
@@ -31,6 +32,16 @@ export interface SpellcastingStats {
 }
 
 export function getSpellcastingStats(character: CharacterArchiveEntry): SpellcastingStats {
+  const progression = getClassProgression(character);
+  if (progression.length > 1) {
+    const pools = getMulticlassSpellSlots(progression);
+    return {
+      enabled: Object.keys(pools.spellSlots).length > 0 || !!pools.pactSlots,
+      spellSlots: pools.spellSlots,
+      pactSlots: pools.pactSlots ?? undefined,
+      ritualCasting: progression.some(({ classId }) => getClassSpellcasting(classId)?.ritualCasting),
+    };
+  }
   const classId = character.classId;
   if (!classId) return createEmptySpellcastingStats();
 

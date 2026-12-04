@@ -1,3 +1,4 @@
+import { getClassProgression } from "../../../rules/multiclass";
 import { getAncestryById } from "../../../compendium/ancestries";
 import { getSubclassUnlockLevel } from "../../../compendium/classes";
 import { getAbilityModifier, getProficiencyBonus } from "../../../compendium/core";
@@ -11,6 +12,11 @@ export interface SubclassSheetStat {
 
 /** Situational values are printed with their trigger, never added to the base stats. */
 export function getSubclassSheetStats(character: CharacterArchiveEntry): SubclassSheetStat[] {
+  const proficiency = getProficiencyBonus(character.level);
+  return getClassProgression(character).flatMap((entry) => getClassSubclassSheetStats({ ...character, ...entry }, proficiency));
+}
+
+function getClassSubclassSheetStats(character: CharacterArchiveEntry, proficiency: number): SubclassSheetStat[] {
   const { classId, subclassId, level } = character;
   if (!classId || !subclassId) return [];
   const unlock = getSubclassUnlockLevel(classId, subclassId);
@@ -18,7 +24,7 @@ export function getSubclassSheetStats(character: CharacterArchiveEntry): Subclas
 
   const modifier = (id: "strength" | "dexterity" | "wisdom" | "intelligence" | "charisma") =>
     getAbilityModifier(character.abilityScores?.[id] ?? 10);
-  const proficiency = getProficiencyBonus(level);
+
   const save = (id: Parameters<typeof modifier>[0]) => 8 + modifier(id) + proficiency;
   const stat = (label: string, value: number | string, condition?: string) => ({ label, value: String(value), condition });
   const darkvision = getAncestryById(character.ancestryId ?? "")?.darkvision ?? 0;

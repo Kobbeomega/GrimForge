@@ -48,3 +48,9 @@ export function resolveCharacterTransformation(saved:SavedTransformation) {
     : !selection?.isComplete || storedIds.some(id=>!seen.has(id)) ? "Die Auswahl ist unvollständig oder enthält ungültige Merkmale. Bitte Gaben und Makel in der Akte prüfen." : undefined;
   return {name,definition,stage,activeStages,features:activeFeatures,warning};
 }
+
+
+export function applyTransformationHealing(saved: SavedTransformation, amount: number): number {
+  const hasUntetheredLife = resolveCharacterTransformation(saved).features.some(({ id }) => id === "specter-detached-from-life");
+  return hasUntetheredLife ? Math.floor(amount / 2) : amount;
+}
