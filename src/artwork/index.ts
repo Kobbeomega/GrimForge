@@ -1,6 +1,7 @@
 export {
   artworkRegistries,
   getArtworkDefinition,
+  getBackgroundArtworkTheme,
   hasDedicatedArtwork,
 } from "./registry";
 

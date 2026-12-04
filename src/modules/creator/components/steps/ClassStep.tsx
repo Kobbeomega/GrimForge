@@ -117,10 +117,10 @@ export function ClassStep({
           return (
             <article className="gf-choice" key={entry.id} data-selected={selected}>
               <button type="button" className="gf-choice__pick" aria-pressed={selected} onClick={() => onSelectClass(entry.id)}>
-                <ArtworkThumbnail category="class" entryId={entry.id} />
                 <span className="gf-choice__copy"><strong>{entry.name}</strong><small>{primaryAbilities} · W{entry.hitDie}{entry.spellcasting ? " · Zauberwirken" : ""}</small></span>
                 <span className="gf-choice__state">{selected ? "✓ Gewählt" : "Wählen"}</span>
               </button>
+              <ArtworkThumbnail category="class" entryId={entry.id} wide />
               <dl className="gf-choice__quickfacts" aria-label={`Wichtige Werte für ${entry.name}`}>
                 <div>
                   <dt>Rettungswürfe</dt>

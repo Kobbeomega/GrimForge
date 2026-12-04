@@ -1,3 +1,4 @@
+import { getBackgroundArtworkTheme } from "../../../../artwork";
 import { ArtworkThumbnail } from "../../../../components/artwork";
 import { abilityIds, type AbilityId } from "../../../../compendium/core";
 import { getBackgroundStartingToolChoice } from "../../../../compendium/backgrounds/startingTools";
@@ -79,20 +80,17 @@ export function BackgroundStep({
           const skillNames = background.skillProficiencies.map(
             (skillId) => skillsById[skillId].name,
           );
-          const artworkTheme = background.skillProficiencies.some((skill) => skill === "survival" || skill === "animal-handling")
-            ? "travel"
-            : background.skillProficiencies.some((skill) => skill === "arcana" || skill === "religion" || skill === "medicine")
-              ? "ritual"
-              : "city";
+          const artworkTheme = getBackgroundArtworkTheme(background.skillProficiencies, background.toolProficiencies);
           const sourceLabel = sourceLabels[background.source] ?? "Hintergrund";
 
           return (
             <article className="gf-choice" key={background.id} data-selected={selected}>
               <button type="button" className="gf-choice__pick" aria-pressed={selected} onClick={() => onSelectBackground(background.id)}>
-                <ArtworkThumbnail category="background" entryId={artworkTheme} />
+
                 <span className="gf-choice__copy"><strong>{background.name}</strong><small>{sourceLabel} · {skillNames.join(" · ")}</small></span>
                 <span className="gf-choice__state">{selected ? "✓ Gewählt" : "Wählen"}</span>
               </button>
+              <ArtworkThumbnail category="background" entryId={artworkTheme} wide />
               <dl className="gf-choice__quickfacts" aria-label={`Wichtige Werte für ${background.name}`}>
                 <div>
                   <dt>Merkmal</dt>

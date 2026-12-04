@@ -943,14 +943,14 @@
 }
 
 @media screen {
-  .compendium-category-card[data-category="ancestries"] { --category-art: url("/artwork/categories/ancestries-stilllife.webp"); }
-  .compendium-category-card[data-category="weapons"] { --category-art: url("/artwork/categories/weapons-stilllife.webp"); }
-  .compendium-category-card[data-category="spells"] { --category-art: url("/artwork/categories/spells-stilllife.webp"); }
+  .compendium-category-card[data-category="ancestries"] { --category-art: url("/artwork/paintings/ancestries.webp"); }
+  .compendium-category-card[data-category="weapons"] { --category-art: url("/artwork/paintings/equipment/weapons.webp"); }
+  .compendium-category-card[data-category="spells"] { --category-art: url("/artwork/paintings/spells/evocation.webp"); }
 
-  .compendium-category-card[data-category="classes"] { --category-art: url("/artwork/classes/fighter.svg"); }
-  .compendium-category-card[data-category="transformations"] { --category-art: url("/artwork/transformations/vampire.svg"); }
-  .compendium-category-card[data-category="armor"] { --category-art: url("/artwork/categories/weapons-stilllife.webp"); }
-  .compendium-category-card[data-category="gear"] { --category-art: url("/artwork/backgrounds/travel.webp"); }
+  .compendium-category-card[data-category="classes"] { --category-art: url("/artwork/paintings/classes/fighter.webp"); }
+  .compendium-category-card[data-category="transformations"] { --category-art: url("/artwork/paintings/transformation.webp"); }
+  .compendium-category-card[data-category="armor"] { --category-art: url("/artwork/paintings/equipment/armor.webp"); }
+  .compendium-category-card[data-category="gear"] { --category-art: url("/artwork/paintings/equipment/gear.webp"); }
 
   .app-layout .compendium-category-card[data-category] {
     background-image:
@@ -960,5 +960,14 @@
     background-repeat: no-repeat;
     background-size: cover, auto 100%;
     background-position: center, right center;
+  }
+}
+
+
+@media screen {
+  .compendium-detail .artwork-thumbnail--wide {
+    block-size: clamp(11rem, 27vw, 19rem);
+    object-fit: contain;
+    background: radial-gradient(ellipse at center, var(--sheet-hover), var(--sheet-control));
   }
 }
