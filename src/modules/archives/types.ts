@@ -159,6 +159,7 @@ export interface CharacterArchiveEntry {
   ancestryUsesReducedSpeed?: boolean;
 
   backgroundId?: string;
+  backgroundAbilityIncreases?: import("../../compendium/core").AbilityId[];
   backgroundStartingEquipment?: "package" | "gold";
   backgroundStartingTool?: string;
   backgroundName?: string;

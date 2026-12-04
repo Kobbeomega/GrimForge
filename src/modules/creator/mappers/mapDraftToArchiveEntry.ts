@@ -1,3 +1,4 @@
+import { getBackgroundAbilityIncreases } from "../../../compendium/backgrounds/abilityIncreases";
 import { getBackgroundStartingToolChoice } from "../../../compendium/backgrounds/startingTools";
 import { weaponDamageLabel } from "../../../compendium/equipment";
 import {
@@ -70,15 +71,14 @@ export function mapDraftToArchiveEntry(
     choices: draft.ancestryBonusChoices,
   });
 
+  const selectedBackground = getBackgroundById(draft.backgroundId);
+  const backgroundAbilityIncreases = selectedBackground?.source === "grim-hollow-2025"
+    ? draft.backgroundAbilityIncreases
+    : undefined;
   const effectiveAbilityScores = applyAbilityBonuses(
-    draft.baseAbilities,
-    ancestryAbilityBonuses.total,
+    applyAbilityBonuses(draft.baseAbilities, ancestryAbilityBonuses.total),
+    getBackgroundAbilityIncreases(backgroundAbilityIncreases),
   );
-
-  const selectedBackground =
-    getBackgroundById(
-      draft.backgroundId,
-    );
 
   const selectedClass =
     classes.find(
@@ -235,6 +235,7 @@ ancestryUsesReducedSpeed:
       selectedBackground?.id,
 
     backgroundStartingEquipment,
+    backgroundAbilityIncreases: backgroundAbilityIncreases?.slice(),
     backgroundStartingTool,
 
     backgroundName:

@@ -1,3 +1,4 @@
+import { applyTransformationHealing } from "../compendium/transformations/activeRecord";
 import { getBackgroundById } from "../compendium/backgrounds";
 import { useState } from "react";
 import { DeathSavesPanel } from "../modules/sheet/components/DeathSavesPanel";
@@ -351,17 +352,8 @@ export function CharacterSheetPage({
     setLevelUpNotice(`${safeAmount} Schaden angewendet.${concentration}`);
   }
 
-  function handleHeal(
-    amount: number,
-  ) {
-    const safeAmount =
-      Math.max(
-        0,
-
-        Number.isFinite(amount)
-          ? amount
-          : 0,
-      );
+  function handleHeal(amount: number) {
+    const safeAmount = applyTransformationHealing(character, Number.isFinite(amount) ? Math.max(0, amount) : 0);
 
     const healed = Math.min(vitals.maximumHitPoints, vitals.currentHitPoints + safeAmount);
     updateCharacter({
@@ -443,7 +435,7 @@ export function CharacterSheetPage({
     // The player rolls physical dice and enters the result; no RNG in GrimForge.
     if (!Number.isInteger(rolled) || rolled < 1 || rolled > hitDie) return;
     const roll = rolled;
-    const recoveredHitPoints = Math.max(0, roll + constitutionModifier);
+    const recoveredHitPoints = applyTransformationHealing(character, Math.max(0, roll + constitutionModifier));
 
     updateCharacter({
       spentHitDice: spentHitDice + 1,

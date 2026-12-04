@@ -1392,3 +1392,15 @@ test("Gespenst und PHB-Zauber zeigen die Buchschwellen", () => {
   assert.equal(getSpellById("heal")?.sourcePage, 250);
   assert.match(getSpellById("true-resurrection")!.components.materialDescription!, /25.000 GM/);
 });
+
+test("Grim-Hollow-Hintergrund: Attributspunkte bleiben bei Wiederöffnung erhalten", () => {
+  const draft = createEmptyCharacterDraft("Test");
+  draft.classId = "fighter";
+  draft.backgroundId = "ebon-syndicate-smuggler";
+  draft.backgroundAbilityIncreases = ["constitution", "constitution", "dexterity"];
+  const record = mapDraftToArchiveEntry(draft);
+  assert.equal(record.abilityScores?.constitution, draft.baseAbilities.constitution + 2);
+  assert.equal(record.vitals?.maximumHitPoints, 12);
+  const reopened = mapDraftToArchiveEntry(mapArchiveEntryToDraft(record));
+  assert.deepEqual(reopened.abilityScores, record.abilityScores);
+});

@@ -136,6 +136,7 @@ export interface CharacterCreatorDraft {
   ancestryUsesReducedSpeed: boolean;
 
   backgroundId: string;
+  backgroundAbilityIncreases?: import("../../compendium/core").AbilityId[];
   backgroundStartingEquipment?: "package" | "gold";
   backgroundStartingTool?: string;
 

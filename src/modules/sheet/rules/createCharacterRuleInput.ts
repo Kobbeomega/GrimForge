@@ -11,7 +11,7 @@ import type {
 } from "../../../rules";
 import { resolveInventoryItem } from "../../archives/utils/resolveInventoryItem";
 import { getClassMovementBonus } from "../../../rules/movement";
-import { ancestryHitPointsPerLevel, hulkingCurseHitPointBonus } from "../../../rules/hitPoints";
+import { ancestryHitPointsPerLevel, hulkingCurseHitPointBonus, originHitPointsPerLevel } from "../../../rules/hitPoints";
 
 export function createCharacterRuleInput(
   character: CharacterArchiveEntry,
@@ -73,7 +73,7 @@ export function createCharacterRuleInput(
     classMovementBonus: getClassMovementBonus(character.classId ?? "", character.level, armor),
     equipmentMovementPenalty,
     hitPointFlatBonus: hulkingCurseHitPointBonus(character),
-    hitPointBonusPerLevel: ancestryHitPointsPerLevel(character),
+    hitPointBonusPerLevel: ancestryHitPointsPerLevel(character) + originHitPointsPerLevel(character),
     armorClass: {
       armor: armorRules,
       shieldBonus,

@@ -1,3 +1,4 @@
+import { originHitPointsPerLevel } from "../../rules/hitPoints";
 import { getCharacterPathChoices, getClassById, getClassSubclassUnlockLevel, getSubclassUnlockLevel, isCharacterPathChoiceComplete, type CharacterPathChoices } from "../../compendium/classes";
 import { defaultAbilityScores, getAbilityModifier, isAbilityId, type AbilityId, type AbilityScores } from "../../compendium/core";
 import { getFeatAbilityChoices, getFeatById, type CharacterFeatChoices } from "../../compendium/feats";
@@ -105,7 +106,7 @@ function getLevelUpHitPointGain(character: CharacterArchiveEntry, draft: LevelUp
   const hulkingBonus = hulkingCurseHitPointBonus({ ...character, level: character.level + 1, subclassId: draft.subclassId, pathChoices: draft.pathChoices })
     - hulkingCurseHitPointBonus(character);
   return hulkingBonus + Math.max(1, roll + newModifier) + (newModifier - oldModifier) * character.level
-    + existingFeatBonus + newFeatBonus * (character.level + 1) + draconicBonus + ancestryHitPointsPerLevel(character);
+    + existingFeatBonus + newFeatBonus * (character.level + 1) + draconicBonus + ancestryHitPointsPerLevel(character) + originHitPointsPerLevel(character);
 }
 
 export function previewLevelUp(character: CharacterArchiveEntry, draft: LevelUpDraft): CharacterArchiveEntry {

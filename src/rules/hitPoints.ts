@@ -1,3 +1,4 @@
+import { getBackgroundById } from "../compendium/backgrounds";
 import {
   getClassById,
 } from "../compendium/classes";
@@ -25,10 +26,14 @@ export function hulkingCurseHitPointBonus(character: {
     character.pathChoices?.["wretched-curse"] === "hulking" ? Math.max(0, character.level - 2) : 0;
 }
 
+export function originHitPointsPerLevel(character: { backgroundId?: string }): number {
+  return getBackgroundById(character.backgroundId ?? "")?.originFeat === "Entschlossenheit des Syndikats" ? 1 : 0;
+}
+
 export function buildHitPointsPerLevel(character: {
-  classId?: string; subclassId?: string; ancestryId?: string; ancestryVariantId?: string;
+  classId?: string; subclassId?: string; ancestryId?: string; ancestryVariantId?: string; backgroundId?: string;
 }): number {
-  return ancestryHitPointsPerLevel(character) +
+  return ancestryHitPointsPerLevel(character) + originHitPointsPerLevel(character) +
     (character.classId === "sorcerer" && character.subclassId === "draconic-bloodline" ? 1 : 0);
 }
 
