@@ -1,3 +1,4 @@
+import { getClassProgression } from "../../rules/multiclass";
 import { originHitPointsPerLevel } from "../../rules/hitPoints";
 import { getCharacterPathChoices, getClassById, getClassSubclassUnlockLevel, getSubclassUnlockLevel, isCharacterPathChoiceComplete, type CharacterPathChoices } from "../../compendium/classes";
 import { defaultAbilityScores, getAbilityModifier, isAbilityId, type AbilityId, type AbilityScores } from "../../compendium/core";
@@ -159,6 +160,9 @@ export function previewLevelUp(character: CharacterArchiveEntry, draft: LevelUpD
 }
 
 export function validateLevelUp(character: CharacterArchiveEntry, draft: LevelUpDraft, phase: "all" | "choices" | "spells" = "all"): string[] {
+  if (getClassProgression(character).length > 1) {
+    return ["Aufstiege für Mehrklassenakten benötigen eine Auswahl der Zielklasse."];
+  }
   const errors: string[] = [];
   const classId = character.classId ?? "";
   const definition = getClassById(classId);

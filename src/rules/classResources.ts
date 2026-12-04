@@ -33,17 +33,19 @@ export function resolveCharacterClassResources({
   classId,
   subclassId,
   level,
+  characterLevel = level,
   abilityScores,
   spentByResourceId = {},
 }: {
   classId: string;
   subclassId?: string;
   level: number;
+  characterLevel?: number;
   abilityScores: AbilityScores;
   spentByResourceId?: CharacterClassResourceUsage;
 }): CharacterClassResource[] {
   const proficiencyBonus =
-    calculateProficiencyBonus(level);
+    calculateProficiencyBonus(characterLevel);
 
   const classAbilityId =
     getClassSpellcastingAbility(classId);

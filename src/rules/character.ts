@@ -1,3 +1,4 @@
+import { getClassProgression, type ClassProgression } from "./multiclass";
 import {
   getClassById,
   getSubclassSkillProficiencies,
@@ -83,6 +84,7 @@ import type {
 
 export interface CharacterRuleInput {
   classId: string;
+  classProgression?: readonly ClassProgression[];
   subclassId?: string;
   pathChoices?: CharacterPathChoices;
   level: number;
@@ -251,30 +253,18 @@ export function calculateCharacterRules(
     }
   }
 
-  const classFeatures =
-    resolveCharacterClassFeatures({
-      classId:
-        input.classId,
-      subclassId:
-        input.subclassId,
-      level,
-      pathChoices: input.pathChoices,
-    });
+  const progression = getClassProgression(input);
+  const classFeatures = progression.flatMap((entry) => resolveCharacterClassFeatures({
+    ...entry,
+    pathChoices: input.pathChoices,
+  }));
 
-  const classResources =
-    resolveCharacterClassResources({
-      classId:
-        input.classId,
-      subclassId:
-        input.subclassId,
-      level,
-      abilityScores:
-        input.abilityScores,
-      spentByResourceId:
-        input
-          .spentClassResources ??
-        {},
-    });
+  const classResources = progression.flatMap((entry) => resolveCharacterClassResources({
+    ...entry,
+    characterLevel: level,
+    abilityScores: input.abilityScores,
+    spentByResourceId: input.spentClassResources ?? {},
+  }));
 
   return {
     level,

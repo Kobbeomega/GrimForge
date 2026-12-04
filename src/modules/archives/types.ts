@@ -170,6 +170,7 @@ export interface CharacterArchiveEntry {
 
   className: string;
   classId?: string;
+  classProgression?: import("../../rules/multiclass").ClassProgression[];
 
   subclass?: string;
   subclassId?: string;

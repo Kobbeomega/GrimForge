@@ -43,6 +43,7 @@ export function createCharacterRuleInput(
   return {
     classId:
       character.classId ?? "",
+    classProgression: character.classProgression,
     subclassId:
       character.subclassId,
     pathChoices: { ...(character.pathChoices ?? {}) },

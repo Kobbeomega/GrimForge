@@ -1421,3 +1421,21 @@ test("Multiclass-Regelkern prüft Voraussetzungen und trennt Trefferwürfel und 
     armor: ["Leichte Rüstung"], tools: ["Diebeswerkzeug"], skillChoices: 1,
   });
 });
+
+test("Mehrklassenakte trennt Gesamtstufe und Stufen für Merkmale und Ressourcen", () => {
+  const character = fixture("fighter", 5);
+  character.classProgression = [{ classId: "fighter", level: 2 }, { classId: "barbarian", level: 3 }];
+  const rules = calculateCharacterRules(createCharacterRuleInput(character));
+  assert.equal(rules.proficiencyBonus, 3);
+  assert.ok(rules.classResources.some(({ id }) => id === "barbarian-rage-uses"));
+  assert.ok(!rules.classFeatures.some(({ id }) => id === "fighter-extra-attack"));
+});
+
+test("Migration behält Grim-Hollow-Hintergrundsboni", () => {
+  const draft = createEmptyCharacterDraft("Test");
+  draft.classId = "fighter";
+  draft.backgroundId = "ebon-syndicate-smuggler";
+  draft.backgroundAbilityIncreases = ["constitution", "constitution", "dexterity"];
+  const record = mapDraftToArchiveEntry(draft);
+  assert.deepEqual(migrateCharacterArchiveEntry(record).character.abilityScores, record.abilityScores);
+});

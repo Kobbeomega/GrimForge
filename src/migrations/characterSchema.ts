@@ -1,3 +1,4 @@
+import { getBackgroundAbilityIncreases } from "../compendium/backgrounds/abilityIncreases";
 import { getAncestryAbilityBonuses, applyAbilityBonuses, getAncestryById } from "../compendium/ancestries";
 import { getBackgroundById } from "../compendium/backgrounds";
 import { getSubclassProficiencyPackage, getSubclassSkillProficiencies } from "../compendium/classes";
@@ -30,7 +31,11 @@ export function migrateCharacterArchiveEntry(input: CharacterArchiveEntry): Char
   const baseAbilityScores: AbilityScores = normalizeScores(
     input.baseAbilityScores ?? input.abilityScores ?? defaultAbilityScores,
   );
-  const abilityScores = applyAbilityBonuses(baseAbilityScores, ancestryBonuses.total);
+  const background = getBackgroundById(input.backgroundId ?? "");
+  const abilityScores = applyAbilityBonuses(
+    applyAbilityBonuses(baseAbilityScores, ancestryBonuses.total),
+    background?.source === "grim-hollow-2025" ? getBackgroundAbilityIncreases(input.backgroundAbilityIncreases) : {},
+  );
 
   if (!input.baseAbilityScores) {
     notes.push("Basisattribute aus dem alten Attributsblock rekonstruiert.");
@@ -40,7 +45,6 @@ export function migrateCharacterArchiveEntry(input: CharacterArchiveEntry): Char
     notes.push("Effektive Attribute inklusive Abstammungsboni neu berechnet.");
   }
 
-  const background = getBackgroundById(input.backgroundId ?? "");
   const subclassProficiencies = getSubclassProficiencyPackage(input.classId ?? "", input.subclassId, input.level);
 
   if (

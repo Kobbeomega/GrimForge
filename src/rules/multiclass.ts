@@ -8,6 +8,23 @@ export interface ClassProgression {
   level: number;
 }
 
+export function getClassProgression(character: {
+  classId?: string;
+  subclassId?: string;
+  level: number;
+  classProgression?: readonly ClassProgression[];
+}): readonly ClassProgression[] {
+  const saved = character.classProgression;
+  if (Array.isArray(saved) && saved.length > 1
+    && saved.every((entry) => entry && typeof entry.classId === "string" && getClassById(entry.classId)
+      && Number.isInteger(entry.level) && entry.level > 0
+      && (!entry.subclassId || getClassById(entry.classId)?.subclasses.some(({ id }) => id === entry.subclassId)))
+    && saved[0].classId === character.classId
+    && new Set(saved.map(({ classId }) => classId)).size === saved.length
+    && saved.reduce((sum, { level }) => sum + level, 0) === character.level) return saved;
+  return character.classId ? [{ classId: character.classId, subclassId: character.subclassId, level: character.level }] : [];
+}
+
 // Each group is required. Within a group, one ability at 13 suffices.
 const requirements: Record<string, readonly (readonly AbilityId[])[]> = {
   barbarian: [["strength"]], bard: [["charisma"]], cleric: [["wisdom"]], druid: [["wisdom"]],
